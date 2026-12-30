@@ -25,7 +25,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3p
 .knob{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;transition:transform .15s ease}.track:hover .knob{transform:scale(1.25)}
 .scrub{appearance:none;-webkit-appearance:none;position:absolute;z-index:1;top:0;left:-10px;width:calc(100% + 20px);height:100%;margin:0;opacity:0;cursor:grab;touch-action:pan-y}.scrub:active{cursor:grabbing}.scrub::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:48px}.scrub::-moz-range-thumb{width:20px;height:48px;border:0}
 .scrub:focus-visible~.knob{outline:2px solid #8b9cf5;outline-offset:4px}
+.glow{border:1px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,radial-gradient(300px circle at var(--mx,-999px) var(--my,-999px),#8b9cf5,var(--line)) border-box}
+.card{--bg:#131316;--line:#2a2a2f;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;padding:28px 28px 16px;border-radius:12px}.card a{margin-top:auto!important}
+.top{pointer-events:none}.top h1,.top p,.top a{pointer-events:auto}.part{transition:opacity .2s ease,background-color .2s ease,border-color .2s ease}
 .mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+@media(prefers-reduced-motion:reduce){.part,.knob{transition:none}}
 @media(max-width:1340px){.hero{min-height:0!important}.stage{position:relative!important;inset:auto!important;overflow:visible!important;height:540px;margin-top:-210px}.scene{left:calc(50% - 584px);top:-90px;transform:scale(.8);transform-origin:0 0}}
 @media(max-width:1060px){.point{display:none!important}.limit{position:static;width:330px;max-width:100%;margin-bottom:24px;box-shadow:none!important}.shotwrap{display:flex;flex-direction:column-reverse}}
 @media(max-width:1000px){.stage{height:460px;margin-top:-70px}.scene{left:calc(50% - 560px);top:-20px;transform:scale(.62)}}
@@ -46,7 +50,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3p
 
 <div style="color-scheme: dark; box-sizing: border-box; padding: 8px; display: flex; flex-direction: column; gap: 8px; background: #08080a; color: #ededf0; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased">
 
-<section class="hero" style="position: relative; overflow: hidden; min-height: 816px; border: 1px solid #2a2a2f; border-radius: 16px; background: #0e0e11">
+<section ref="{{ refs.hero }}" class="hero" style="position: relative; overflow: hidden; min-height: 816px; border: 1px solid #2a2a2f; border-radius: 16px; background: #0e0e11">
   <header class="pad" style="position: relative; z-index: 3; box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 16px 56px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
     <a href="#top" aria-label="gct, home" style="display: flex; align-items: center; height: 44px">
       <svg width="52" height="33" viewBox="0 0 139 89" aria-hidden="true"><path d="{{ logo }}" fill="#ededf0"></path><path d="{{ logoDot }}" fill="#8b9cf5"></path></svg>
@@ -60,7 +64,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3p
     </nav>
   </header>
 
-  <div id="top" class="pad" style="position: relative; z-index: 2; box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 56px 56px 40px">
+  <div id="top" class="pad top" style="position: relative; z-index: 2; box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 56px 56px 40px">
     <h1 style="margin: 0; max-width: 590px; font-size: clamp(38px, 4.2vw, 58px); line-height: 1.06; letter-spacing: -0.032em; font-weight: 500; text-wrap: balance">A gateway, health checks and logs for your services</h1>
     <p style="margin: 22px 0 0; max-width: 470px; font-size: 18px; line-height: 1.5; color: #a0a0aa; text-wrap: pretty">Put gct in front of your services and let them focus on their actual job. If one goes down, people get a quick error instead of an endless spinner.</p>
     <div style="margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px">
@@ -70,10 +74,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3p
   </div>
 
   <div class="stage" style="position: absolute; inset: 0; z-index: 1; overflow: hidden" role="img" aria-label="Requests from a client flow into the gate. The gate forwards them to four services and turns requests for orders and payments away. The checker probes every service, the issuer hands out tokens, and the tailer shows the logs.">
-    <div class="scene" aria-hidden="true">
+    <div ref="{{ refs.scene }}" class="scene" aria-hidden="true">
       <div style="position: absolute; left: 0; top: 0; width: 1px; height: 1px; transform-origin: 0 0; transform: matrix(0.92, -0.25, 0.42, 0.6, -162, 270)">
         <svg width="3400" height="1700" viewBox="-1300 -200 3400 1700" style="position: absolute; left: -1300px; top: -200px; -webkit-mask-image: radial-gradient(1300px 760px at 2150px 860px, #000 35%, transparent 100%); mask-image: radial-gradient(1300px 760px at 2150px 860px, #000 35%, transparent 100%)"><rect x="-1300" y="-200" width="3400" height="1700" fill="url(#field)"></rect></svg>
         <svg width="3400" height="1700" viewBox="-1300 -200 3400 1700" style="position: absolute; left: -1300px; top: -200px">
+          <path ref="{{ refs.h1 }}" d="" fill="#2f3659"></path>
+          <path ref="{{ refs.h2 }}" d="" fill="#5966ab"></path>
+          <path ref="{{ refs.h3 }}" d="" fill="#aab6fa"></path>
           <path ref="{{ refs.off }}" d="{{ first.off }}" fill="#2b2b33"></path>
           <path ref="{{ refs.r }}" d="{{ first.r }}" fill="#ff6b6b"></path>
           <path ref="{{ refs.y1 }}" d="{{ first.y1 }}" fill="#8a6a2c"></path>
@@ -91,13 +98,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3p
         <div class="slab" style="left: 1150px; top: 312px; width: 310px; height: 126px; padding: 20px 22px; background: #151518">
           <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 19px; font-weight: 600">Checker</span></div>
           <div style="margin-top: 16px; display: flex; gap: 8px">
-            <span style="width: 34px; height: 34px; border-radius: 7px; background: #2f9355"></span><span style="width: 34px; height: 34px; border-radius: 7px; background: #d5344a"></span><span style="width: 34px; height: 34px; border-radius: 7px; background: #d5344a"></span><span style="box-sizing: border-box; width: 34px; height: 34px; border-radius: 7px; border: 3px solid #f2bf5c; background: #332810"></span><span style="width: 34px; height: 34px; border-radius: 7px; background: #2f9355"></span><span style="width: 34px; height: 34px; border-radius: 7px; background: #2f9355"></span>
+            <sc-for list="{{ services }}" as="s" hint-placeholder-count="6"><span class="part" data-s="{{ s.i }}" style="box-sizing: border-box; width: 34px; height: 34px; border-radius: 7px; border: 3px solid {{ s.edge }}; background: {{ s.square }}; opacity: {{ s.o }}"></span></sc-for>
           </div>
         </div>
 
         <sc-for list="{{ services }}" as="s" hint-placeholder-count="6">
-          <div style="position: absolute; box-sizing: border-box; left: 1200px; top: {{ s.top }}; width: 146px; height: 36px; padding: 0 14px; display: flex; align-items: center; gap: 10px; border: 1px solid #34343b; border-radius: 9px; background: #1a1a1e; box-shadow: -1.3px 2.8px 0 #26262b, -2.6px 5.6px 0 #202024, -12px 26px 24px rgba(0,0,0,.6); font-size: 15px; font-weight: 500">
-            <span style="width: 9px; height: 9px; flex: none; border-radius: {{ s.r }}; box-sizing: border-box; border: 2.5px solid {{ s.dot }}; background: {{ s.fill }}"></span>{{ s.name }}
+          <div class="part" data-s="{{ s.i }}" style="position: absolute; box-sizing: border-box; left: 1200px; top: {{ s.top }}; width: 146px; height: 36px; padding: 0 14px; border: 1px solid {{ s.line }}; border-radius: 9px; background: #1a1a1e; box-shadow: -1.3px 2.8px 0 #26262b, -2.6px 5.6px 0 #202024, -12px 26px 24px rgba(0,0,0,.6); font-size: 15px; font-weight: 500">
+            <div class="part" style="height: 100%; display: flex; align-items: center; gap: 10px; opacity: {{ s.o }}"><span style="width: 9px; height: 9px; flex: none; border-radius: {{ s.r }}; box-sizing: border-box; border: 2.5px solid {{ s.dot }}; background: {{ s.fill }}"></span>{{ s.name }}</div>
           </div>
         </sc-for>
 
@@ -109,7 +116,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3p
             <span style="padding: 4px 12px; border-radius: 14px; background: #d5344a; color: #fff; font-size: 13px; font-weight: 500">2 of 6 turning away</span>
           </div>
           <sc-for list="{{ services }}" as="s" hint-placeholder-count="6">
-            <div style="box-sizing: border-box; height: 44px; padding: 0 22px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #27272c; font-size: 16px">
+            <div class="part" data-s="{{ s.i }}" style="box-sizing: border-box; height: 44px; padding: 0 22px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #27272c; border-radius: {{ s.round }}; background: {{ s.row }}; opacity: {{ s.o }}; font-size: 16px">
               <span style="width: 10px; height: 10px; flex: none; border-radius: {{ s.r }}; box-sizing: border-box; border: 2.5px solid {{ s.dot }}; background: {{ s.fill }}"></span>
               <span style="font-weight: 500">{{ s.name }}</span>
               <span class="mono" style="font-size: 13px; color: #a0a0aa">/{{ s.name }}</span>
@@ -130,7 +137,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3p
           <svg width="84" height="54" viewBox="0 0 112 72"><path d="{{ icons.issuerA }}" fill="#ededf0"></path><path d="{{ icons.issuerB }}" fill="#8b9cf5"></path></svg>
         </div>
 
-        <div class="mono" style="position: absolute; left: 236px; top: 646px; width: 170px; height: 46px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1px solid #3a3a42; border-radius: 23px; background: #131316; box-shadow: -1.3px 2.8px 0 #26262b, -2.6px 5.6px 0 #202024; font-size: 15px; white-space: nowrap">GET /users/</div>
+        <div class="mono" style="position: absolute; left: 236px; top: 646px; width: 170px; height: 46px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1px solid #3a3a42; border-radius: 23px; background: #131316; box-shadow: -1.3px 2.8px 0 #26262b, -2.6px 5.6px 0 #202024; font-size: 15px; white-space: nowrap">GET /{{ asked }}/</div>
       </div>
     </div>
   </div>
@@ -192,29 +199,29 @@ a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3p
 <section id="programs" class="pad sect" style="border: 1px solid #2a2a2f; border-radius: 16px; background: #0e0e11; padding: 88px 56px 80px">
   <div style="max-width: 1328px; margin: 0 auto">
     <h2 style="margin: 0; max-width: 620px; font-size: clamp(30px, 3vw, 42px); line-height: 1.12; letter-spacing: -0.028em; font-weight: 500; text-wrap: balance">The checker and the tailer also work without the rest</h2>
-    <div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 48px 40px">
-      <div style="display: flex; flex-direction: column; align-items: flex-start">
+    <div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 12px">
+      <div ref="{{ refs.b0 }}" class="glow card">
         <svg width="112" height="72" viewBox="0 0 112 72" aria-hidden="true"><path d="{{ icons.gateA }}" fill="#ededf0"></path><path d="{{ icons.gateB }}" fill="#8b9cf5"></path></svg>
         <h3 style="margin: 28px 0 0; font-size: 20px; font-weight: 500">Gate</h3>
         <p style="margin: 8px 0 0; color: #a0a0aa; text-wrap: pretty">The front door to your services. It checks who's knocking, turns away anyone sending too much, and shows everyone else to the right service.</p>
         <p style="margin: 14px 0 0; font-size: 15px">Needs Redis and the issuer</p>
         <a href="https://gct.mintlify.site/gate" style="margin-top: 6px; line-height: 44px; font-size: 15px; font-weight: 500; color: #aab6fa">Gate docs</a>
       </div>
-      <div style="display: flex; flex-direction: column; align-items: flex-start">
+      <div ref="{{ refs.b1 }}" class="glow card">
         <svg width="112" height="72" viewBox="0 0 112 72" aria-hidden="true"><path d="{{ icons.issuerA }}" fill="#ededf0"></path><path d="{{ icons.issuerB }}" fill="#8b9cf5"></path></svg>
         <h3 style="margin: 28px 0 0; font-size: 20px; font-weight: 500">Issuer</h3>
         <p style="margin: 8px 0 0; color: #a0a0aa; text-wrap: pretty">Gives your clients a 10-minute pass in exchange for their API key. If a pass leaks, it soon stops working without you doing anything.</p>
         <p style="margin: 14px 0 0; font-size: 15px">Needs Redis</p>
         <a href="https://gct.mintlify.site/issuer" style="margin-top: 6px; line-height: 44px; font-size: 15px; font-weight: 500; color: #aab6fa">Issuer docs</a>
       </div>
-      <div style="display: flex; flex-direction: column; align-items: flex-start">
+      <div ref="{{ refs.b2 }}" class="glow card">
         <svg width="112" height="72" viewBox="0 0 112 72" aria-hidden="true"><path d="{{ icons.checkerA }}" fill="#ededf0"></path><path d="{{ icons.checkerB }}" fill="#4fc476"></path></svg>
         <h3 style="margin: 28px 0 0; font-size: 20px; font-weight: 500">Checker</h3>
         <p style="margin: 8px 0 0; color: #a0a0aa; text-wrap: pretty">Checks in on your services every few seconds and lets the gate know when one stops answering. You can point it at any URL.</p>
         <p style="margin: 14px 0 0; font-size: 15px">Needs nothing else</p>
         <a href="https://gct.mintlify.site/checker" style="margin-top: 6px; line-height: 44px; font-size: 15px; font-weight: 500; color: #aab6fa">Checker docs</a>
       </div>
-      <div style="display: flex; flex-direction: column; align-items: flex-start">
+      <div ref="{{ refs.b3 }}" class="glow card">
         <svg width="112" height="72" viewBox="0 0 112 72" aria-hidden="true"><path d="{{ icons.tailerA }}" fill="#ededf0"></path><path d="{{ icons.tailerB }}" fill="#f2bf5c"></path></svg>
         <h3 style="margin: 28px 0 0; font-size: 20px; font-weight: 500">Tailer</h3>
         <p style="margin: 8px 0 0; color: #a0a0aa; text-wrap: pretty">Puts all your logs in one window, so you don't have to jump between terminals to piece together what happened.</p>
@@ -239,7 +246,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3p
       </div>
     </div>
     <div ref="{{ refs.limit }}" class="shotwrap" style="position: relative; margin-top: 44px">
-      <div class="shot" style="border: 1px solid #34343b; border-bottom: 0; border-radius: 16px 16px 0 0; background: #0b0b0d; overflow: hidden">
+      <div ref="{{ refs.b4 }}" class="shot glow" style="--bg: #0b0b0d; --line: #34343b; border-bottom: 0; border-radius: 16px 16px 0 0; overflow: hidden">
         <img src="{{ shot.src }}" alt="{{ shot.alt }}" width="1200" height="720" style="display: block; width: 100%; height: auto">
       </div>
       <sc-if value="{{ onGate }}" hint-placeholder-val="{{ true }}">
@@ -275,7 +282,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3p
     <span style="color: #aab6fa">location:</span> "http://localhost:8081"</pre>
       <a href="https://gct.mintlify.site/guides/deploy" style="display: inline-block; margin-top: 12px; line-height: 44px; font-weight: 500; color: #aab6fa">Read the setup guide</a>
     </div>
-    <ol style="min-width: 0; margin: 0; padding: 0; list-style: none; border: 1px solid #2a2a2f; border-radius: 12px; background: #151518; overflow: hidden">
+    <ol ref="{{ refs.b5 }}" class="glow" style="--bg: #151518; --line: #2a2a2f; min-width: 0; margin: 0; padding: 0; list-style: none; border-radius: 12px; overflow: hidden">
       <sc-for list="{{ commands }}" as="c" hint-placeholder-count="4">
         <li style="padding: 20px 24px 22px; border-bottom: {{ c.line }}">
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
@@ -368,15 +375,26 @@ const FEED = [
   ['gate', 'INFO GET /users/7 status=200 3.066ms']
 ];
 
+// What the Tailer card shows while one service is highlighted in the hero.
+const fine = (name, a, b) => [['gate', 'INFO GET /' + name + ' status=200 ' + a], ['checker', name + '  200  OK  3.104ms'], ['gate', 'INFO GET /' + name + '/7 status=200 ' + b], ['checker', name + '  200  OK  2.871ms']];
+const TRACE = [
+  fine('users', '3.412ms', '3.066ms'),
+  [['checker', 'orders  -  UNREACHABLE', 'bad'], ['gate', 'WARN route is unhealthy route=orders', 'warn'], ['gate', 'INFO GET /orders status=503 0.412ms', 'bad'], ['gate', 'INFO GET /orders/19 status=503 0.379ms', 'bad']],
+  [['gate', 'INFO GET /payments status=502 1.204ms', 'bad'], ['gate', 'INFO GET /payments status=502 1.187ms', 'bad'], ['gate', 'WARN breaker route=payments to=open', 'warn'], ['gate', 'INFO GET /payments status=503 0.388ms', 'bad']],
+  [['gate', 'INFO GET /search status=502 1.231ms', 'bad'], ['gate', 'WARN breaker route=search to=open', 'warn'], ['gate', 'INFO GET /search status=503 0.402ms', 'bad'], ['gate', 'WARN breaker route=search to=half-open', 'warn']],
+  fine('inventory', '5.021ms', '4.873ms'),
+  fine('billing', '2.870ms', '2.945ms')
+];
+
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { step: this.stepAt(12), playing: false, tab: 0, copied: -1, left: 10, last: 0 };
+    this.state = { step: this.stepAt(12), playing: false, tab: 0, copied: -1, left: 10, last: 0, hot: -1 };
     this.tokens = 10; this.lastOk = 0;
     this.t = 12;
     this.els = {};
     this.refs_ = {};
-    for (const k of ['off', 'r', 'a1', 'a2', 'a3', 'a4', 'g1', 'g2', 'm1', 'm2', 'y1', 'y2', 'ring', 'logs', 'w1', 'w2', 'w3', 'stage', 'limit', 'range', 'ph0', 'ph1', 'ph2', 'ph3', 'ph4', 'fill', 'knob', 'sh0', 'sh1', 'sh2', 'sh3']) this.refs_[k] = (el) => { this.els[k] = el; };
+    for (const k of ['off', 'r', 'a1', 'a2', 'a3', 'a4', 'g1', 'g2', 'm1', 'm2', 'y1', 'y2', 'ring', 'logs', 'w1', 'w2', 'w3', 'stage', 'limit', 'range', 'ph0', 'ph1', 'ph2', 'ph3', 'ph4', 'fill', 'knob', 'sh0', 'sh1', 'sh2', 'sh3', 'hero', 'scene', 'h1', 'h2', 'h3', 'b0', 'b1', 'b2', 'b3', 'b4', 'b5']) this.refs_[k] = (el) => { this.els[k] = el; };
     this.lanes = this.buildLanes();
     this.first = this.flow(46);
     this.word = this.sweep(20);
@@ -433,7 +451,7 @@ class Component extends DCLogic {
     // gate to services, only where requests are forwarded
     [0, 1, 2, 3, 4, 5].forEach((r) => {
       const open = r !== 1 && r !== 2;
-      for (let i = 0; i < 11; i++) for (let l = -1; l <= 1; l++) out.push({ k: r === 3 ? 'y' : open ? 'a' : i < 2 ? 'r' : 'off', x: 1078 + i * P, y: 589 + r * 44 + l * P - 4, i: r === 3 ? i : i + 168 + r * 7, w: 1 - Math.abs(l) * 0.35, off: Math.abs(l), gap: 15 });
+      for (let i = 0; i < 11; i++) for (let l = -1; l <= 1; l++) out.push({ s: r, k: r === 3 ? 'y' : open ? 'a' : i < 2 ? 'r' : 'off', x: 1078 + i * P, y: 589 + r * 44 + l * P - 4, i: r === 3 ? i : i + 168 + r * 7, w: 1 - Math.abs(l) * 0.35, off: Math.abs(l), gap: 15 });
     });
     // probes from the checker down to the services
     for (let i = 0; i < 10; i++) for (let l = -1; l <= 1; l++) out.push({ k: 'g', x: 1272 + l * P, y: 462 + i * P, i, w: 1 - Math.abs(l) * 0.5, off: Math.abs(l), gap: 22 });
@@ -448,6 +466,7 @@ class Component extends DCLogic {
     const probe = (t + 30) % 64 / 2; // half-open: a single request on its way, then a pause
     for (const c of this.lanes) {
       const b = box(c.x, c.y, 7);
+      if (this.state.hot >= 0 && c.s >= 0 && c.s !== this.state.hot) { d.off += b; continue; }
       if (c.k === 'off' || c.k === 'r') { d[c.k] += b; continue; }
       if (c.k === 'y') { const q = probe - c.i - c.off * 0.5; d[q >= 0 && q < 1.6 ? 'y2' : q >= 0 && q < 5 ? 'y1' : 'off'] += b; continue; }
       const back = (((t - c.i - c.off) % c.gap) + c.gap) % c.gap;
@@ -471,23 +490,26 @@ class Component extends DCLogic {
   }
   componentDidMount() {
     let t = 46, row = 0;
+    this.now = t;
     const tick = () => {
       if (document.hidden) return;
       t++;
-      const put = (o) => { for (const k in o) if (this.els[k]) this.els[k].setAttribute('d', o[k]); };
-      put(this.flow(t));
-      put(this.sweep(t - 26));
+      this.now = t;
+      this.put(this.flow(t));
+      this.put(this.sweep(t - 26));
       const hit = (t + 30) % 64 - 22; // the tested request arrives at search
-      if (this.els.ring) this.els.ring.style.opacity = hit >= 0 && hit < 26 ? 1 - hit / 40 : 0.35;
+      if (this.els.ring) this.els.ring.style.opacity = this.state.hot >= 0 && this.state.hot !== 3 ? 0 : hit >= 0 && hit < 26 ? 1 - hit / 40 : 0.35;
+      if (this.state.hot >= 0) return; // the log stands still while one service is highlighted
       const logs = this.els.logs;
       if (logs && t % 16 === 0) { row++; logs.style.transition = 'transform .4s ease'; logs.style.transform = 'translateY(' + row * -27 + 'px)'; }
-      if (logs && t % 16 === 9 && row === FEED.length) { row = 0; logs.style.transition = 'none'; logs.style.transform = 'none'; }
+      if (logs && t % 16 === 9 && row >= FEED.length) { row = 0; logs.style.transition = 'none'; logs.style.transform = 'none'; }
     };
     this.mq = matchMedia('(prefers-reduced-motion: reduce)');
     this.sync = () => { clearInterval(this.timer); if (!this.mq.matches) this.timer = setInterval(tick, 75); };
     this.mq.addEventListener('change', this.sync);
     this.sync();
     this.seek(this.t);
+    this.listen();
     if (!this.mq.matches && this.els.stage) {
       this.io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { this.io.disconnect(); this.seek(2); this.run(true); } }, { threshold: 0.4 });
       this.io.observe(this.els.stage);
@@ -497,7 +519,79 @@ class Component extends DCLogic {
       }
     }
   }
-  componentWillUnmount() { clearInterval(this.timer); cancelAnimationFrame(this.player); clearInterval(this.refill); clearInterval(this.burster); if (this.io) this.io.disconnect(); if (this.io2) this.io2.disconnect(); clearTimeout(this.reset); if (this.mq) this.mq.removeEventListener('change', this.sync); }
+  put(paths) { for (const k in paths) if (this.els[k]) this.els[k].setAttribute('d', paths[k]); }
+  // Highlight one service in the hero, or none with -1.
+  trace(i) {
+    clearTimeout(this.leave);
+    if (i === this.state.hot) return;
+    const logs = this.els.logs;
+    if (logs) {
+      if (this.state.hot < 0) this.scrolled = logs.style.transform;
+      logs.style.transition = 'none';
+      logs.style.transform = i < 0 ? this.scrolled : 'none';
+    }
+    if (this.els.ring && this.mq.matches) this.els.ring.style.opacity = i >= 0 && i !== 3 ? 0 : 0.35;
+    this.setState({ hot: i }, () => this.put(this.flow(this.now)));
+  }
+  listen() {
+    this.stop = new AbortController();
+    const on = (el, type, fn) => { if (el) el.addEventListener(type, fn, { passive: true, signal: this.stop.signal }); };
+    const { hero } = this.els;
+    const service = (e) => { const el = e.target.closest('[data-s]'); return el ? Number(el.getAttribute('data-s')) : -1; };
+    on(hero, 'pointerover', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const i = service(e);
+      clearTimeout(this.leave);
+      // A short wait, so crossing the gap between two rows does not flicker.
+      if (i >= 0) this.trace(i); else this.leave = setTimeout(() => this.trace(-1), 120);
+    });
+    on(hero, 'pointerup', (e) => { if (e.pointerType !== 'mouse') { const i = service(e); this.trace(i === this.state.hot ? -1 : i); } });
+    on(hero, 'pointerleave', (e) => { this.at = null; if (e.pointerType === 'mouse') this.trace(-1); });
+    on(hero, 'pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || this.mq.matches || !this.els.scene) return;
+      // From the screen to the tilted plane: undo the scene's scale, then its matrix.
+      const b = this.els.scene.getBoundingClientRect(), k = b.width / 1440;
+      const x = (e.clientX - b.left) / k + 162, y = (e.clientY - b.top) / k - 270;
+      this.at = [(0.6 * x - 0.42 * y) / 0.657, (0.25 * x + 0.92 * y) / 0.657];
+      if (!this.lighting) { this.lit = this.lit || new Map(); this.tail = this.at; this.lighting = requestAnimationFrame((n) => this.light(n, n)); }
+    });
+    on(window, 'pointermove', (e) => { if (e.pointerType === 'mouse' && !this.mq.matches) { this.mouse = [e.clientX, e.clientY]; if (!this.edging) this.edging = requestAnimationFrame(() => this.edges()); } });
+    on(document.documentElement, 'pointerleave', () => { this.mouse = [-9999, -9999]; this.edges(); });
+  }
+  // Borders light up on the side the cursor is near.
+  edges() {
+    this.edging = 0;
+    const spots = [0, 1, 2, 3, 4, 5].map((i) => this.els['b' + i]).filter(Boolean).map((el) => [el, el.getBoundingClientRect()]);
+    for (const [el, b] of spots) {
+      el.style.setProperty('--mx', Math.round(this.mouse[0] - b.left) + 'px');
+      el.style.setProperty('--my', Math.round(this.mouse[1] - b.top) + 'px');
+    }
+  }
+  // Dots of the background grid light up around the cursor and fade out behind it.
+  light(now, before) {
+    const G = 26, R = 4.5, fade = Math.exp(-(now - before) / 320);
+    for (const [key, v] of this.lit) { if (v * fade < 0.06) this.lit.delete(key); else this.lit.set(key, v * fade); }
+    if (this.at) {
+      const [x0, y0] = this.tail, [x1, y1] = this.at;
+      const n = Math.min(24, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 40) || 1);
+      for (let i = 1; i <= n; i++) {
+        const cx = (x0 + (x1 - x0) * i / n - 13) / G, cy = (y0 + (y1 - y0) * i / n - 13) / G;
+        for (let y = Math.ceil(cy - R); y <= cy + R; y++) for (let x = Math.ceil(cx - R); x <= cx + R; x++) {
+          const v = 1 - Math.hypot(x - cx, y - cy) / R, key = x + ',' + y;
+          if (v > (this.lit.get(key) || 0)) this.lit.set(key, v);
+        }
+      }
+      this.tail = this.at;
+    }
+    const d = { h1: '', h2: '', h3: '' };
+    for (const [key, v] of this.lit) {
+      const [x, y] = key.split(','), s = v > 0.62 ? 6 : v > 0.3 ? 5 : 4;
+      d[v > 0.62 ? 'h3' : v > 0.3 ? 'h2' : 'h1'] += box(x * G + 13 - s / 2, y * G + 13 - s / 2, s);
+    }
+    this.put(d);
+    this.lighting = this.lit.size ? requestAnimationFrame((n) => this.light(n, now)) : 0;
+  }
+  componentWillUnmount() { if (this.stop) this.stop.abort(); clearTimeout(this.leave); cancelAnimationFrame(this.lighting); cancelAnimationFrame(this.edging); clearInterval(this.timer); cancelAnimationFrame(this.player); clearInterval(this.refill); clearInterval(this.burster); if (this.io) this.io.disconnect(); if (this.io2) this.io2.disconnect(); clearTimeout(this.reset); if (this.mq) this.mq.removeEventListener('change', this.sync); }
   copy(i, text) {
     const done = () => { this.setState({ copied: i }); clearTimeout(this.reset); this.reset = setTimeout(() => this.setState({ copied: -1 }), 1600); };
     try { navigator.clipboard.writeText(text).then(done, () => {}); } catch (e) {}
@@ -506,6 +600,7 @@ class Component extends DCLogic {
     const ok = '#4fc476', bad = '#d5344a';
     const fwd = { does: 'Forwarded', color: '#a0a0aa', dot: ok, fill: ok, r: '50%' };
     const away = { color: '#ff9f98', dot: bad, fill: bad, r: '2px' };
+    const hot = this.state.hot;
     const services = [
       { name: 'users', ...fwd },
       { name: 'orders', does: 'Turned away: unhealthy', ...away },
@@ -513,7 +608,11 @@ class Component extends DCLogic {
       { name: 'search', ...fwd, does: 'Testing', color: '#f2bf5c', dot: '#f2bf5c', fill: 'transparent' },
       { name: 'inventory', ...fwd },
       { name: 'billing', ...fwd }
-    ].map((s, i) => ({ ...s, top: (571 + i * 44) + 'px' }));
+    ].map((s, i) => ({
+      ...s, i, top: (571 + i * 44) + 'px', o: hot < 0 || hot === i ? 1 : 0.28,
+      square: s.dot === ok ? '#2f9355' : s.dot === bad ? bad : '#332810', edge: s.dot === ok ? '#2f9355' : s.dot,
+      line: hot === i ? s.dot : '#34343b', row: hot === i ? '#292930' : 'transparent', round: i === 5 ? '0 0 17px 17px' : '0'
+    }));
 
     const n = this.state.step, ph = PHASES[Math.floor(n / 100) - 1];
     const TONE = { bad: '#ff9f98', warn: '#f2bf5c', good: '#78d796', plain: '#ededf0' };
@@ -542,7 +641,7 @@ class Component extends DCLogic {
 
     const icons = {};
     for (const k in ICON) { icons[k + 'A'] = bitmap(ICON[k], '#', 8, 5); icons[k + 'B'] = bitmap(ICON[k], '+', 8, 5); }
-    const feed = [...FEED, ...FEED.slice(0, 4)].map(([source, text, tone]) => ({ source, text, tag: source === 'gate' ? '#8b9cf5' : '#4fc476', color: { bad: '#ff9f98', warn: '#f2bf5c' }[tone] || '#c9c9d2' }));
+    const feed = (hot < 0 ? [...FEED, ...FEED.slice(0, 4)] : TRACE[hot]).map(([source, text, tone]) => ({ source, text, tag: source === 'gate' ? '#8b9cf5' : '#4fc476', color: { bad: '#ff9f98', warn: '#f2bf5c' }[tone] || '#c9c9d2' }));
     const no = this.state.last === 429, left = this.state.left;
     const rl = {
       left, edge: no ? '#ff6b6b' : '#8b9cf5', wire: no ? 'url(#pxStop)' : 'url(#pxOn)',
@@ -551,7 +650,7 @@ class Component extends DCLogic {
       color: { 200: '#78d796', 429: '#ff9f98' }[this.state.last] || '#a0a0aa',
       send: () => { clearInterval(this.burster); this.send(); }, burst: () => this.burst()
     };
-    return { rl, onGate: tb === 0, services, feed, phase, log, probes, calls, play, tabs, shot: SHOTS[tb], commands, icons,
+    return { rl, onGate: tb === 0, services, asked: services[Math.max(0, hot)].name, feed, phase, log, probes, calls, play, tabs, shot: SHOTS[tb], commands, icons,
       logo: bitmap(WORD, '#', 10, 8.6), logoDot: bitmap(WORD, '+', 10, 8.6), refs: this.refs_, first: this.first, word: this.word };
   }
 }
