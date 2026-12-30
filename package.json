@@ -1,0 +1,21 @@
+{
+  "name": "gct-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page for gct, served at gct.mihavo.dev",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "npm run build && python3 -m http.server 8000 -d dist"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "6.0.2",
+    "@fontsource/jetbrains-mono": "6.0.2",
+    "parse5": "7.3.0",
+    "preact": "10.29.8",
+    "preact-render-to-string": "6.8.4"
+  }
+}
