@@ -28,8 +28,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3p
 .glow{border:1px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,radial-gradient(300px circle at var(--mx,-999px) var(--my,-999px),#8b9cf5,var(--line)) border-box}
 .card{--bg:#131316;--line:#2a2a2f;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;padding:28px 28px 16px;border-radius:12px}.card a{margin-top:auto!important}.card p{padding-bottom:12px}
 .top{pointer-events:none}.top h1,.top p,.top a{pointer-events:auto}.part{transition:opacity .2s ease,background-color .2s ease,border-color .2s ease}
-.start{max-width:1328px;margin:0 auto;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:40px 72px}
-.shell{min-width:0;box-sizing:border-box;padding:14px 14px 24px 28px;border:1px solid #2a2a2f;border-radius:12px;background:#131316;font-size:14px;line-height:1.85}.cmds+.cmds{margin-top:14px}.cmd{padding:0 14px 0 2ch;text-indent:-2ch;white-space:pre-wrap;overflow-wrap:anywhere}.ps{color:#8b9cf5;user-select:none;-webkit-user-select:none}
+.start{max-width:1328px;margin:0 auto;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:40px 56px}
+.desk{position:relative;min-width:0;padding:32px 28px 40px;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#1b2146,#10121f 55%,#0e0e14)}.wall{position:absolute;inset:0;width:round(down,100%,11px);height:round(down,100%,11px);-webkit-mask-image:radial-gradient(75% 95% at 100% 0,#000,transparent),radial-gradient(60% 70% at 0 100%,rgba(0,0,0,.7),transparent);mask-image:radial-gradient(75% 95% at 100% 0,#000,transparent),radial-gradient(60% 70% at 0 100%,rgba(0,0,0,.7),transparent)}
+.shell{position:relative;box-sizing:border-box;padding:0 10px 22px 22px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:linear-gradient(rgba(24,24,30,.94),rgba(11,11,14,.97) 45%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 6px rgba(0,0,0,.5),0 28px 56px -8px rgba(0,0,0,.75);font-size:14px;line-height:1.85}
+.bar-top{position:relative;display:flex;align-items:center;gap:8px;height:40px;margin:0 -10px 10px -22px;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.08);border-radius:11px 11px 0 0;background:rgba(255,255,255,.035)}.bar-top i{width:12px;height:12px;border-radius:50%}.bar-top span{position:absolute;left:0;right:0;text-align:center;font-size:13px;color:#9a9aa5}
+.cmds+.cmds{margin-top:14px}.cmd{padding:0 14px 0 2ch;text-indent:-2ch;white-space:pre-wrap;overflow-wrap:anywhere}.ps{color:#8b9cf5;user-select:none;-webkit-user-select:none}
 .copy{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:none;cursor:pointer}.copy:hover{color:#ededf0!important}
 .mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
 @media(prefers-reduced-motion:reduce){.part,.knob{transition:none}}
@@ -37,7 +40,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3p
 @media(max-width:1200px){.start{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1060px){.point{display:none!important}.limit{position:static;width:330px;max-width:100%;margin-bottom:24px;box-shadow:none!important}.shotwrap{display:flex;flex-direction:column-reverse}}
 @media(max-width:1000px){.stage{height:460px;margin-top:-70px}.scene{left:calc(50% - 560px);top:-20px;transform:scale(.62)}}
-@media(max-width:760px){.stage{height:380px;margin-top:-10px}.scene{left:calc(50% - 460px);top:-22px;transform:scale(.5)}.nav .opt{display:none}.pad{padding-left:20px!important;padding-right:20px!important}.sect{padding-top:60px!important}.shell{padding:8px 6px 18px 18px;font-size:13px}.probe{width:9px}.limit button{height:44px!important}.log{font-size:13px!important;line-height:22px!important}.log div{white-space:normal!important}.lane{grid-template-columns:minmax(0,1fr)}.strip{margin:4px 0 14px}.head{top:-4px;bottom:-4px}.shot{overflow-x:auto!important;margin-right:-20px;border-right:0!important;border-radius:16px 0 0 0!important}.shot img{width:760px!important;max-width:none}.word{margin-top:-8px}}
+@media(max-width:760px){.stage{height:380px;margin-top:-10px}.scene{left:calc(50% - 460px);top:-22px;transform:scale(.5)}.nav .opt{display:none}.pad{padding-left:20px!important;padding-right:20px!important}.sect{padding-top:60px!important}.desk{padding:14px 10px 20px}.shell{padding:0 4px 16px 14px;font-size:13px}.bar-top{margin:0 -4px 8px -14px}.cmd{padding-right:8px}.probe{width:9px}.limit button{height:44px!important}.log{font-size:13px!important;line-height:22px!important}.log div{white-space:normal!important}.lane{grid-template-columns:minmax(0,1fr)}.strip{margin:4px 0 14px}.head{top:-4px;bottom:-4px}.shot{overflow-x:auto!important;margin-right:-20px;border-right:0!important;border-radius:16px 0 0 0!important}.shot img{width:760px!important;max-width:none}.word{margin-top:-8px}}
 </style>
 </helmet>
 
@@ -269,20 +272,24 @@ a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3p
 <section id="start" class="pad sect" style="border: 1px solid #2a2a2f; border-radius: 16px; background: #0e0e11; padding: 88px 56px">
   <div class="start">
     <div>
-      <h2 style="margin: 0; max-width: 400px; font-size: clamp(30px, 3vw, 42px); line-height: 1.12; letter-spacing: -0.028em; font-weight: 500; text-wrap: balance">Send your first request</h2>
+      <h2 style="margin: 0; max-width: 360px; font-size: clamp(30px, 3vw, 42px); line-height: 1.12; letter-spacing: -0.028em; font-weight: 500; text-wrap: balance">Send your first request</h2>
       <p style="margin: 16px 0 0; max-width: 400px; font-size: 17px; color: #a0a0aa; text-wrap: pretty">Try it on your laptop with six small demo services. You need Docker with Compose, curl and jq, and ports 3000, 6379, 8080 and 9090 free.</p>
       <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 0 28px; font-weight: 500; line-height: 44px">
         <a href="https://gct.mintlify.site/quickstart" style="color: #aab6fa">Full quick start</a>
         <a href="https://gct.mintlify.site/guides/deploy" style="color: #aab6fa">Add your own service</a>
       </div>
     </div>
+    <div class="desk">
+      <svg class="wall" width="100%" height="100%" aria-hidden="true"><defs><pattern id="wall" width="176" height="176" patternUnits="userSpaceOnUse"><path d="{{ wall.a }}" fill="#28305c"></path><path d="{{ wall.b }}" fill="#4a57a0"></path><path d="{{ wall.c }}" fill="#8b9cf5"></path></pattern></defs><rect width="100%" height="100%" fill="url(#wall)"></rect></svg>
     <div class="shell mono">
+      <div class="bar-top" aria-hidden="true"><i style="background: #ff5f57"></i><i style="background: #febc2e"></i><i style="background: #28c840"></i><span>gct &mdash; zsh</span></div>
       <sc-for list="{{ shell }}" as="g" hint-placeholder-count="3">
         <div class="cmds">
           <div style="display: flex; align-items: center; justify-content: space-between; color: #85858f"><span># {{ g.name }}</span><button type="button" class="copy" onClick="{{ g.copy }}" aria-label="{{ g.label }}" style="color: {{ g.tint }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ g.icon }}"></path></svg></button></div>
           <sc-for list="{{ g.lines }}" as="l" hint-placeholder-count="3"><div class="cmd"><span class="ps" aria-hidden="true">$ </span><sc-for list="{{ l }}" as="c" hint-placeholder-count="2"><span style="color: {{ c.color }}; white-space: {{ c.wrap }}">{{ c.text }}</span></sc-for></div></sc-for>
         </div>
       </sc-for>
+    </div>
     </div>
   </div>
 </section>
@@ -371,7 +378,7 @@ const FEED = [
 const GUIDE = [
   ['Start the demo', ['git clone https://github.com/mihavo/gct.git', 'cd gct/examples/compose', 'docker compose --profile tools build', 'docker compose up -d']],
   ['Create an API key', ['API_KEY=$(docker compose run --rm -T apikey billing-service)']],
-  ['Get a token and send a request', ['TOKEN=$(curl -s -X POST -H "X-API-Key: $API_KEY" localhost:9090/token | jq -r .token)', 'curl -H "Authorization: Bearer $TOKEN" localhost:8080/users/']]
+  ['Send a request', ['TOKEN=$(curl -s -X POST -H "X-API-Key: $API_KEY" localhost:9090/token | jq -r .token)', 'curl -H "Authorization: Bearer $TOKEN" localhost:8080/users/']]
 ];
 
 // What the Tailer card shows while one service is highlighted in the hero.
@@ -606,6 +613,13 @@ class Component extends DCLogic {
         icon: done ? 'M3 8.5l3.2 3.2L13 5' : 'M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3' };
     });
 
+    // Wallpaper behind the terminal: one tile of scattered pixels, the same on every load.
+    const wall = { a: '', b: '', c: '' };
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+      const n = (x * 73 + y * 151 + x * y * 37) % 101;
+      if (n < 62) wall[n < 4 ? 'c' : n < 20 ? 'b' : 'a'] += box(x * 11 + 2, y * 11 + 2, 7);
+    }
+
     const icons = {};
     for (const k in ICON) { icons[k + 'A'] = bitmap(ICON[k], '#', 8, 5); icons[k + 'B'] = bitmap(ICON[k], '+', 8, 5); }
     const feed = (hot < 0 ? [...FEED, ...FEED.slice(0, 4)] : TRACE[hot]).map(([source, text, tone]) => ({ source, text, tag: source === 'gate' ? '#8b9cf5' : '#4fc476', color: { bad: '#ff9f98', warn: '#f2bf5c' }[tone] || '#c9c9d2' }));
@@ -617,7 +631,7 @@ class Component extends DCLogic {
       color: { 200: '#78d796', 429: '#ff9f98' }[this.state.last] || '#a0a0aa',
       send: () => { clearInterval(this.burster); this.send(); }, burst: () => this.burst()
     };
-    return { rl, onGate: tb === 0, services, asked: services[Math.max(0, hot)].name, feed, phase, log, probes, calls, play, tabs, shot: SHOTS[tb], shell, icons,
+    return { rl, onGate: tb === 0, services, asked: services[Math.max(0, hot)].name, feed, phase, log, probes, calls, play, tabs, shot: SHOTS[tb], shell, wall, icons,
       logo: bitmap(WORD, '#', 10, 8.6), logoDot: bitmap(WORD, '+', 10, 8.6), refs: this.refs_, first: this.first, word: this.word };
   }
 }
