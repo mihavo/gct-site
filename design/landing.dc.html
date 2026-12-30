@@ -20,7 +20,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3p
 .scene{position:absolute;top:0;left:max(0px,calc(50% - 720px));width:1440px;height:800px}
 .lane{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center}.lname{font-size:15px;font-weight:500}.strip{position:relative;height:36px;margin:10px 0}.strip svg{display:block}
 .shade{position:absolute;top:0;bottom:0;right:0;background:rgba(19,19,22,.74)}.head{position:absolute;top:-11px;bottom:-11px;width:2px;margin-left:-1px;background:#fff}
-.scrub{width:calc(100% + 20px);height:44px;margin:0 -10px;accent-color:#ededf0;cursor:ew-resize}
+.track{position:relative;height:44px}.track .head{top:-10px;bottom:50%}
+.bar{position:absolute;left:0;right:0;top:calc(50% - 1px);height:2px;border-radius:1px;background:#fff}.bar.rest{background:#34343b}
+.knob{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;transition:transform .15s ease}.track:hover .knob{transform:scale(1.25)}
+.scrub{appearance:none;-webkit-appearance:none;position:absolute;z-index:1;top:0;left:-10px;width:calc(100% + 20px);height:100%;margin:0;opacity:0;cursor:grab;touch-action:pan-y}.scrub:active{cursor:grabbing}.scrub::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:48px}.scrub::-moz-range-thumb{width:20px;height:48px;border:0}
+.scrub:focus-visible~.knob{outline:2px solid #8b9cf5;outline-offset:4px}
 .mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
 @media(max-width:1340px){.hero{min-height:0!important}.stage{position:relative!important;inset:auto!important;overflow:visible!important;height:540px;margin-top:-210px}.scene{left:calc(50% - 584px);top:-90px;transform:scale(.8);transform-origin:0 0}}
 @media(max-width:1060px){.point{display:none!important}.limit{position:static;width:330px;max-width:100%;margin-bottom:24px;box-shadow:none!important}.shotwrap{display:flex;flex-direction:column-reverse}}
@@ -165,7 +169,10 @@ a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3p
           <sc-for list="{{ calls }}" as="c" hint-placeholder-count="8"><span style="position: absolute; top: 0; left: {{ c.x }}; line-height: 36px; transform: translateX(-2px); color: {{ c.color }}">{{ c.code }}</span></sc-for>
           <i ref="{{ refs.sh3 }}" class="shade" style="left: 50%"></i><i ref="{{ refs.ph3 }}" class="head" style="left: 50%"></i></div></div>
 
-        <div class="lane"><span></span><input ref="{{ refs.range }}" class="scrub" type="range" min="0" max="24" step="0.1" onInput="{{ play.scrub }}" aria-label="Time in the outage"></div>
+        <div class="lane"><span></span><div class="track">
+          <input ref="{{ refs.range }}" class="scrub" type="range" min="0" max="24" step="0.1" onInput="{{ play.scrub }}" aria-label="Time in the outage">
+          <i class="bar rest"></i><i ref="{{ refs.fill }}" class="bar" style="clip-path: inset(0 50% 0 0)"></i>
+          <i ref="{{ refs.ph4 }}" class="head" style="left: 50%"></i><span ref="{{ refs.knob }}" class="knob" style="left: 50%"></span></div></div>
       </div>
 
       <div style="padding: 20px 28px 24px; border-top: 1px solid #2a2a2f; background: #0e0e11">
@@ -369,7 +376,7 @@ class Component extends DCLogic {
     this.t = 12;
     this.els = {};
     this.refs_ = {};
-    for (const k of ['off', 'r', 'a1', 'a2', 'a3', 'a4', 'g1', 'g2', 'm1', 'm2', 'y1', 'y2', 'ring', 'logs', 'w1', 'w2', 'w3', 'stage', 'limit', 'range', 'ph0', 'ph1', 'ph2', 'ph3', 'sh0', 'sh1', 'sh2', 'sh3']) this.refs_[k] = (el) => { this.els[k] = el; };
+    for (const k of ['off', 'r', 'a1', 'a2', 'a3', 'a4', 'g1', 'g2', 'm1', 'm2', 'y1', 'y2', 'ring', 'logs', 'w1', 'w2', 'w3', 'stage', 'limit', 'range', 'ph0', 'ph1', 'ph2', 'ph3', 'ph4', 'fill', 'knob', 'sh0', 'sh1', 'sh2', 'sh3']) this.refs_[k] = (el) => { this.els[k] = el; };
     this.lanes = this.buildLanes();
     this.first = this.flow(46);
     this.word = this.sweep(20);
@@ -396,15 +403,27 @@ class Component extends DCLogic {
   seek(t, fromUser) {
     this.t = t;
     const x = (t / 24 * 100) + '%';
-    for (let i = 0; i < 4; i++) for (const k of ['ph', 'sh']) if (this.els[k + i]) this.els[k + i].style.left = x;
+    for (let i = 0; i < 5; i++) for (const k of ['ph', 'sh']) if (this.els[k + i]) this.els[k + i].style.left = x;
+    if (this.els.fill) this.els.fill.style.clipPath = 'inset(0 ' + (100 - t / 24 * 100) + '% 0 0)';
+    if (this.els.knob) this.els.knob.style.left = x;
     const el = this.els.range;
     if (el) { if (!fromUser) el.value = t; el.setAttribute('aria-valuetext', PHASES.filter((p) => p.at <= t).pop().title); }
     const step = this.stepAt(t);
     if (step !== this.state.step) this.setState({ step });
   }
   run(on) {
-    clearInterval(this.player);
-    if (on) this.player = setInterval(() => { if (!document.hidden) this.seek(this.t >= 24 ? 0 : Math.min(24, this.t + 0.1)); }, 90);
+    cancelAnimationFrame(this.player);
+    if (on) {
+      let last = performance.now();
+      const frame = (now) => {
+        // The cap stops the playhead from jumping ahead after the tab was hidden.
+        const dt = Math.min(100, Math.max(0, now - last)) / 900;
+        last = now;
+        this.seek(this.t >= 24 ? 0 : Math.min(24, this.t + dt));
+        this.player = requestAnimationFrame(frame);
+      };
+      this.player = requestAnimationFrame(frame);
+    }
     if (on !== this.state.playing) this.setState({ playing: on });
   }
   buildLanes() {
@@ -478,7 +497,7 @@ class Component extends DCLogic {
       }
     }
   }
-  componentWillUnmount() { clearInterval(this.timer); clearInterval(this.player); clearInterval(this.refill); clearInterval(this.burster); if (this.io) this.io.disconnect(); if (this.io2) this.io2.disconnect(); clearTimeout(this.reset); if (this.mq) this.mq.removeEventListener('change', this.sync); }
+  componentWillUnmount() { clearInterval(this.timer); cancelAnimationFrame(this.player); clearInterval(this.refill); clearInterval(this.burster); if (this.io) this.io.disconnect(); if (this.io2) this.io2.disconnect(); clearTimeout(this.reset); if (this.mq) this.mq.removeEventListener('change', this.sync); }
   copy(i, text) {
     const done = () => { this.setState({ copied: i }); clearTimeout(this.reset); this.reset = setTimeout(() => this.setState({ copied: -1 }), 1600); };
     try { navigator.clipboard.writeText(text).then(done, () => {}); } catch (e) {}
