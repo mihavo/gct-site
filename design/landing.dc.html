@@ -9,7 +9,7 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 body{margin:0;background:#08080a}
 a{color:#ededf0;text-decoration:none}a:hover{color:#fff}
@@ -28,19 +28,24 @@ a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3p
 .glow{border:1px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,radial-gradient(300px circle at var(--mx,-999px) var(--my,-999px),#8b9cf5,var(--line)) border-box}
 .card{--bg:#131316;--line:#2a2a2f;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;padding:28px 28px 16px;border-radius:12px}.card a{margin-top:auto!important}.card p{padding-bottom:12px}
 .top{pointer-events:none}.top h1,.top p,.top a{pointer-events:auto}.part{transition:opacity .2s ease,background-color .2s ease,border-color .2s ease}
-.start{max-width:1328px;margin:0 auto;display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:40px 56px}
-.desk{position:relative;min-width:0;padding:32px 28px 40px;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#1b2146,#10121f 55%,#0e0e14)}.wall{position:absolute;inset:0;width:round(down,100%,11px);height:round(down,100%,11px);-webkit-mask-image:radial-gradient(75% 95% at 100% 0,#000,transparent),radial-gradient(60% 70% at 0 100%,rgba(0,0,0,.7),transparent);mask-image:radial-gradient(75% 95% at 100% 0,#000,transparent),radial-gradient(60% 70% at 0 100%,rgba(0,0,0,.7),transparent)}
-.shell{position:relative;box-sizing:border-box;padding:0 10px 22px 22px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:linear-gradient(rgba(24,24,30,.94),rgba(11,11,14,.97) 45%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 6px rgba(0,0,0,.5),0 28px 56px -8px rgba(0,0,0,.75);font-size:14px;line-height:1.85}
-.bar-top{position:relative;display:flex;align-items:center;gap:8px;height:40px;margin:0 -10px 10px -22px;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.08);border-radius:11px 11px 0 0;background:rgba(255,255,255,.035)}.bar-top i{width:12px;height:12px;border-radius:50%}.bar-top span{position:absolute;left:0;right:0;text-align:center;font-size:13px;color:#9a9aa5}
-.cmds+.cmds{margin-top:14px}.cmd{padding:0 14px 0 2ch;text-indent:-2ch;white-space:pre-wrap;overflow-wrap:anywhere}.ps{color:#8b9cf5;user-select:none;-webkit-user-select:none}
+.start{max-width:1328px;margin:0 auto;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:40px 72px}
+.shell{min-width:0;box-sizing:border-box;padding:14px 14px 24px 28px;border:1px solid #2a2a2f;border-radius:12px;background:#131316;font-size:14px;line-height:1.85}.cmds+.cmds{margin-top:14px}.cmd{padding:0 14px 0 2ch;text-indent:-2ch;white-space:pre-wrap;overflow-wrap:anywhere}.ps{color:#8b9cf5;user-select:none;-webkit-user-select:none}
 .copy{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:none;cursor:pointer}.copy:hover{color:#ededf0!important}
+.sect,.foot{position:relative}.sect>div,.foot>div{position:relative}.dots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* Once its end is reached, a section resists: it gives way by only a few px while you keep scrolling, then the next one slides over it. */
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) and (min-height:480px) and (max-height:1400px){
+.hold,#start{scroll-margin-top:8px}.hold::after{content:"";display:block;height:calc(100vh + clamp(240px,40vh,380px))}.hold+.hold,.hold+#start{margin-top:-100vh}
+.hold>section,#start{box-sizing:border-box;min-height:calc(100vh - 16px)!important}.hold>section{position:sticky!important;top:var(--top,8px);transform:translateY(var(--pull,0px)) scale(calc(1 - .03*var(--gone,0)));transform-origin:50% 100%}
+.hold>.sect,#start{display:flex;flex-direction:column;justify-content:center;box-shadow:0 -24px 60px rgba(0,0,0,.55)}.hold>.sect>div,#start>div{width:100%;box-sizing:border-box}#dashboard>.sect{justify-content:flex-end}
+.hold>section::after{content:"";position:absolute;z-index:5;inset:0;border-radius:15px;background:#08080a;opacity:calc(.7*var(--gone,0) + max(0,var(--gone,0) - .9)*3);pointer-events:none}}
+.push{position:fixed;z-index:9;left:50%;bottom:24px;width:86px;height:6px;margin-left:-43px;opacity:0;pointer-events:none;background:repeating-linear-gradient(90deg,#34343b 0 6px,transparent 6px 10px)}.push i{display:block;width:0;height:6px;background:repeating-linear-gradient(90deg,#8b9cf5 0 6px,transparent 6px 10px)}
 .mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
 @media(prefers-reduced-motion:reduce){.part,.knob{transition:none}}
 @media(max-width:1340px){.hero{min-height:0!important}.stage{position:relative!important;inset:auto!important;overflow:visible!important;height:540px;margin-top:-210px}.scene{left:calc(50% - 584px);top:-90px;transform:scale(.8);transform-origin:0 0}}
 @media(max-width:1200px){.start{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1060px){.point{display:none!important}.limit{position:static;width:330px;max-width:100%;margin-bottom:24px;box-shadow:none!important}.shotwrap{display:flex;flex-direction:column-reverse}}
 @media(max-width:1000px){.stage{height:460px;margin-top:-70px}.scene{left:calc(50% - 560px);top:-20px;transform:scale(.62)}}
-@media(max-width:760px){.stage{height:380px;margin-top:-10px}.scene{left:calc(50% - 460px);top:-22px;transform:scale(.5)}.nav .opt{display:none}.pad{padding-left:20px!important;padding-right:20px!important}.sect{padding-top:60px!important}.desk{padding:14px 10px 20px}.shell{padding:0 4px 16px 14px;font-size:13px}.bar-top{margin:0 -4px 8px -14px}.cmd{padding-right:8px}.probe{width:9px}.limit button{height:44px!important}.log{font-size:13px!important;line-height:22px!important}.log div{white-space:normal!important}.lane{grid-template-columns:minmax(0,1fr)}.strip{margin:4px 0 14px}.head{top:-4px;bottom:-4px}.shot{overflow-x:auto!important;margin-right:-20px;border-right:0!important;border-radius:16px 0 0 0!important}.shot img{width:760px!important;max-width:none}.word{margin-top:-8px}}
+@media(max-width:760px){.stage{height:380px;margin-top:-10px}.scene{left:calc(50% - 460px);top:-22px;transform:scale(.5)}.nav .opt{display:none}.pad{padding-left:20px!important;padding-right:20px!important}.sect{padding-top:60px!important}.shell{padding:8px 6px 18px 18px;font-size:13px}.probe{width:9px}.limit button{height:44px!important}.log{font-size:13px!important;line-height:22px!important}.log div{white-space:normal!important}.lane{grid-template-columns:minmax(0,1fr)}.strip{margin:4px 0 14px}.head{top:-4px;bottom:-4px}.shot{overflow-x:auto!important;margin-right:-20px;border-right:0!important;border-radius:16px 0 0 0!important}.shot img{width:760px!important;max-width:none}.word{margin-top:-8px}}
 </style>
 </helmet>
 
@@ -52,11 +57,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3p
 <pattern id="pxStop" width="9" height="9" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="6" height="6" fill="#ff6b6b"></rect></pattern>
 <pattern id="pxOff" width="9" height="9" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="6" height="6" fill="#26262b"></rect></pattern>
 <pattern id="field" width="26" height="26" patternUnits="userSpaceOnUse"><rect x="12" y="12" width="2" height="2" fill="#2f2f36"></rect></pattern>
+<pattern id="fieldDim" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="matrix(0.92 -0.25 0.42 0.6 0 0)"><rect x="12" y="12" width="2" height="2" fill="#222228"></rect></pattern>
 </defs>
 </svg>
 
-<div style="color-scheme: dark; box-sizing: border-box; padding: 8px; display: flex; flex-direction: column; gap: 8px; background: #08080a; color: #ededf0; font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased">
+<div style="color-scheme: dark; box-sizing: border-box; padding: 8px; display: flex; flex-direction: column; gap: 8px; background: #08080a; color: #ededf0; font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased">
 
+<div ref="{{ refs.s0 }}" class="hold">
 <section ref="{{ refs.hero }}" class="hero" style="position: relative; overflow: hidden; min-height: 816px; border: 1px solid #2a2a2f; border-radius: 16px; background: #0e0e11">
   <header class="pad" style="position: relative; z-index: 3; box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 16px 56px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
     <a href="#top" aria-label="gct, home" style="display: flex; align-items: center; height: 44px">
@@ -72,7 +79,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3p
   </header>
 
   <div id="top" class="pad top" style="position: relative; z-index: 2; box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 56px 56px 40px">
-    <h1 style="margin: 0; max-width: 590px; font-size: clamp(38px, 4.2vw, 58px); line-height: 1.06; letter-spacing: -0.032em; font-weight: 500; text-wrap: balance">A gateway, health checks and logs for your services</h1>
+    <h1 style="margin: 0; max-width: 590px; font-size: clamp(38px, 4.2vw, 58px); line-height: 1.06; letter-spacing: -0.04em; font-weight: 500; text-wrap: balance">A gateway, health checks and logs for your services</h1>
     <p style="margin: 22px 0 0; max-width: 470px; font-size: 18px; line-height: 1.5; color: #a0a0aa; text-wrap: pretty">Put gct in front of your services and let them focus on their actual job. If one goes down, people get a quick error instead of an endless spinner.</p>
     <div style="margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px">
       <a class="pri" href="#start" style="display: flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 24px; background: #ededf0; color: #0b0b0d; font-weight: 500">Run the demo</a>
@@ -146,10 +153,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3p
     </div>
   </div>
 </section>
+</div>
 
-<section id="outage" class="pad sect" style="border: 1px solid #2a2a2f; border-radius: 16px; background: #0e0e11; padding: 88px 56px 72px">
+<div ref="{{ refs.s1 }}" id="outage" class="hold">
+<section class="pad sect" style="border: 1px solid #2a2a2f; border-radius: 16px; background: #0e0e11; padding: 88px 56px 72px">
+  <svg class="dots" aria-hidden="true"><rect width="100%" height="100%" fill="url(#fieldDim)"></rect></svg>
   <div style="max-width: 1328px; margin: 0 auto">
-    <h2 style="margin: 0; max-width: 680px; font-size: clamp(30px, 3vw, 42px); line-height: 1.12; letter-spacing: -0.028em; font-weight: 500; text-wrap: balance">When a service goes down, the gate stops sending it requests</h2>
+    <h2 style="margin: 0; max-width: 680px; font-size: clamp(30px, 3vw, 42px); line-height: 1.12; letter-spacing: -0.036em; font-weight: 500; text-wrap: balance">When a service goes down, the gate stops sending it requests</h2>
     <p style="margin: 16px 0 0; max-width: 620px; font-size: 17px; color: #a0a0aa; text-wrap: pretty">Watch what happens when your orders service crashes. gct spots it within seconds, stops sending traffic there, and picks up again once orders is back.</p>
 
     <div ref="{{ refs.stage }}" style="margin-top: 44px; border: 1px solid #2a2a2f; border-radius: 12px; background: #131316; overflow: hidden">
@@ -199,10 +209,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3p
     </div>
   </div>
 </section>
+</div>
 
-<section id="programs" class="pad sect" style="border: 1px solid #2a2a2f; border-radius: 16px; background: #0e0e11; padding: 88px 56px 80px">
+<div ref="{{ refs.s2 }}" id="programs" class="hold">
+<section class="pad sect" style="border: 1px solid #2a2a2f; border-radius: 16px; background: #0e0e11; padding: 88px 56px 80px">
+  <svg class="dots" aria-hidden="true"><rect width="100%" height="100%" fill="url(#fieldDim)"></rect></svg>
   <div style="max-width: 1328px; margin: 0 auto">
-    <h2 style="margin: 0; max-width: 620px; font-size: clamp(30px, 3vw, 42px); line-height: 1.12; letter-spacing: -0.028em; font-weight: 500; text-wrap: balance">The checker and the tailer also work without the rest</h2>
+    <h2 style="margin: 0; max-width: 620px; font-size: clamp(30px, 3vw, 42px); line-height: 1.12; letter-spacing: -0.036em; font-weight: 500; text-wrap: balance">The checker and the tailer also work without the rest</h2>
     <div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 12px">
       <div ref="{{ refs.b0 }}" class="glow card">
         <svg width="112" height="72" viewBox="0 0 112 72" aria-hidden="true"><path d="{{ icons.gateA }}" fill="#ededf0"></path><path d="{{ icons.gateB }}" fill="#8b9cf5"></path></svg>
@@ -231,17 +244,20 @@ a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3p
     </div>
   </div>
 </section>
+</div>
 
-<section id="dashboard" class="pad sect" style="border: 1px solid #2a2a2f; border-radius: 16px; background: #0e0e11; padding: 88px 56px 0; overflow: hidden">
+<div ref="{{ refs.s3 }}" id="dashboard" class="hold">
+<section class="pad sect" style="border: 1px solid #2a2a2f; border-radius: 16px; background: #0e0e11; padding: 88px 56px 0; overflow: hidden">
+  <svg class="dots" aria-hidden="true"><rect width="100%" height="100%" fill="url(#fieldDim)"></rect></svg>
   <div style="max-width: 1328px; margin: 0 auto">
     <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px">
       <div style="flex: 1 1 420px; min-width: 0">
-        <h2 style="margin: 0; max-width: 620px; font-size: clamp(30px, 3vw, 42px); line-height: 1.12; letter-spacing: -0.028em; font-weight: 500; text-wrap: balance">A dashboard that shows what is failing, and why</h2>
+        <h2 style="margin: 0; max-width: 620px; font-size: clamp(30px, 3vw, 42px); line-height: 1.12; letter-spacing: -0.036em; font-weight: 500; text-wrap: balance">A dashboard that shows what is failing, and why</h2>
         <p style="margin: 16px 0 0; max-width: 560px; font-size: 17px; color: #a0a0aa; text-wrap: pretty">Open it to see which service is in trouble and what gct is doing about it. It also shows your rate limit, which you can try out right here.</p>
       </div>
       <div style="display: flex; gap: 4px; padding: 4px; border-radius: 26px; background: #1a1a1e">
         <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
-          <button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="height: 44px; padding: 0 22px; border: 0; border-radius: 22px; background: {{ t.bg }}; color: {{ t.fg }}; font: 500 15px Inter, system-ui, sans-serif; cursor: pointer">{{ t.name }}</button>
+          <button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="height: 44px; padding: 0 22px; border: 0; border-radius: 22px; background: {{ t.bg }}; color: {{ t.fg }}; font: 500 15px Geist, system-ui, sans-serif; cursor: pointer">{{ t.name }}</button>
         </sc-for>
       </div>
     </div>
@@ -260,29 +276,28 @@ a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3p
             <span style="min-width: 58px; text-align: right">{{ rl.left }} of 10</span>
           </div>
           <div style="margin-top: 14px; display: flex; gap: 8px">
-            <button type="button" class="pri" onClick="{{ rl.send }}" style="flex: 1 1 0; height: 34px; padding: 0 8px; border: 0; border-radius: 8px; background: #ededf0; color: #0b0b0d; font: 500 14px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Send a request</button>
-            <button type="button" class="sec" onClick="{{ rl.burst }}" style="flex: 1 1 0; height: 34px; padding: 0 8px; border: 1px solid #3a3a42; border-radius: 8px; background: none; color: #ededf0; font: 500 14px Inter, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Send 12 at once</button>
+            <button type="button" class="pri" onClick="{{ rl.send }}" style="flex: 1 1 0; height: 34px; padding: 0 8px; border: 0; border-radius: 8px; background: #ededf0; color: #0b0b0d; font: 500 14px Geist, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Send a request</button>
+            <button type="button" class="sec" onClick="{{ rl.burst }}" style="flex: 1 1 0; height: 34px; padding: 0 8px; border: 1px solid #3a3a42; border-radius: 8px; background: none; color: #ededf0; font: 500 14px Geist, system-ui, sans-serif; white-space: nowrap; cursor: pointer">Send 12 at once</button>
           </div>
         </div>
       </sc-if>
     </div>
   </div>
 </section>
+</div>
 
-<section id="start" class="pad sect" style="border: 1px solid #2a2a2f; border-radius: 16px; background: #0e0e11; padding: 88px 56px">
+<section ref="{{ refs.s4 }}" id="start" class="pad sect" style="border: 1px solid #2a2a2f; border-radius: 16px; background: #0e0e11; padding: 88px 56px">
+  <svg class="dots" aria-hidden="true"><rect width="100%" height="100%" fill="url(#fieldDim)"></rect></svg>
   <div class="start">
     <div>
-      <h2 style="margin: 0; max-width: 360px; font-size: clamp(30px, 3vw, 42px); line-height: 1.12; letter-spacing: -0.028em; font-weight: 500; text-wrap: balance">Send your first request</h2>
+      <h2 style="margin: 0; max-width: 400px; font-size: clamp(30px, 3vw, 42px); line-height: 1.12; letter-spacing: -0.036em; font-weight: 500; text-wrap: balance">Send your first request</h2>
       <p style="margin: 16px 0 0; max-width: 400px; font-size: 17px; color: #a0a0aa; text-wrap: pretty">Try it on your laptop with six small demo services. You need Docker with Compose, curl and jq, and ports 3000, 6379, 8080 and 9090 free.</p>
       <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 0 28px; font-weight: 500; line-height: 44px">
         <a href="https://gct.mintlify.site/quickstart" style="color: #aab6fa">Full quick start</a>
         <a href="https://gct.mintlify.site/guides/deploy" style="color: #aab6fa">Add your own service</a>
       </div>
     </div>
-    <div class="desk">
-      <svg class="wall" width="100%" height="100%" aria-hidden="true"><defs><pattern id="wall" width="176" height="176" patternUnits="userSpaceOnUse"><path d="{{ wall.a }}" fill="#28305c"></path><path d="{{ wall.b }}" fill="#4a57a0"></path><path d="{{ wall.c }}" fill="#8b9cf5"></path></pattern></defs><rect width="100%" height="100%" fill="url(#wall)"></rect></svg>
     <div class="shell mono">
-      <div class="bar-top" aria-hidden="true"><i style="background: #ff5f57"></i><i style="background: #febc2e"></i><i style="background: #28c840"></i><span>gct &mdash; zsh</span></div>
       <sc-for list="{{ shell }}" as="g" hint-placeholder-count="3">
         <div class="cmds">
           <div style="display: flex; align-items: center; justify-content: space-between; color: #85858f"><span># {{ g.name }}</span><button type="button" class="copy" onClick="{{ g.copy }}" aria-label="{{ g.label }}" style="color: {{ g.tint }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ g.icon }}"></path></svg></button></div>
@@ -290,11 +305,11 @@ a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3p
         </div>
       </sc-for>
     </div>
-    </div>
   </div>
 </section>
 
 <footer class="pad foot" style="border: 1px solid #2a2a2f; border-radius: 16px; background: #0e0e11; padding: 72px 56px 40px; overflow: hidden">
+  <svg class="dots" aria-hidden="true"><rect width="100%" height="100%" fill="url(#fieldDim)"></rect></svg>
   <div style="max-width: 1328px; margin: 0 auto">
     <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 48px 64px">
       <svg viewBox="0 0 584 374" role="img" aria-label="gct" style="display: block; flex: 0 1 460px; width: 100%; max-width: 460px; min-width: 0; height: auto">
@@ -378,7 +393,7 @@ const FEED = [
 const GUIDE = [
   ['Start the demo', ['git clone https://github.com/mihavo/gct.git', 'cd gct/examples/compose', 'docker compose --profile tools build', 'docker compose up -d']],
   ['Create an API key', ['API_KEY=$(docker compose run --rm -T apikey billing-service)']],
-  ['Send a request', ['TOKEN=$(curl -s -X POST -H "X-API-Key: $API_KEY" localhost:9090/token | jq -r .token)', 'curl -H "Authorization: Bearer $TOKEN" localhost:8080/users/']]
+  ['Get a token and send a request', ['TOKEN=$(curl -s -X POST -H "X-API-Key: $API_KEY" localhost:9090/token | jq -r .token)', 'curl -H "Authorization: Bearer $TOKEN" localhost:8080/users/']]
 ];
 
 // What the Tailer card shows while one service is highlighted in the hero.
@@ -400,7 +415,7 @@ class Component extends DCLogic {
     this.t = 12;
     this.els = {};
     this.refs_ = {};
-    for (const k of ['off', 'r', 'a1', 'a2', 'a3', 'a4', 'g1', 'g2', 'm1', 'm2', 'y1', 'y2', 'ring', 'logs', 'w1', 'w2', 'w3', 'stage', 'limit', 'range', 'ph0', 'ph1', 'ph2', 'ph3', 'ph4', 'fill', 'knob', 'sh0', 'sh1', 'sh2', 'sh3', 'hero', 'b0', 'b1', 'b2', 'b3', 'b4']) this.refs_[k] = (el) => { this.els[k] = el; };
+    for (const k of ['off', 'r', 'a1', 'a2', 'a3', 'a4', 'g1', 'g2', 'm1', 'm2', 'y1', 'y2', 'ring', 'logs', 'w1', 'w2', 'w3', 'stage', 'limit', 'range', 'ph0', 'ph1', 'ph2', 'ph3', 'ph4', 'fill', 'knob', 'sh0', 'sh1', 'sh2', 'sh3', 'hero', 'b0', 'b1', 'b2', 'b3', 'b4', 's0', 's1', 's2', 's3', 's4']) this.refs_[k] = (el) => { this.els[k] = el; };
     this.lanes = this.buildLanes();
     this.first = this.flow(46);
     this.word = this.sweep(20);
@@ -516,6 +531,7 @@ class Component extends DCLogic {
     this.sync();
     this.seek(this.t);
     this.listen();
+    this.stack();
     if (!this.mq.matches && this.els.stage) {
       this.io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { this.io.disconnect(); this.seek(2); this.run(true); } }, { threshold: 0.4 });
       this.io.observe(this.els.stage);
@@ -556,6 +572,71 @@ class Component extends DCLogic {
     on(window, 'pointermove', (e) => { if (e.pointerType === 'mouse' && !this.mq.matches) { this.mouse = [e.clientX, e.clientY]; if (!this.edging) this.edging = requestAnimationFrame(() => this.edges()); } });
     on(document.documentElement, 'pointerleave', () => { this.mouse = [-9999, -9999]; this.edges(); });
   }
+  // How far each section is covered by the next one, and where it stops: at its end if it is taller than the window.
+  // Between the two is a stretch of scrolling that resists. Stop inside it and the page eases back.
+  stack() {
+    const all = [0, 1, 2, 3, 4].map((i) => this.els['s' + i]).filter(Boolean);
+    let last = window.scrollY, down = true, wheel = false, tries = 0, tried = 0;
+    // top: where the next section is. room: length of the resisting stretch, 0 when the effect is off. used: how much of it is scrolled.
+    const at = (i) => {
+      const vh = innerHeight, top = all[i + 1].offsetTop - window.scrollY;
+      const room = Math.max(0, all[i].offsetHeight - all[i].firstElementChild.offsetHeight - vh);
+      return { vh, top, room, used: vh + room - top };
+    };
+    const cover = () => {
+      this.covering = 0;
+      let lit = 0, show = 0;
+      for (let i = 0; i < all.length - 1; i++) {
+        const { vh, top, room, used } = at(i);
+        const gone = Math.min(1, Math.max(0, 1 - top / vh));
+        const p = room ? Math.min(1, Math.max(0, used / room)) : 0;
+        all[i].style.setProperty('--gone', gone.toFixed(3));
+        all[i].style.setProperty('--pull', (-52 * (1 - (1 - p) * (1 - p))).toFixed(1) + 'px');
+        if (p > 0 && gone < 0.1) { lit = p; show = Math.min(1, p * 5) * (1 - gone * 10); }
+      }
+      if (show && !this.push) {
+        this.push = document.createElement('div');
+        this.push.className = 'push';
+        this.push.setAttribute('aria-hidden', 'true');
+        this.push.appendChild(document.createElement('i'));
+        document.body.appendChild(this.push);
+      }
+      if (this.push) { this.push.style.opacity = show; this.push.firstChild.style.width = Math.round(lit * 9) * 10 + 'px'; }
+    };
+    // Only after the wheel or trackpad: keys, links and the scrollbar always stop where they are.
+    const settle = () => {
+      if (!wheel) return;
+      for (let i = 0; i < all.length - 1; i++) {
+        const { vh, top, room, used } = at(i);
+        if (!room || used <= 2 || top <= 10) continue;
+        let on = down ? top <= vh : top < vh * 0.25;
+        if (down && !on) {
+          tries = performance.now() - tried < 2500 ? tries + 1 : 1;
+          tried = performance.now();
+          on = tries > 2; // the third push in a row always gets through
+        }
+        if (on) tries = 0;
+        window.scrollTo({ top: window.scrollY + (on ? top - 8 : -used), behavior: 'smooth' });
+        return;
+      }
+    };
+    const measure = () => {
+      for (const el of all.slice(0, -1)) el.style.setProperty('--top', Math.min(8, innerHeight - el.firstElementChild.offsetHeight - 8) + 'px');
+      cover();
+    };
+    this.sizes = new ResizeObserver(measure);
+    for (const el of all.slice(0, -1)) this.sizes.observe(el.firstElementChild);
+    const on = { passive: true, signal: this.stop.signal };
+    window.addEventListener('resize', measure, on);
+    window.addEventListener('wheel', (e) => { wheel = !e.ctrlKey; }, on);
+    for (const type of ['keydown', 'pointerdown']) window.addEventListener(type, () => { wheel = false; }, on);
+    window.addEventListener('scroll', () => {
+      if (window.scrollY !== last) { down = window.scrollY > last; last = window.scrollY; }
+      if (!this.covering) this.covering = requestAnimationFrame(cover);
+      clearTimeout(this.settling);
+      this.settling = setTimeout(settle, 220);
+    }, on);
+  }
   // Borders light up on the side the cursor is near.
   edges() {
     this.edging = 0;
@@ -565,7 +646,7 @@ class Component extends DCLogic {
       el.style.setProperty('--my', Math.round(this.mouse[1] - b.top) + 'px');
     }
   }
-  componentWillUnmount() { if (this.stop) this.stop.abort(); clearTimeout(this.leave); cancelAnimationFrame(this.edging); clearInterval(this.timer); cancelAnimationFrame(this.player); clearInterval(this.refill); clearInterval(this.burster); if (this.io) this.io.disconnect(); if (this.io2) this.io2.disconnect(); clearTimeout(this.reset); if (this.mq) this.mq.removeEventListener('change', this.sync); }
+  componentWillUnmount() { if (this.stop) this.stop.abort(); if (this.sizes) this.sizes.disconnect(); cancelAnimationFrame(this.covering); clearTimeout(this.settling); if (this.push) this.push.remove(); clearTimeout(this.leave); cancelAnimationFrame(this.edging); clearInterval(this.timer); cancelAnimationFrame(this.player); clearInterval(this.refill); clearInterval(this.burster); if (this.io) this.io.disconnect(); if (this.io2) this.io2.disconnect(); clearTimeout(this.reset); if (this.mq) this.mq.removeEventListener('change', this.sync); }
   copy(i, text) {
     const done = () => { this.setState({ copied: i }); clearTimeout(this.reset); this.reset = setTimeout(() => this.setState({ copied: -1 }), 1600); };
     try { navigator.clipboard.writeText(text).then(done, () => {}); } catch (e) {}
@@ -613,13 +694,6 @@ class Component extends DCLogic {
         icon: done ? 'M3 8.5l3.2 3.2L13 5' : 'M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3' };
     });
 
-    // Wallpaper behind the terminal: one tile of scattered pixels, the same on every load.
-    const wall = { a: '', b: '', c: '' };
-    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
-      const n = (x * 73 + y * 151 + x * y * 37) % 101;
-      if (n < 62) wall[n < 4 ? 'c' : n < 20 ? 'b' : 'a'] += box(x * 11 + 2, y * 11 + 2, 7);
-    }
-
     const icons = {};
     for (const k in ICON) { icons[k + 'A'] = bitmap(ICON[k], '#', 8, 5); icons[k + 'B'] = bitmap(ICON[k], '+', 8, 5); }
     const feed = (hot < 0 ? [...FEED, ...FEED.slice(0, 4)] : TRACE[hot]).map(([source, text, tone]) => ({ source, text, tag: source === 'gate' ? '#8b9cf5' : '#4fc476', color: { bad: '#ff9f98', warn: '#f2bf5c' }[tone] || '#c9c9d2' }));
@@ -631,7 +705,7 @@ class Component extends DCLogic {
       color: { 200: '#78d796', 429: '#ff9f98' }[this.state.last] || '#a0a0aa',
       send: () => { clearInterval(this.burster); this.send(); }, burst: () => this.burst()
     };
-    return { rl, onGate: tb === 0, services, asked: services[Math.max(0, hot)].name, feed, phase, log, probes, calls, play, tabs, shot: SHOTS[tb], shell, wall, icons,
+    return { rl, onGate: tb === 0, services, asked: services[Math.max(0, hot)].name, feed, phase, log, probes, calls, play, tabs, shot: SHOTS[tb], shell, icons,
       logo: bitmap(WORD, '#', 10, 8.6), logoDot: bitmap(WORD, '+', 10, 8.6), refs: this.refs_, first: this.first, word: this.word };
   }
 }

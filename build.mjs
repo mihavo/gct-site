@@ -115,7 +115,7 @@ fs.mkdirSync(path.join(out, 'fonts'));
 const write = (file, text) => fs.writeFileSync(path.join(out, file), text);
 const copyFont = (from, to) => fs.copyFileSync(path.join(modules, from), path.join(out, 'fonts', to));
 
-copyFont('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2', 'inter.woff2');
+copyFont('@fontsource-variable/geist/files/geist-latin-wght-normal.woff2', 'geist.woff2');
 copyFont('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2', 'jetbrains-mono-400.woff2');
 copyFont('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2', 'jetbrains-mono-500.woff2');
 
@@ -126,7 +126,7 @@ write(
 );
 write(
   'style.css',
-  `@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  `@font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
 html{background:#08080a;color-scheme:dark;scroll-behavior:smooth}
@@ -160,7 +160,7 @@ write(
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#08080a">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
 </head>
