@@ -14,7 +14,11 @@
 body{margin:0;background:#08080a}
 a{color:#ededf0;text-decoration:none}a:hover{color:#fff}
 a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3px}
-.nav a:hover,.foot a:hover{color:#fff}
+.foot a:hover{color:#fff}
+/* Navigation: one bar with a light in it. The light rests on GitHub, the last link, and stretches to the link you point at: --l and --r are its two edges, and the edge in front moves faster. */
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:24px;box-sizing:border-box;height:52px;padding:0 4px 0 20px;border-radius:26px;background:#121215;box-shadow:inset 0 0 0 1px #2a2a30,inset 0 2px 6px rgb(0 0 0/.5)}
+.nav{position:relative;display:flex;font-size:15px;font-weight:500}.nav a{position:relative;z-index:1;padding:0 14px;border-radius:22px;line-height:44px;color:#a0a0aa;transition:color .2s ease}.nav a:hover,.nav a[data-lit],.nav:not([data-away]) a:last-child{color:#fff}
+.nav .lamp{--on:.65;position:absolute;top:0;bottom:0;left:var(--l,calc(100% - 77px));right:var(--r,0px);border-radius:22px;pointer-events:none;transition:left var(--tl,.3s) cubic-bezier(.3,.85,.3,1),right var(--tr,.3s) cubic-bezier(.3,.85,.3,1)}
 /* Buttons: dark metal with a thin rim and a blue light from below. --on is how lit it is at rest: .main marks the one action that matters most in its place. */
 .btn{--on:.2;position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;border:2px solid transparent;color:#fff;font-weight:600;text-shadow:0 1px 2px rgb(0 0 0/.6);cursor:pointer;transition:transform .12s ease;
 background:linear-gradient(rgb(255 255 255/.045),transparent 55%) padding-box,radial-gradient(72% 105% at 50% 130%,rgb(150 168 255/calc(.8*var(--on))),rgb(124 146 255/calc(.28*var(--on))) 52%,transparent) padding-box,linear-gradient(#2b2d33,#202228 55%,#1c1e24) padding-box,linear-gradient(#73767e,#3d4047 24%,#1f2126 52%,color-mix(in srgb,#3a4470 calc(100%*var(--on)),#2c2e34) 74%,color-mix(in srgb,#9aa7e0 calc(100%*var(--on)),#5d6067)) border-box;
@@ -38,9 +42,11 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 .lane{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center}.lname{font-size:15px;font-weight:500}.strip{position:relative;height:36px;margin:10px 0}.strip svg{display:block}.strip,.track{will-change:transform} /* on layers of their own, so the card behind is not redrawn while they move */
 /* The part that has not played yet is dimmed. */
 .strip>:first-child{-webkit-mask-image:linear-gradient(90deg,#000 var(--at,50%),rgb(0 0 0/.28) 0);mask-image:linear-gradient(90deg,#000 var(--at,50%),rgb(0 0 0/.28) 0)}.head{position:absolute;top:-11px;bottom:-11px;width:2px;margin-left:-1px;background:#fff}
-.track{position:relative;height:44px}.track .head{top:-10px;bottom:50%}
-.bar{position:absolute;left:0;right:0;top:calc(50% - 1px);height:2px;border-radius:1px;background:#fff}.bar.rest{background:#34343b}
-.knob{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;transition:transform .15s ease}.track:hover .knob{transform:scale(1.25)}
+.track{position:relative;height:44px}.track .head{top:-10px;bottom:calc(50% + 9px);transition:bottom .2s ease}.scrub:active~.head{bottom:calc(50% + 14px)}
+.bar{position:absolute;left:0;right:0;top:calc(50% - 3px);height:6px;border-radius:3px;background:linear-gradient(90deg,#7c92ff,#aebaff)}.bar.rest{background:rgb(255 255 255/.2)}
+/* The knob is a white capsule that turns into clear glass while you drag it. */
+.knob{position:absolute;top:50%;width:32px;height:20px;margin:-10px 0 0 -16px;border-radius:10px;background:#f4f5fa;box-shadow:0 2px 8px rgb(0 0 0/.5),inset 0 -1px 2px rgb(124 146 255/.5);transition:transform .26s cubic-bezier(.3,1.5,.5,1),background-color .18s ease,box-shadow .18s ease}.track:hover .knob{transform:scale(1.08)}
+.scrub:active~.knob{transform:scale(1.42,1.5)!important;background:linear-gradient(rgb(255 255 255/.2),rgb(255 255 255/.03) 45%,rgb(174 186 255/.2));box-shadow:0 5px 14px rgb(0 0 0/.45),inset 0 0 0 .7px rgb(255 255 255/.5),inset 0 1px 1px rgb(255 255 255/.75),inset 0 -1px 2px rgb(174 186 255/.7)}
 .scrub{appearance:none;-webkit-appearance:none;position:absolute;z-index:1;top:0;left:-10px;width:calc(100% + 20px);height:100%;margin:0;opacity:0;cursor:grab;touch-action:pan-y}.scrub:active{cursor:grabbing}.scrub::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:48px}.scrub::-moz-range-thumb{width:20px;height:48px;border:0}
 .scrub:focus-visible~.knob{outline:2px solid #8b9cf5;outline-offset:4px}
 /* Tinted glass: --t is the color. The four program cards light up when pointed at. The page behind is nearly flat, so there is no backdrop blur: it would look the same and cost a lot. */
@@ -102,7 +108,7 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 .d-log .r{position:relative}.d-log .r::before{content:"";position:absolute;left:calc(13*var(--u));top:calc(8*var(--u));width:calc(5*var(--u));height:calc(5*var(--u));box-sizing:border-box;border:solid #ededf0;border-width:calc(1.4*var(--u)) calc(1.4*var(--u)) 0 0;transform:rotate(45deg)}.d-log .r .lv{margin:0}
 .sqs{display:flex;gap:2px;margin-left:auto}.sqs i{width:10px;height:10px;border-radius:2px;transition:background-color .2s ease}
 @media(min-width:1061px){.limit.ck,.limit.tl{right:auto;-webkit-backdrop-filter:none;backdrop-filter:none}.limit.ck{left:67.6%;top:59%;width:29.4%}.limit.tl{left:calc(47.3% + 48px);top:calc(11.2% + 13px);transform:translateY(-50%);background:radial-gradient(90% 90% at 80% 110%,rgb(124 146 255/.34),transparent),#191920}}
-@media(prefers-reduced-motion:reduce){.part,.knob,.btn,.btn::before,.tabs .pill,.tab,.d-head,.d-row{transition:none}.d-log ol{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.part,.knob,.btn,.btn::before,.tabs .pill,.tab,.nav a,.nav .lamp,.track .head,.d-head,.d-row{transition:none}.d-log ol{animation:none!important}}
 @media(max-width:1340px){.hero{min-height:0!important}.stage{position:relative!important;inset:auto!important;overflow:visible!important;height:540px;margin-top:-210px}.scene{left:calc(50% - 584px);top:-90px;transform:scale(.8);transform-origin:0 0}}
 @media(max-width:1200px){.start{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1060px){.point{display:none!important}.limit{position:static;width:330px;max-width:100%;margin-bottom:24px;box-shadow:none!important}.shotwrap{display:flex;flex-direction:column-reverse}}
@@ -127,17 +133,20 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 
 <div ref="{{ refs.s0 }}" class="hold">
 <section ref="{{ refs.hero }}" class="hero" style="position: relative; overflow: hidden; min-height: 816px; border: 1px solid #2a2a2f; border-radius: 16px; background: #0e0e11">
-  <header class="pad" style="position: relative; z-index: 3; box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 16px 56px; display: flex; align-items: center; justify-content: space-between; gap: 24px">
-    <a href="#top" aria-label="gct, home" style="display: flex; align-items: center; height: 44px">
-      <svg width="52" height="33" viewBox="0 0 139 89" aria-hidden="true"><path d="{{ logo }}" fill="#ededf0"></path><path d="{{ logoDot }}" fill="#8b9cf5"></path></svg>
-    </a>
-    <nav class="nav" aria-label="Main" style="display: flex; align-items: center; gap: 28px; font-size: 15px">
-      <a class="opt" href="#outage" style="color: #a0a0aa; line-height: 44px">How it works</a>
-      <a class="opt" href="#programs" style="color: #a0a0aa; line-height: 44px">Programs</a>
-      <a class="opt" href="#dashboard" style="color: #a0a0aa; line-height: 44px">Dashboard</a>
-      <a href="https://gct.mintlify.site" style="color: #a0a0aa; line-height: 44px">Docs</a>
-      <a class="btn" href="https://github.com/mihavo/gct" style="display: flex; align-items: center; height: 44px; padding: 0 17px; border-radius: 22px">GitHub</a>
-    </nav>
+  <header class="pad" style="position: relative; z-index: 3; box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 12px 56px">
+    <div class="navbar">
+      <a href="#top" aria-label="gct, home" style="display: flex; align-items: center; height: 44px">
+        <svg width="52" height="33" viewBox="0 0 139 89" aria-hidden="true"><path d="{{ logo }}" fill="#ededf0"></path><path d="{{ logoDot }}" fill="#8b9cf5"></path></svg>
+      </a>
+      <nav ref="{{ refs.nav }}" class="nav" aria-label="Main">
+        <span class="btn lamp" aria-hidden="true"></span>
+        <a class="opt" href="#outage">How it works</a>
+        <a class="opt" href="#programs">Programs</a>
+        <a class="opt" href="#dashboard">Dashboard</a>
+        <a href="https://gct.mintlify.site">Docs</a>
+        <a href="https://github.com/mihavo/gct">GitHub</a>
+      </nav>
+    </div>
   </header>
 
   <div id="top" class="pad top" style="position: relative; z-index: 2; box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 56px 56px 40px">
@@ -570,7 +579,7 @@ class Component extends DCLogic {
     this.t = 12;
     this.els = {};
     this.refs_ = {};
-    for (const k of ['off', 'r', 'a1', 'a2', 'a3', 'a4', 'g1', 'g2', 'm1', 'm2', 'y1', 'y2', 'ring', 'logs', 'w1', 'w2', 'w3', 'stage', 'limit', 'range', 'ph0', 'ph1', 'ph2', 'ph3', 'ph4', 'fill', 'knob', 'sh0', 'sh1', 'sh2', 'sh3', 'hero', 'b0', 'b1', 'b2', 'b3', 'b4', 'b5', 'foot', 's0', 's1', 's2', 's3', 's4']) this.refs_[k] = (el) => { this.els[k] = el; };
+    for (const k of ['off', 'r', 'a1', 'a2', 'a3', 'a4', 'g1', 'g2', 'm1', 'm2', 'y1', 'y2', 'ring', 'logs', 'w1', 'w2', 'w3', 'stage', 'limit', 'range', 'ph0', 'ph1', 'ph2', 'ph3', 'ph4', 'fill', 'knob', 'sh0', 'sh1', 'sh2', 'sh3', 'hero', 'b0', 'b1', 'b2', 'b3', 'b4', 'b5', 'foot', 'nav', 's0', 's1', 's2', 's3', 's4']) this.refs_[k] = (el) => { this.els[k] = el; };
     this.lanes = this.buildLanes();
     this.first = this.flow(46);
     this.word = this.sweep(20);
@@ -754,7 +763,25 @@ class Component extends DCLogic {
   listen() {
     this.stop = new AbortController();
     const on = (el, type, fn) => { if (el) el.addEventListener(type, fn, { passive: true, signal: this.stop.signal }); };
-    const { hero } = this.els;
+    const { hero, nav } = this.els;
+    const light = (link) => {
+      clearTimeout(this.unlit);
+      if (!nav || link === this.lit) return;
+      const links = [...nav.querySelectorAll('a')], rest = links[links.length - 1], to = link || rest;
+      const right = to.offsetLeft > (this.lit || rest).offsetLeft;
+      const set = (name, value) => nav.style.setProperty(name, value);
+      set('--tl', right ? '.44s' : '.28s'); set('--tr', right ? '.28s' : '.44s');
+      set('--l', to.offsetLeft + 'px'); set('--r', nav.offsetWidth - to.offsetLeft - to.offsetWidth + 'px');
+      for (const a of links) a.toggleAttribute('data-lit', a === link);
+      nav.toggleAttribute('data-away', !!link && link !== rest);
+      this.lit = link;
+    };
+    const unlight = () => { clearTimeout(this.unlit); this.unlit = setTimeout(() => light(null), 260); };
+    on(nav, 'pointerover', (e) => { const a = e.target.closest('a'); if (a && e.pointerType === 'mouse') light(a); });
+    on(nav, 'pointerleave', (e) => { if (e.pointerType === 'mouse') unlight(); });
+    on(nav, 'focusin', (e) => { if (e.target.matches(':focus-visible')) light(e.target.closest('a')); });
+    on(nav, 'focusout', unlight);
+    on(window, 'resize', () => { clearTimeout(this.unlit); this.lit = null; if (nav) { for (const k of ['--l', '--r']) nav.style.removeProperty(k); nav.removeAttribute('data-away'); for (const a of nav.querySelectorAll('a')) a.removeAttribute('data-lit'); } });
     const service = (e) => { const el = e.target.closest('[data-s]'); return el ? Number(el.getAttribute('data-s')) : -1; };
     on(hero, 'pointerover', (e) => {
       if (e.pointerType !== 'mouse') return;
@@ -846,7 +873,7 @@ class Component extends DCLogic {
       break;
     }
   }
-  componentWillUnmount() { if (this.stop) this.stop.abort(); if (this.sizes) this.sizes.disconnect(); if (this.view) this.view.disconnect(); cancelAnimationFrame(this.covering); clearTimeout(this.settling); if (this.push) this.push.remove(); clearTimeout(this.leave); cancelAnimationFrame(this.edging); clearInterval(this.timer); clearInterval(this.beats); clearInterval(this.typing); if (this.io3) this.io3.disconnect(); cancelAnimationFrame(this.player); clearInterval(this.refill); clearInterval(this.burster); if (this.io) this.io.disconnect(); if (this.io2) this.io2.disconnect(); clearTimeout(this.reset); if (this.mq) this.mq.removeEventListener('change', this.sync); }
+  componentWillUnmount() { if (this.stop) this.stop.abort(); if (this.sizes) this.sizes.disconnect(); if (this.view) this.view.disconnect(); cancelAnimationFrame(this.covering); clearTimeout(this.settling); if (this.push) this.push.remove(); clearTimeout(this.leave); clearTimeout(this.unlit); cancelAnimationFrame(this.edging); clearInterval(this.timer); clearInterval(this.beats); clearInterval(this.typing); if (this.io3) this.io3.disconnect(); cancelAnimationFrame(this.player); clearInterval(this.refill); clearInterval(this.burster); if (this.io) this.io.disconnect(); if (this.io2) this.io2.disconnect(); clearTimeout(this.reset); if (this.mq) this.mq.removeEventListener('change', this.sync); }
   copy(i, text) {
     const done = () => { this.setState({ copied: i }); clearTimeout(this.reset); this.reset = setTimeout(() => this.setState({ copied: -1 }), 1600); };
     try { navigator.clipboard.writeText(text).then(done, () => {}); } catch (e) {}
