@@ -121,8 +121,9 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 .sqs{display:flex;gap:2px;margin-left:auto}.sqs i{width:10px;height:10px;border-radius:2px;transition:background-color .2s ease}
 /* Tests: three recordings that share one place. All three are on the page, and the tabs show one of them. */
 .tests{display:grid;min-height:470px;margin-top:44px}.tests>div{grid-area:1/1;min-width:0}.tests h3{margin:0;font-size:18px;font-weight:500}.tests p{margin:0;text-wrap:pretty}.num{font-variant-numeric:tabular-nums}
-.pane{align-self:start;box-sizing:border-box;padding:24px 28px 20px;border:1px solid #2a2a30;border-radius:20px;background:linear-gradient(#151518,#111114)}
-.tests .end{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:20px;padding-top:16px;border-top:1px solid #26262b;font-size:14px;color:#a0a0aa}.tests .end p{flex:1 1 380px}.tests .end .btn{height:36px;padding:0 18px;border-radius:18px;font:600 14px Geist,system-ui,sans-serif}
+/* The same smoked glass as the outage demo, with the charts on its dark screen. */
+.pane{align-self:start;box-sizing:border-box;padding:16px}.pane .display{margin:0;padding:20px 24px 18px}.pane>.count{padding:4px 12px 14px}
+.tests .end{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;padding:18px 12px 6px;font-size:14px;color:#b4b5c0}.tests .end p{flex:1 1 380px}.tests .end .btn{height:36px;padding:0 18px;border-radius:18px;font:600 14px Geist,system-ui,sans-serif}
 .key{display:inline-flex;align-items:center;gap:8px}.key i{width:8px;height:8px}
 .count{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:#a0a0aa}.count b{display:inline-block;min-width:2.4ch;margin-left:4px;text-align:right;font-weight:500;color:#ededf0}.count .wide{min-width:5.6ch}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px}.two>div{min-width:0}.two .hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px}
@@ -135,14 +136,14 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 .presets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.presets button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;box-sizing:border-box;padding:12px;border:1.5px solid #2a2a30;border-radius:14px;background:#141417;color:#a0a0aa;font:600 15px Geist,system-ui,sans-serif;cursor:pointer;transition:border-color .2s ease,color .2s ease}.presets button:hover{border-color:#4a4a54;color:#fff}.presets svg{fill:#45454f;transition:fill .2s ease}.presets [aria-pressed=true]{border-color:#4fc476!important;color:#fff}.presets [aria-pressed=true] svg{fill:#4fc476}
 .pick{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-size:15px;color:#a0a0aa}.pick div{display:flex;gap:2px}.pick{white-space:nowrap}.pick button{min-width:42px;height:40px;padding:0 8px;white-space:nowrap;border:0;border-radius:10px;background:none;color:#8e8e99;font:500 15px Geist,system-ui,sans-serif;cursor:pointer}.pick button:hover{color:#fff}.pick [aria-pressed=true]{background:#26262b;color:#fff}
 .many dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px 28px;margin:18px 0 0}.many dt{font-size:15px;color:#a0a0aa}.many dd{margin:0;font-size:26px;line-height:1.3;font-weight:500;letter-spacing:-.02em}
-.lanes{margin-top:12px}.gate{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:end;font-size:15px;font-weight:500}.gate+.gate{margin-top:16px}.gate .wr{position:relative;height:72px;border-bottom:1px solid #2a2a30}.gate canvas{position:absolute;left:0;bottom:0;display:block}.gate em{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:rgb(255 107 107/.09);color:#ff9f98;font-size:14px;font-style:normal;font-weight:400}
+.gate{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:end;font-size:15px;font-weight:500}.gate+.gate{margin-top:16px}.gate .wr{position:relative;height:72px;border-bottom:1px solid #2a2a30}.gate canvas{position:absolute;left:0;bottom:0;display:block}.gate em{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:rgb(255 107 107/.09);color:#ff9f98;font-size:14px;font-style:normal;font-weight:400}
 @media(min-width:1061px){.limit.ck,.limit.tl{right:auto}.limit.ck{left:67.6%;top:59%;width:29.4%}.limit.tl{left:calc(47.3% + 48px);top:calc(11.2% + 13px);transform:translateY(-50%);background:radial-gradient(90% 90% at 80% 110%,rgb(124 146 255/.34),transparent),#191920}}
 @media(prefers-reduced-motion:reduce){.part,.knob,.btn,.btn::before,.go,.go::after,.tabs .pill,.tab,.nav a,.nav .lamp,.track .head,.d-head,.d-row{transition:none}.d-log ol{animation:none!important}}
 @media(max-width:1340px){.hero{min-height:0!important}.stage{position:relative!important;inset:auto!important;overflow:visible!important;height:540px;margin-top:-210px}.scene{left:calc(50% - 584px);top:-90px;transform:scale(.8);transform-origin:0 0}}
 @media(max-width:1200px){.start{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1060px){.point{display:none!important}.limit{position:static;width:330px;max-width:100%;margin-bottom:24px;box-shadow:none!important}.shotwrap{display:flex;flex-direction:column-reverse}}
 @media(max-width:1000px){.two,.many{grid-template-columns:minmax(0,1fr)}.tests{min-height:0}.stage{height:460px;margin-top:-70px}.scene{left:calc(50% - 560px);top:-20px;transform:scale(.62)}}
-@media(max-width:760px){.lit{--lamps:radial-gradient(130% 34% at 10% 104%,rgb(var(--t)/.4),rgb(var(--t)/.12) 50%,transparent),radial-gradient(110% 26% at 100% 82%,rgb(var(--t)/.24),transparent),radial-gradient(110% 24% at 80% -4%,rgb(var(--t)/.2),transparent)}.stage{height:380px;margin-top:-10px}.scene{left:calc(50% - 460px);top:-22px;transform:scale(.5)}.nav .opt{display:none}.navbar{padding-left:20px}.more{column-gap:14px!important}.pad{padding-left:20px!important;padding-right:20px!important}.sect{padding-top:60px!important}.shell{padding:14px 8px 20px 18px;font-size:13px}.step{flex-wrap:wrap}.step>span:nth-child(2){order:3;flex:1 0 100%}.step .copy{margin-left:auto}.probe{width:9px}.display{margin:0 10px;padding:16px 12px 4px}.tests .pane{padding:18px 16px}.run{height:200px}.gate{grid-template-columns:minmax(0,1fr);gap:4px}.gate+.gate{margin-top:12px}.many dl{grid-template-columns:minmax(0,1fr)}.limit button{height:44px!important}.log{font-size:13px!important;line-height:22px!important}.log div{white-space:normal!important}.lane{grid-template-columns:minmax(0,1fr)}.strip{margin:4px 0 14px}.head{top:-4px;bottom:-4px}.shot{overflow-x:auto!important;margin-right:-20px;border-right:0!important;border-radius:16px 0 0 0!important}.screen{width:760px}.word{margin-top:-8px}}
+@media(max-width:760px){.lit{--lamps:radial-gradient(130% 34% at 10% 104%,rgb(var(--t)/.4),rgb(var(--t)/.12) 50%,transparent),radial-gradient(110% 26% at 100% 82%,rgb(var(--t)/.24),transparent),radial-gradient(110% 24% at 80% -4%,rgb(var(--t)/.2),transparent)}.stage{height:380px;margin-top:-10px}.scene{left:calc(50% - 460px);top:-22px;transform:scale(.5)}.nav .opt{display:none}.navbar{padding-left:20px}.more{column-gap:14px!important}.pad{padding-left:20px!important;padding-right:20px!important}.sect{padding-top:60px!important}.shell{padding:14px 8px 20px 18px;font-size:13px}.step{flex-wrap:wrap}.step>span:nth-child(2){order:3;flex:1 0 100%}.step .copy{margin-left:auto}.probe{width:9px}.display{margin:0 10px;padding:16px 12px 4px}.pane{padding:10px}.pane .display{padding:16px 12px 14px}.pane>.count{padding:6px 8px 12px}.tests .end{padding:16px 8px 8px}.run{height:200px}.gate{grid-template-columns:minmax(0,1fr);gap:4px}.gate+.gate{margin-top:12px}.many dl{grid-template-columns:minmax(0,1fr)}.limit button{height:44px!important}.log{font-size:13px!important;line-height:22px!important}.log div{white-space:normal!important}.lane{grid-template-columns:minmax(0,1fr)}.strip{margin:4px 0 14px}.head{top:-4px;bottom:-4px}.shot{overflow-x:auto!important;margin-right:-20px;border-right:0!important;border-radius:16px 0 0 0!important}.screen{width:760px}.word{margin-top:-8px}}
 </style>
 </helmet>
 
@@ -475,8 +476,8 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
       </div>
     </div>
     <div ref="{{ refs.tests }}" class="tests">
-      <div class="pane" style="display: {{ test.hang }}">
-        <div class="two">
+      <div class="pane demo" style="display: {{ test.hang }}">
+        <div class="two display">
           <div>
             <div class="hd"><h3>Without gct</h3><div class="count num"><span>Waiting now <b ref="{{ refs.now0 }}">0</b></span><span>Longest wait <b ref="{{ refs.long0 }}" class="wide">30.0 s</b></span></div></div>
             <div class="run"><svg ref="{{ refs.hang0 }}" viewBox="0 0 455 270" preserveAspectRatio="none" role="img" aria-label="Without gct, requests wait up to 30 seconds, until the service works again"><path d="{{ hang0.wait }}" fill="#c9973f"></path><path d="{{ hang0.ok }}" fill="#8b9cf5"></path><path d="{{ hang0.bad }}" fill="#ff6b6b"></path></svg></div>
@@ -522,9 +523,9 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
         </div>
       </div>
 
-      <div class="pane" style="display: {{ test.restarts }}">
+      <div class="pane demo" style="display: {{ test.restarts }}">
         <div class="count num" style="font-size: 15px"><span>Requests sent <b ref="{{ refs.sent }}" class="wide" style="text-align: left">5,327</b></span><span>Failed <b style="text-align: left">0</b></span></div>
-        <div ref="{{ refs.lanes }}" class="lanes" role="img" aria-label="Three gates are off for 3 seconds each, one after another. The other two take the extra requests, and none fail.">
+        <div ref="{{ refs.lanes }}" class="lanes display" role="img" aria-label="Three gates are off for 3 seconds each, one after another. The other two take the extra requests, and none fail.">
           <sc-for list="{{ lanes }}" as="l" hint-placeholder-count="3">
             <div class="gate"><span>{{ l.name }}</span><div class="wr"><em style="left: {{ l.from }}; width: {{ l.width }}">off</em><canvas></canvas></div></div>
           </sc-for>
