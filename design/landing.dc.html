@@ -127,7 +127,14 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 .count{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:#a0a0aa}.count b{display:inline-block;min-width:2.4ch;margin-left:4px;text-align:right;font-weight:500;color:#ededf0}.count .wide{min-width:5.6ch}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px}.two>div{min-width:0}.two .hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px}
 .run{position:relative;height:250px;margin-top:14px}.run::before{content:"";position:absolute;left:8.79%;width:65.93%;top:0;bottom:0;background:#1c1c20}.run svg{position:absolute;inset:0;width:100%;height:100%}.under{position:relative;height:20px;margin-top:6px;font-size:13px;color:#8e8e99}.under span{position:absolute;white-space:nowrap}
-.many{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px 72px;align-content:start}.many dl{margin:24px 0 20px}.many dl div+div{margin-top:14px}.many dt{font-size:15px;color:#a0a0aa}.many dd{margin:0;font-size:26px;line-height:1.3;font-weight:500;letter-spacing:-.02em}.many svg{display:block;width:100%;height:auto}.many p{font-size:14px;color:#8e8e99}
+.many{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px 64px;align-content:start}.many svg{display:block;width:100%;height:auto}.many .cap{font-size:15px;color:#a0a0aa}
+/* The calculator: plus and minus, a dial to scroll or drag, three cards as shortcuts, and two settings. */
+.amount{display:flex;align-items:center;justify-content:space-between;margin-top:6px}.amount output{font-size:44px;line-height:52px;font-weight:500;letter-spacing:-.04em}.amount .btn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:50%}.amount .btn svg{width:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.dial{position:relative;margin-top:10px}.dial::after{content:"";position:absolute;left:50%;top:0;width:2px;height:30px;margin-left:-1px;background:#8b9cf5;pointer-events:none}.wheel{display:flex;box-sizing:border-box;height:58px;padding:0 calc(50% - 7px);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;touch-action:pan-x;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}.wheel:active{cursor:grabbing}.wheel::-webkit-scrollbar{display:none}.wheel:focus-visible{outline:2px solid #8b9cf5;outline-offset:2px;border-radius:8px}
+.wheel span{position:relative;flex:none;width:14px;height:58px}.wheel span::before{content:"";position:absolute;left:4px;top:8px;width:6px;height:6px;background:#4a4a54}.wheel .big::before{top:0;height:22px;background:#a0a0aa}.wheel em{position:absolute;left:50%;top:32px;transform:translateX(-50%);color:#8e8e99;font-size:13px;font-style:normal;white-space:nowrap}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.presets button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;box-sizing:border-box;padding:12px;border:1.5px solid #2a2a30;border-radius:14px;background:#141417;color:#a0a0aa;font:600 15px Geist,system-ui,sans-serif;cursor:pointer;transition:border-color .2s ease,color .2s ease}.presets button:hover{border-color:#4a4a54;color:#fff}.presets svg{fill:#45454f;transition:fill .2s ease}.presets [aria-pressed=true]{border-color:#4fc476!important;color:#fff}.presets [aria-pressed=true] svg{fill:#4fc476}
+.pick{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-size:15px;color:#a0a0aa}.pick div{display:flex;gap:2px}.pick{white-space:nowrap}.pick button{min-width:42px;height:40px;padding:0 8px;white-space:nowrap;border:0;border-radius:10px;background:none;color:#8e8e99;font:500 15px Geist,system-ui,sans-serif;cursor:pointer}.pick button:hover{color:#fff}.pick [aria-pressed=true]{background:#26262b;color:#fff}
+.many dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px 28px;margin:18px 0 0}.many dt{font-size:15px;color:#a0a0aa}.many dd{margin:0;font-size:26px;line-height:1.3;font-weight:500;letter-spacing:-.02em}
 .lanes{margin-top:12px}.gate{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:end;font-size:15px;font-weight:500}.gate+.gate{margin-top:16px}.gate .wr{position:relative;height:72px;border-bottom:1px solid #2a2a30}.gate canvas{position:absolute;left:0;bottom:0;display:block}.gate em{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:rgb(255 107 107/.09);color:#ff9f98;font-size:14px;font-style:normal;font-weight:400}
 @media(min-width:1061px){.limit.ck,.limit.tl{right:auto}.limit.ck{left:67.6%;top:59%;width:29.4%}.limit.tl{left:calc(47.3% + 48px);top:calc(11.2% + 13px);transform:translateY(-50%);background:radial-gradient(90% 90% at 80% 110%,rgb(124 146 255/.34),transparent),#191920}}
 @media(prefers-reduced-motion:reduce){.part,.knob,.btn,.btn::before,.go,.go::after,.tabs .pill,.tab,.nav a,.nav .lamp,.track .head,.d-head,.d-row{transition:none}.d-log ol{animation:none!important}}
@@ -135,7 +142,7 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 @media(max-width:1200px){.start{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1060px){.point{display:none!important}.limit{position:static;width:330px;max-width:100%;margin-bottom:24px;box-shadow:none!important}.shotwrap{display:flex;flex-direction:column-reverse}}
 @media(max-width:1000px){.two,.many{grid-template-columns:minmax(0,1fr)}.tests{min-height:0}.stage{height:460px;margin-top:-70px}.scene{left:calc(50% - 560px);top:-20px;transform:scale(.62)}}
-@media(max-width:760px){.lit{--lamps:radial-gradient(130% 34% at 10% 104%,rgb(var(--t)/.4),rgb(var(--t)/.12) 50%,transparent),radial-gradient(110% 26% at 100% 82%,rgb(var(--t)/.24),transparent),radial-gradient(110% 24% at 80% -4%,rgb(var(--t)/.2),transparent)}.stage{height:380px;margin-top:-10px}.scene{left:calc(50% - 460px);top:-22px;transform:scale(.5)}.nav .opt{display:none}.navbar{padding-left:20px}.more{column-gap:14px!important}.pad{padding-left:20px!important;padding-right:20px!important}.sect{padding-top:60px!important}.shell{padding:14px 8px 20px 18px;font-size:13px}.step{flex-wrap:wrap}.step>span:nth-child(2){order:3;flex:1 0 100%}.step .copy{margin-left:auto}.probe{width:9px}.display{margin:0 10px;padding:16px 12px 4px}.tests .pane{padding:18px 16px}.run{height:200px}.gate{grid-template-columns:minmax(0,1fr);gap:4px}.gate+.gate{margin-top:12px}.limit button{height:44px!important}.log{font-size:13px!important;line-height:22px!important}.log div{white-space:normal!important}.lane{grid-template-columns:minmax(0,1fr)}.strip{margin:4px 0 14px}.head{top:-4px;bottom:-4px}.shot{overflow-x:auto!important;margin-right:-20px;border-right:0!important;border-radius:16px 0 0 0!important}.screen{width:760px}.word{margin-top:-8px}}
+@media(max-width:760px){.lit{--lamps:radial-gradient(130% 34% at 10% 104%,rgb(var(--t)/.4),rgb(var(--t)/.12) 50%,transparent),radial-gradient(110% 26% at 100% 82%,rgb(var(--t)/.24),transparent),radial-gradient(110% 24% at 80% -4%,rgb(var(--t)/.2),transparent)}.stage{height:380px;margin-top:-10px}.scene{left:calc(50% - 460px);top:-22px;transform:scale(.5)}.nav .opt{display:none}.navbar{padding-left:20px}.more{column-gap:14px!important}.pad{padding-left:20px!important;padding-right:20px!important}.sect{padding-top:60px!important}.shell{padding:14px 8px 20px 18px;font-size:13px}.step{flex-wrap:wrap}.step>span:nth-child(2){order:3;flex:1 0 100%}.step .copy{margin-left:auto}.probe{width:9px}.display{margin:0 10px;padding:16px 12px 4px}.tests .pane{padding:18px 16px}.run{height:200px}.gate{grid-template-columns:minmax(0,1fr);gap:4px}.gate+.gate{margin-top:12px}.many dl{grid-template-columns:minmax(0,1fr)}.limit button{height:44px!important}.log{font-size:13px!important;line-height:22px!important}.log div{white-space:normal!important}.lane{grid-template-columns:minmax(0,1fr)}.strip{margin:4px 0 14px}.head{top:-4px;bottom:-4px}.shot{overflow-x:auto!important;margin-right:-20px;border-right:0!important;border-radius:16px 0 0 0!important}.screen{width:760px}.word{margin-top:-8px}}
 </style>
 </helmet>
 
@@ -490,20 +497,29 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 
       <div class="many" style="display: {{ test.many }}">
         <div>
-          <div class="tabs">
-            <span class="btn pill" aria-hidden="true" style="transform: {{ amount.pill }}"></span>
-            <sc-for list="{{ amount.tabs }}" as="t" hint-placeholder-count="3">
-              <button type="button" class="tab" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" aria-label="{{ t.label }}">{{ t.name }}</button>
+          <div class="cap">Services</div>
+          <div class="amount num">
+            <button type="button" class="btn" onClick="{{ calc.less }}" aria-label="Fewer services"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11"></path></svg></button>
+            <output>{{ calc.services }}</output>
+            <button type="button" class="btn" onClick="{{ calc.more }}" aria-label="More services"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M8 2.5v11"></path></svg></button>
+          </div>
+          <div class="dial"><div ref="{{ refs.strip }}" class="wheel num" tabindex="0" role="slider" aria-label="Number of services" aria-valuemin="1" aria-valuemax="4000" aria-valuenow="{{ calc.count }}"><sc-for list="{{ calc.ticks }}" as="t" hint-placeholder-count="49"><span class="{{ t.kind }}"><em>{{ t.label }}</em></span></sc-for></div></div>
+          <div class="presets num">
+            <sc-for list="{{ calc.cards }}" as="c" hint-placeholder-count="3">
+              <button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" aria-label="{{ c.label }}"><svg viewBox="0 0 60 40" aria-hidden="true"><path d="{{ c.path }}"></path></svg>{{ c.name }}</button>
             </sc-for>
           </div>
-          <dl class="num" aria-live="polite">
-            <div><dt>A request through the gate</dt><dd>{{ amount.took }}</dd></div>
-            <div><dt>Memory of the gate</dt><dd>{{ amount.memory }}</dd></div>
-            <div><dt>Checking every service once</dt><dd>{{ amount.check }}</dd></div>
-          </dl>
-          <p>Our test services answer at once. Checking your own takes as long as they need to answer.</p>
+          <div class="pick"><span>Each one answers in</span><div><sc-for list="{{ calc.answers }}" as="a" hint-placeholder-count="3"><button type="button" onClick="{{ a.pick }}" aria-pressed="{{ a.on }}">{{ a.name }}</button></sc-for></div></div>
+          <div class="pick" style="margin-top: 4px"><span>Checks at once</span><div><sc-for list="{{ calc.workers }}" as="w" hint-placeholder-count="3"><button type="button" onClick="{{ w.pick }}" aria-pressed="{{ w.on }}">{{ w.name }}</button></sc-for></div></div>
         </div>
-        <svg viewBox="0 0 894 354" role="img" aria-label="One square for each service"><rect width="900" height="360" fill="url(#svcOff)"></rect><rect width="900" height="{{ amount.full }}" fill="url(#svcOn)"></rect><rect y="{{ amount.full }}" width="{{ amount.rest }}" height="{{ amount.last }}" fill="url(#svcOn)"></rect></svg>
+        <div>
+          <svg viewBox="0 0 894 354" role="img" aria-label="One square for each service"><g transform="{{ calc.zoom }}"><rect width="1800" height="720" fill="url(#svcOff)"></rect><rect width="{{ calc.wide }}" height="{{ calc.full }}" fill="url(#svcOn)"></rect><rect y="{{ calc.full }}" width="{{ calc.rest }}" height="18" fill="url(#svcOn)"></rect></g></svg>
+          <dl class="num" aria-live="polite">
+            <div><dt>A request through the gate</dt><dd>{{ calc.took }}</dd></div>
+            <div><dt>Memory of the gate</dt><dd>{{ calc.memory }}</dd></div>
+            <div><dt>Checking all of them once</dt><dd>{{ calc.check }}</dd></div>
+          </dl>
+        </div>
       </div>
 
       <div class="pane" style="display: {{ test.restarts }}">
@@ -707,17 +723,23 @@ const columns = (q, n) => {
     return got;
   });
 };
-const SIZES = [[6, '0.60 ms', '17 MB', 'under 0.01 s'], [100, '0.59 ms', '18 MB', '0.01 s'], [1000, '0.63 ms', '22 MB', '0.25 s']];
+// The calculator. We measured the sizes below and estimate the ones in between. STOPS are the numbers on the dial.
+const STOPS = [[1, 10, 1], [20, 100, 10], [150, 1000, 50], [1250, 4000, 250]].flatMap(([a, b, by]) => Array.from({ length: (b - a) / by + 1 }, (_, i) => a + i * by));
+const MEMORY = [[1, 16], [100, 17.8], [1000, 21.5], [2000, 26.2], [4000, 34.1]];
+// Seconds that one round of checks costs the checker itself, with services that answer at once.
+const ROUND = [[1, 0.001], [100, 0.013], [500, 0.066], [1000, 0.24], [2000, 1], [4000, 3.9]];
+const between = (points, x) => { const i = Math.max(1, points.findIndex(([at]) => x <= at)), [a, b] = [points[i - 1], points[i]]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); };
+const clockText = (s) => (s < 0.1 ? 'under 0.1 s' : s < 9.95 ? 'about ' + s.toFixed(1) + ' s' : s < 59.5 ? 'about ' + Math.round(s) + ' s' : 'about ' + Math.floor(Math.round(s) / 60) + ' min ' + (Math.round(s) % 60 ? Math.round(s) % 60 + ' s' : ''));
 const TESTS = [
   ['Timeouts', 'We made orders hang for 30 seconds and sent it a request every second, directly and through the gate. Each line is one request, from the moment it was sent until the client got an answer.'],
-  ['Scale', 'We put 1,000 test services behind one gate and had one checker watch them all. Compared with 6 services, a request takes about 0.03 ms longer.'],
+  ['Scale', 'We measured one gate and one checker with up to 4,000 services. Scroll the dial to add or remove services, and see what that would mean for yours.'],
   ['Failover', 'We turned off three gates one after another, for 3 seconds each, while 60 clients kept sending requests. The other two gates took over every time.']
 ];
 
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { step: this.stepAt(12), playing: false, tab: 0, test: 0, size: 2, copied: -1, left: 10, last: 0, hot: -1, ck: { sec: 0, off: false, fails: 0, n: 0, past: Array(10).fill(true) }, tl: { sec: 30, find: '', still: false, added: 0 } };
+    this.state = { step: this.stepAt(12), playing: false, tab: 0, test: 0, stop: STOPS.indexOf(1000), answer: 50, workers: 4, copied: -1, left: 10, last: 0, hot: -1, ck: { sec: 0, off: false, fails: 0, n: 0, past: Array(10).fill(true) }, tl: { sec: 30, find: '', still: false, added: 0 } };
     this.lines = [];
     for (let n = 0; n < 30; n++) this.lines.push(...second(n));
     this.tokens = 10; this.lastOk = 0;
@@ -726,8 +748,10 @@ class Component extends DCLogic {
     this.drawn = {};
     this.refs_ = {};
     for (const k of ['off', 'r', 'a1', 'a2', 'a3', 'a4', 'g1', 'g2', 'm1', 'm2', 'y1', 'y2', 'ring', 'logs', 'w1', 'w2', 'w3', 'stage', 'limit', 'range', 'ph0', 'ph1', 'ph2', 'ph3', 'ph4', 'fill', 'knob', 'sh0', 'sh1', 'sh2', 'sh3', 'hero', 'b0', 'b1', 'b2', 'b3', 'b4', 'b5', 'foot', 'nav', 's0', 's1', 's2', 's3', 's4']) this.refs_[k] = (el) => { this.els[k] = el; };
-    for (const k of ['s5', 'tests', 'hang0', 'hang1', 'now0', 'now1', 'long0', 'long1', 'sent', 'each', 'lanes']) this.refs_[k] = (el) => { this.els[k] = el; };
+    for (const k of ['s5', 'tests', 'hang0', 'hang1', 'now0', 'now1', 'long0', 'long1', 'sent', 'each', 'lanes', 'strip']) this.refs_[k] = (el) => { this.els[k] = el; };
     this.hangs = HANG.map(draw);
+    this.ticks = STOPS.map((n) => { const big = [1, 10, 100, 500, 1000, 2000, 3000, 4000].includes(n); return { kind: big ? 'big' : '', label: big ? n.toLocaleString('en') : '' }; });
+    this.presets = [[6, 3, 2], [100, 6, 4], [1000, 12, 8]].map(([n, x, y]) => ({ n, name: n.toLocaleString('en'), label: n.toLocaleString('en') + ' services', path: Array.from({ length: x * y }, (_, i) => box(i % x * 60 / x, Math.floor(i / x) * 60 / x, 41 / x)).join('') }));
     this.gates = OFF.map(([a, b], i) => ({ name: 'Gate ' + (i + 1), from: a / 18 * 100 + '%', width: (b - a) / 18 * 100 + '%' }));
     this.lanes = this.buildLanes();
     this.first = this.flow(46);
@@ -874,6 +898,42 @@ class Component extends DCLogic {
     this.setState({ test });
     if (!this.mq.matches) requestAnimationFrame(() => requestAnimationFrame(() => this.testPlay()));
   }
+  // The dial: one stop is 14px wide. It can be scrolled, dragged, turned with the wheel or moved with the arrow keys.
+  dialTo(stop, jump) {
+    stop = Math.max(0, Math.min(STOPS.length - 1, stop));
+    const strip = this.els.strip;
+    if (strip) strip.scrollTo({ left: stop * 14, behavior: jump || this.mq.matches ? 'instant' : 'smooth' });
+    else this.setState({ stop });
+  }
+  dial() {
+    const strip = this.els.strip;
+    if (!strip) return;
+    const signal = this.stop.signal, at = () => Math.max(0, Math.min(STOPS.length - 1, Math.round(strip.scrollLeft / 14)));
+    let shown = false, from = null, rolled = 0;
+    // The view is hidden at first, so the dial gets its place when it appears.
+    this.fits2 = new ResizeObserver(() => { const now = strip.clientWidth > 0; if (now) { const keep = this.state.stop; shown = false; strip.scrollLeft = keep * 14; requestAnimationFrame(() => { shown = true; }); } else shown = false; });
+    this.fits2.observe(strip);
+    const rest = () => { clearTimeout(this.resting); this.resting = setTimeout(() => { if (shown && !from && Math.abs(strip.scrollLeft - at() * 14) > 1) this.dialTo(at()); }, 140); };
+    strip.addEventListener('scroll', () => { if (!shown) return; if (at() !== this.state.stop) this.setState({ stop: at() }); rest(); }, { passive: true, signal });
+    window.addEventListener('scroll', () => { rolled = performance.now(); }, { passive: true, signal });
+    strip.addEventListener('wheel', (e) => {
+      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // sideways scrolls by itself
+      const end = e.deltaY > 0 ? strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 1 : strip.scrollLeft <= 0;
+      if (end || performance.now() - rolled < 300) return; // let the page scroll past the dial
+      e.preventDefault();
+      e.stopPropagation();
+      strip.scrollLeft += e.deltaY * (e.deltaMode ? 9 : 0.28);
+    }, { passive: false, signal });
+    strip.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.button === 0) { from = [e.clientX, strip.scrollLeft]; strip.setPointerCapture(e.pointerId); } }, { signal });
+    strip.addEventListener('pointermove', (e) => { if (from) strip.scrollLeft = from[1] + from[0] - e.clientX; }, { passive: true, signal });
+    for (const type of ['pointerup', 'pointercancel']) strip.addEventListener(type, () => { if (from) { from = null; rest(); } }, { signal });
+    strip.addEventListener('keydown', (e) => {
+      const to = { ArrowLeft: this.state.stop - 1, ArrowDown: this.state.stop - 1, ArrowRight: this.state.stop + 1, ArrowUp: this.state.stop + 1, PageDown: this.state.stop - 9, PageUp: this.state.stop + 9, Home: 0, End: STOPS.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      this.dialTo(to, true);
+    }, { signal });
+  }
   run(on) {
     cancelAnimationFrame(this.player);
     if (on) {
@@ -961,6 +1021,7 @@ class Component extends DCLogic {
     this.listen();
     this.stack();
     if (this.els.limit) { this.io3 = new IntersectionObserver((e) => { this.near = e[e.length - 1].isIntersecting; }); this.io3.observe(this.els.limit); }
+    this.dial();
     if (this.els.lanes) {
       this.fits = new ResizeObserver(() => this.drawLanes());
       this.fits.observe(this.els.lanes.parentNode);
@@ -1108,7 +1169,7 @@ class Component extends DCLogic {
       break;
     }
   }
-  componentWillUnmount() { cancelAnimationFrame(this.tester); for (const o of [this.io, this.io2, this.io3, this.io4, this.fits]) if (o) o.disconnect(); if (this.stop) this.stop.abort(); if (this.sizes) this.sizes.disconnect(); if (this.view) this.view.disconnect(); cancelAnimationFrame(this.covering); clearTimeout(this.settling); if (this.push) this.push.remove(); clearTimeout(this.leave); clearTimeout(this.unlit); cancelAnimationFrame(this.edging); clearInterval(this.timer); clearInterval(this.beats); clearInterval(this.typing); if (this.io3) this.io3.disconnect(); cancelAnimationFrame(this.player); clearInterval(this.refill); clearInterval(this.burster); if (this.io) this.io.disconnect(); if (this.io2) this.io2.disconnect(); clearTimeout(this.reset); if (this.mq) this.mq.removeEventListener('change', this.sync); }
+  componentWillUnmount() { cancelAnimationFrame(this.tester); for (const o of [this.io, this.io2, this.io3, this.io4, this.fits, this.fits2]) if (o) o.disconnect(); if (this.stop) this.stop.abort(); if (this.sizes) this.sizes.disconnect(); if (this.view) this.view.disconnect(); cancelAnimationFrame(this.covering); clearTimeout(this.settling); if (this.push) this.push.remove(); clearTimeout(this.leave); clearTimeout(this.unlit); cancelAnimationFrame(this.edging); clearInterval(this.timer); clearInterval(this.beats); clearInterval(this.typing); if (this.io3) this.io3.disconnect(); cancelAnimationFrame(this.player); clearInterval(this.refill); clearInterval(this.burster); if (this.io) this.io.disconnect(); if (this.io2) this.io2.disconnect(); clearTimeout(this.reset); if (this.mq) this.mq.removeEventListener('change', this.sync); }
   copy(i, text) {
     const done = () => { this.setState({ copied: i }); clearTimeout(this.reset); this.reset = setTimeout(() => this.setState({ copied: -1 }), 1600); };
     try { navigator.clipboard.writeText(text).then(done, () => {}); } catch (e) {}
@@ -1202,12 +1263,16 @@ class Component extends DCLogic {
       text: TESTS[at][1], pill: `translateX(${at * 100}%)`, hang: show(0, 'block'), many: show(1, 'grid'), restarts: show(2, 'block'), again: () => this.testPlay(),
       tabs: TESTS.map(([name], i) => ({ name, on: i === at, pick: () => this.testPick(i) }))
     };
-    const [total, took, memory, check] = SIZES[this.state.size];
-    const amount = {
-      took, memory, check, pill: `translateX(${this.state.size * 100}%)`, full: Math.floor(total / 50) * 18, rest: total % 50 * 18, last: total % 50 ? 18 : 0,
-      tabs: SIZES.map(([n], i) => ({ name: n.toLocaleString('en'), label: n.toLocaleString('en') + ' services', on: i === this.state.size, pick: () => this.setState({ size: i }) }))
+    const { stop, answer: wait, workers } = this.state, total = STOPS[stop], across = total > 1000 ? 100 : 50;
+    const calc = {
+      services: total.toLocaleString('en'), count: total, ticks: this.ticks, less: () => this.dialTo(stop - 1), more: () => this.dialTo(stop + 1),
+      cards: this.presets.map((c) => ({ ...c, on: c.n === total, pick: () => this.dialTo(STOPS.indexOf(c.n)) })),
+      answers: [5, 50, 200].map((n) => ({ name: n + ' ms', on: n === wait, pick: () => this.setState({ answer: n }) })),
+      workers: [4, 10, 20].map((n) => ({ name: n, on: n === workers, pick: () => this.setState({ workers: n }) })),
+      took: 'about ' + (0.69 + total * 0.00002).toFixed(1) + ' ms', memory: 'about ' + Math.round(between(MEMORY, total)) + ' MB', check: clockText(Math.ceil(total / workers) * wait / 1000 + between(ROUND, total)),
+      zoom: across === 100 ? 'scale(.5)' : 'scale(1)', wide: across * 18, full: Math.floor(total / across) * 18, rest: total % across * 18
     };
-    return { test, amount, hang0: this.hangs[0], hang1: this.hangs[1], lanes: this.gates, rl, ck, tl, onChecker: tb === 1, onTailer: tb === 2, onGate: tb === 0, services, asked: services[Math.max(0, hot)].name, feed, phase, log, probes, calls, play, tabs, pill: `translateX(${tb * 100}%)`, shot: SHOTS[tb], shell, icons,
+    return { test, calc, hang0: this.hangs[0], hang1: this.hangs[1], lanes: this.gates, rl, ck, tl, onChecker: tb === 1, onTailer: tb === 2, onGate: tb === 0, services, asked: services[Math.max(0, hot)].name, feed, phase, log, probes, calls, play, tabs, pill: `translateX(${tb * 100}%)`, shot: SHOTS[tb], shell, icons,
       logo: bitmap(WORD, '#', 10, 8.6), logoDot: bitmap(WORD, '+', 10, 8.6), refs: this.refs_, first: this.first, word: this.word };
   }
 }
