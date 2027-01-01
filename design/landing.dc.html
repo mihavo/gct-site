@@ -70,14 +70,9 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 .lit{--grain:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgBAMAAAB54XoeAAAAMFBMVEX///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAv3aB7AAAAEHRSTlMCAAAAAAAAAAAAAAAAAAAAmYkauAAAACNJREFUeNrtwTEBAAAAwqD1T20Hb6AAAAAAAAAAAAAAAADgNzKgAAEQnddJAAAAAElFTkSuQmCC);--lamps:radial-gradient(50% 112% at 16% 108%,rgb(var(--t)/.42),rgb(var(--t)/.13) 50%,transparent),radial-gradient(42% 94% at 86% 96%,rgb(var(--t)/.34),rgb(var(--t)/.11) 50%,transparent),radial-gradient(34% 76% at 62% -12%,rgb(var(--t)/.2),rgb(var(--t)/.06) 50%,transparent)}
 .lit{background:linear-gradient(rgb(255 255 255/.05),transparent 130px) padding-box,var(--grain) padding-box,var(--lamps),linear-gradient(#15151a,#15151a) padding-box,linear-gradient(135deg,rgb(255 255 255/.4),rgb(255 255 255/.1) 30%,rgb(255 255 255/.06) 62%,rgb(255 255 255/.28)) border-box,linear-gradient(#0e0e11,#0e0e11) border-box;box-shadow:0 26px 54px -24px rgb(0 0 0/.9)}
 @media(min-width:1061px){.shot.lit{margin:-14px -14px 0;padding:14px 14px 0;border-radius:30px 30px 0 0!important}.shot.lit img{border-radius:16px 16px 0 0;outline:1px solid rgb(0 0 0/.5)}}
-.card{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;padding:31px 29px 17px;border-radius:30px}.card a{margin-top:auto!important;color:color-mix(in srgb,rgb(var(--t)) 72%,white)}.card a:hover{color:#fff}.card p{padding-bottom:12px}.pic{position:relative;display:block;flex:none;width:104px;height:104px;margin:-10px 0 -6px -10px}.pic img,.pic canvas{position:absolute;inset:0;width:100%;height:100%}.pic canvas{display:none}.pic.on canvas{display:block}.pic.on img{visibility:hidden}
-@media (hover:none){.card{box-shadow:inset 0 0 28px rgb(var(--t)/.16),0 24px 54px -22px rgb(var(--t)/.42)}}
-@media (hover:hover){
-.card:hover,.card:focus-within{box-shadow:0 22px 60px -14px rgb(var(--t)/.62)}
-.card::before,.card::after{content:"";position:absolute;z-index:-1;opacity:0;pointer-events:none;transition:opacity .35s ease}
-.card::before{left:-240px;top:-240px;width:480px;height:480px;background:radial-gradient(closest-side,rgb(var(--t)/.26),transparent);transform:translate(var(--mx,-999px),var(--my,-999px));will-change:transform}
-.card::after{inset:0;background:linear-gradient(transparent 70%,rgb(var(--t)/.16)),radial-gradient(100% 72% at 50% 112%,rgb(var(--t)/.26),transparent);will-change:opacity}
-.card:hover::before,.card:hover::after,.card:focus-within::after{opacity:1}}
+.card{position:relative;isolation:isolate;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;padding:32px 30px 20px;border-radius:30px;transition:transform .3s ease}.card::before,.card.hot::after{content:"";position:absolute;inset:0;z-index:-1;border:1px solid transparent;border-image-slice:380 212 236 380 fill;border-image-width:190px 106px 118px 190px;border-image-outset:64px;border-image-source:var(--img);pointer-events:none}
+.card.blue{--img:url(img/card-gate.webp);--lit:url(img/card-gate-lit.webp)}.card.violet{--img:url(img/card-issuer.webp);--lit:url(img/card-issuer-lit.webp)}.card.teal{--img:url(img/card-checker.webp);--lit:url(img/card-checker-lit.webp)}.card.orange{--img:url(img/card-tailer.webp);--lit:url(img/card-tailer-lit.webp)}.card a{margin-top:auto!important;color:color-mix(in srgb,rgb(var(--t)) 72%,white)}.card a:hover{color:#fff}.card p{padding-bottom:12px}.pic{position:relative;display:block;flex:none;width:104px;height:104px;margin:-10px 0 -6px -10px}.pic img,.pic canvas{position:absolute;inset:0;width:100%;height:100%}.pic canvas{display:none}.pic.on canvas{display:block}.pic.on img{visibility:hidden}
+@media (hover:hover){.card.hot::after{border-image-source:var(--lit);opacity:0;transition:opacity .35s ease;will-change:opacity}.card.hot:hover::after,.card.hot:focus-within::after{opacity:1}}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.card:hover{transform:scale(1.015)}}
 .top{pointer-events:none}.top h1,.top p,.top a{pointer-events:auto}.part{transition:opacity .2s ease,background-color .2s ease,border-color .2s ease}
 /* The Checker block: healthy, down and being tested, as one bar that moves. */
@@ -309,25 +304,25 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
   <div style="max-width: 1328px; margin: 0 auto">
     <h2 style="margin: 0; max-width: 620px; font-size: clamp(30px, 3vw, 42px); line-height: 1.12; letter-spacing: -0.036em; font-weight: 500; text-wrap: balance">The checker and the tailer also work without the rest</h2>
     <div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 20px">
-      <div ref="{{ refs.b0 }}" class="glass blue card">
+      <div ref="{{ refs.b0 }}" class="blue card hot">
         <span class="pic" data-pic="gate"><img src="img/tile-gate.webp" width="104" height="104" alt="" loading="lazy" decoding="async"></span>
         <h3 style="margin: 20px 0 0; font-size: 20px; font-weight: 500">Gate</h3>
         <p style="margin: 8px 0 0; color: #a0a0aa; text-wrap: pretty">The front door to your services. It checks who's knocking, turns away anyone sending too much, and shows everyone else to the right service.</p>
         <a href="https://gct.mintlify.site/gate" class="go" style="font-size: 15px">Gate docs</a>
       </div>
-      <div ref="{{ refs.b1 }}" class="glass violet card">
+      <div ref="{{ refs.b1 }}" class="violet card hot">
         <span class="pic" data-pic="issuer"><img src="img/tile-issuer.webp" width="104" height="104" alt="" loading="lazy" decoding="async"></span>
         <h3 style="margin: 20px 0 0; font-size: 20px; font-weight: 500">Issuer</h3>
         <p style="margin: 8px 0 0; color: #a0a0aa; text-wrap: pretty">Gives your clients a 10-minute pass in exchange for their API key. If a pass leaks, it soon stops working without you doing anything.</p>
         <a href="https://gct.mintlify.site/issuer" class="go" style="font-size: 15px">Issuer docs</a>
       </div>
-      <div ref="{{ refs.b2 }}" class="glass teal card">
+      <div ref="{{ refs.b2 }}" class="teal card hot">
         <span class="pic" data-pic="checker"><img src="img/tile-checker.webp" width="104" height="104" alt="" loading="lazy" decoding="async"></span>
         <h3 style="margin: 20px 0 0; font-size: 20px; font-weight: 500">Checker</h3>
         <p style="margin: 8px 0 0; color: #a0a0aa; text-wrap: pretty">Checks in on your services every few seconds and lets the gate know when one stops answering. You can point it at any URL.</p>
         <a href="https://gct.mintlify.site/checker" class="go" style="font-size: 15px">Checker docs</a>
       </div>
-      <div ref="{{ refs.b3 }}" class="glass orange card">
+      <div ref="{{ refs.b3 }}" class="orange card hot">
         <span class="pic" data-pic="tailer"><img src="img/tile-tailer.webp" width="104" height="104" alt="" loading="lazy" decoding="async"></span>
         <h3 style="margin: 20px 0 0; font-size: 20px; font-weight: 500">Tailer</h3>
         <p style="margin: 8px 0 0; color: #a0a0aa; text-wrap: pretty">Puts all your logs in one window, so you don't have to jump between terminals to piece together what happened.</p>
@@ -1083,8 +1078,6 @@ class Component extends DCLogic {
     });
     on(hero, 'pointerup', (e) => { if (e.pointerType !== 'mouse') { const i = service(e); this.trace(i === this.state.hot ? -1 : i); } });
     on(hero, 'pointerleave', (e) => { if (e.pointerType === 'mouse') this.trace(-1); });
-    on(window, 'pointermove', (e) => { if (e.pointerType === 'mouse' && !this.mq.matches) { this.mouse = [e.clientX, e.clientY]; if (!this.edging) this.edging = requestAnimationFrame(() => this.edges()); } });
-    on(document.documentElement, 'pointerleave', () => { this.mouse = [-9999, -9999]; this.edges(); });
   }
   // Light runs through the signs on the tiles while the mouse is over their card. Each tile has 32 pictures on one sheet, 8 in a row.
   tiles() {
@@ -1181,20 +1174,7 @@ class Component extends DCLogic {
       this.settling = setTimeout(settle, 220);
     }, on);
   }
-  // The light inside a program card follows the cursor.
-  edges() {
-    this.edging = 0;
-    const [mx, my] = this.mouse;
-    for (const k of ['b0', 'b1', 'b2', 'b3']) {
-      const el = this.els[k];
-      if (!el || !el.matches(':hover')) continue;
-      const b = el.getBoundingClientRect();
-      el.style.setProperty('--mx', Math.round(mx - b.left) + 'px');
-      el.style.setProperty('--my', Math.round(my - b.top) + 'px');
-      break;
-    }
-  }
-  componentWillUnmount() { cancelAnimationFrame(this.tester); for (const o of [this.io, this.io2, this.io3, this.io4, this.io5, this.fits, this.fits2]) if (o) o.disconnect(); if (this.stop) this.stop.abort(); if (this.sizes) this.sizes.disconnect(); if (this.view) this.view.disconnect(); cancelAnimationFrame(this.covering); clearTimeout(this.settling); if (this.push) this.push.remove(); clearTimeout(this.leave); clearTimeout(this.unlit); cancelAnimationFrame(this.edging); clearInterval(this.timer); cancelAnimationFrame(this.sliding); clearInterval(this.beats); clearInterval(this.typing); if (this.io3) this.io3.disconnect(); cancelAnimationFrame(this.player); clearInterval(this.refill); clearInterval(this.burster); if (this.io) this.io.disconnect(); if (this.io2) this.io2.disconnect(); clearTimeout(this.reset); if (this.mq) this.mq.removeEventListener('change', this.sync); }
+  componentWillUnmount() { cancelAnimationFrame(this.tester); for (const o of [this.io, this.io2, this.io3, this.io4, this.io5, this.fits, this.fits2]) if (o) o.disconnect(); if (this.stop) this.stop.abort(); if (this.sizes) this.sizes.disconnect(); if (this.view) this.view.disconnect(); cancelAnimationFrame(this.covering); clearTimeout(this.settling); if (this.push) this.push.remove(); clearTimeout(this.leave); clearTimeout(this.unlit); clearInterval(this.timer); cancelAnimationFrame(this.sliding); clearInterval(this.beats); clearInterval(this.typing); if (this.io3) this.io3.disconnect(); cancelAnimationFrame(this.player); clearInterval(this.refill); clearInterval(this.burster); if (this.io) this.io.disconnect(); if (this.io2) this.io2.disconnect(); clearTimeout(this.reset); if (this.mq) this.mq.removeEventListener('change', this.sync); }
   copy(i, text) {
     const done = () => { this.setState({ copied: i }); clearTimeout(this.reset); this.reset = setTimeout(() => this.setState({ copied: -1 }), 1600); };
     try { navigator.clipboard.writeText(text).then(done, () => {}); } catch (e) {}
