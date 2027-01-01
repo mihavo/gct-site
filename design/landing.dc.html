@@ -45,7 +45,7 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 .scene{position:absolute;top:0;left:max(0px,calc(50% - 720px));width:1440px;height:800px}
 .lane{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center}.lname{font-size:15px;font-weight:500}.strip{position:relative;height:36px;margin:10px 0}.strip svg{display:block}.strip,.track{will-change:transform} /* on layers of their own, so the card behind is not redrawn while they move */
 /* The part that has not played yet is dimmed. */
-.strip>:first-child{-webkit-mask-image:linear-gradient(90deg,#000 var(--at,50%),rgb(0 0 0/.28) 0);mask-image:linear-gradient(90deg,#000 var(--at,50%),rgb(0 0 0/.28) 0)}.head{position:absolute;top:-11px;bottom:-11px;width:2px;margin-left:-1px;background:#fff}
+.strip>:first-child{-webkit-mask-image:linear-gradient(90deg,#000 var(--at,50%),rgb(0 0 0/.42) 0);mask-image:linear-gradient(90deg,#000 var(--at,50%),rgb(0 0 0/.42) 0)}.head{position:absolute;top:-11px;bottom:-11px;width:2px;margin-left:-1px;background:#fff}
 .track{position:relative;height:44px}.track .head{top:-10px;bottom:calc(50% + 9px);transition:bottom .2s ease}.scrub:active~.head{bottom:calc(50% + 14px)}
 .bar{position:absolute;left:0;right:0;top:calc(50% - 3px);height:6px;border-radius:3px;background:linear-gradient(90deg,#7c92ff,#aebaff)}.bar.rest{background:rgb(255 255 255/.2)}
 /* The knob is a white capsule that turns into clear glass while you drag it. */
@@ -56,9 +56,12 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 /* Tinted glass: --t is the color. The four program cards light up when pointed at. The page behind is nearly flat, so there is no backdrop blur: it would look the same and cost a lot. */
 .glass{position:relative;isolation:isolate;overflow:hidden;border:1px solid transparent;border-radius:24px;background:linear-gradient(rgb(255 255 255/.075),transparent 110px) padding-box,radial-gradient(100% 72% at 50% 112%,rgb(var(--t)/.19),transparent) padding-box,linear-gradient(rgb(var(--t)/.085),rgb(var(--t)/.035)),linear-gradient(#131317,#131317) padding-box,linear-gradient(135deg,rgb(255 255 255/.5),rgb(255 255 255/.14) 32%,rgb(255 255 255/.08) 62%,rgb(255 255 255/.34)) border-box,linear-gradient(#0e0e11,#0e0e11) border-box;box-shadow:0 24px 54px -22px rgb(var(--t)/.1);transition:box-shadow .35s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
 .blue{--t:124 146 255}.violet{--t:176 136 250}.teal{--t:84 208 196}.sky{--t:92 184 245}
+/* The outage demo: matte black with a fine grain, lit in blue from below like the buttons. The timeline is a darker screen set into it. */
+.demo{position:relative;isolation:isolate;overflow:hidden;border:1.5px solid transparent;border-radius:24px;background:var(--grain) padding-box,radial-gradient(68% 60% at 50% 114%,rgb(150 168 255/.64),rgb(124 146 255/.22) 50%,transparent) padding-box,linear-gradient(#222328,#1b1c20) padding-box,linear-gradient(#54565e,#303238 18%,#25262b 55%,#3d4878 82%,#9caae8) border-box;box-shadow:0 0 0 1px #000,0 30px 70px -28px rgb(124 146 255/.42)}
+.display{margin:0 16px;padding:20px 20px 6px;border-radius:14px;background:#111115;box-shadow:inset 0 2px 7px rgb(0 0 0/.7),inset 0 0 0 1px rgb(255 255 255/.045)}
 /* Backlit frosted glass, for the other cards: a fine grain with soft lamps of the card's color behind it. */
 /* The grain is a small picture: drawing it with a filter kept the browser busy for seconds. */
-.lit,.slab{--grain:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgBAMAAAB54XoeAAAAMFBMVEX///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAv3aB7AAAAEHRSTlMCAAAAAAAAAAAAAAAAAAAAmYkauAAAACNJREFUeNrtwTEBAAAAwqD1T20Hb6AAAAAAAAAAAAAAAADgNzKgAAEQnddJAAAAAElFTkSuQmCC);--lamps:radial-gradient(50% 112% at 16% 108%,rgb(var(--t)/.42),rgb(var(--t)/.13) 50%,transparent),radial-gradient(42% 94% at 86% 96%,rgb(var(--t)/.34),rgb(var(--t)/.11) 50%,transparent),radial-gradient(34% 76% at 62% -12%,rgb(var(--t)/.2),rgb(var(--t)/.06) 50%,transparent)}
+.lit,.slab,.demo{--grain:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgBAMAAAB54XoeAAAAMFBMVEX///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAv3aB7AAAAEHRSTlMCAAAAAAAAAAAAAAAAAAAAmYkauAAAACNJREFUeNrtwTEBAAAAwqD1T20Hb6AAAAAAAAAAAAAAAADgNzKgAAEQnddJAAAAAElFTkSuQmCC);--lamps:radial-gradient(50% 112% at 16% 108%,rgb(var(--t)/.42),rgb(var(--t)/.13) 50%,transparent),radial-gradient(42% 94% at 86% 96%,rgb(var(--t)/.34),rgb(var(--t)/.11) 50%,transparent),radial-gradient(34% 76% at 62% -12%,rgb(var(--t)/.2),rgb(var(--t)/.06) 50%,transparent)}
 .lit{background:linear-gradient(rgb(255 255 255/.05),transparent 130px) padding-box,var(--grain) padding-box,var(--lamps),linear-gradient(#15151a,#15151a) padding-box,linear-gradient(135deg,rgb(255 255 255/.4),rgb(255 255 255/.1) 30%,rgb(255 255 255/.06) 62%,rgb(255 255 255/.28)) border-box,linear-gradient(#0e0e11,#0e0e11) border-box;box-shadow:0 26px 54px -24px rgb(0 0 0/.9)}
 @media(min-width:1061px){.shot.lit{margin:-14px -14px 0;padding:14px 14px 0;border-radius:30px 30px 0 0!important}.shot.lit img{border-radius:16px 16px 0 0;outline:1px solid rgb(0 0 0/.5)}}
 .card{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;padding:31px 29px 17px;border-radius:30px}.card a{margin-top:auto!important;color:color-mix(in srgb,rgb(var(--t)) 72%,white)}.card a:hover{color:#fff}.card p{padding-bottom:12px}
@@ -121,7 +124,7 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 @media(max-width:1200px){.start{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1060px){.point{display:none!important}.limit{position:static;width:330px;max-width:100%;margin-bottom:24px;box-shadow:none!important}.shotwrap{display:flex;flex-direction:column-reverse}}
 @media(max-width:1000px){.stage{height:460px;margin-top:-70px}.scene{left:calc(50% - 560px);top:-20px;transform:scale(.62)}}
-@media(max-width:760px){.lit{--lamps:radial-gradient(130% 34% at 10% 104%,rgb(var(--t)/.4),rgb(var(--t)/.12) 50%,transparent),radial-gradient(110% 26% at 100% 82%,rgb(var(--t)/.24),transparent),radial-gradient(110% 24% at 80% -4%,rgb(var(--t)/.2),transparent)}.stage{height:380px;margin-top:-10px}.scene{left:calc(50% - 460px);top:-22px;transform:scale(.5)}.nav .opt{display:none}.navbar{padding-left:20px}.more{column-gap:14px!important}.pad{padding-left:20px!important;padding-right:20px!important}.sect{padding-top:60px!important}.shell{padding:14px 8px 20px 18px;font-size:13px}.step{flex-wrap:wrap}.step>span:nth-child(2){order:3;flex:1 0 100%}.step .copy{margin-left:auto}.probe{width:9px}.limit button{height:44px!important}.log{font-size:13px!important;line-height:22px!important}.log div{white-space:normal!important}.lane{grid-template-columns:minmax(0,1fr)}.strip{margin:4px 0 14px}.head{top:-4px;bottom:-4px}.shot{overflow-x:auto!important;margin-right:-20px;border-right:0!important;border-radius:16px 0 0 0!important}.screen{width:760px}.word{margin-top:-8px}}
+@media(max-width:760px){.lit{--lamps:radial-gradient(130% 34% at 10% 104%,rgb(var(--t)/.4),rgb(var(--t)/.12) 50%,transparent),radial-gradient(110% 26% at 100% 82%,rgb(var(--t)/.24),transparent),radial-gradient(110% 24% at 80% -4%,rgb(var(--t)/.2),transparent)}.stage{height:380px;margin-top:-10px}.scene{left:calc(50% - 460px);top:-22px;transform:scale(.5)}.nav .opt{display:none}.navbar{padding-left:20px}.more{column-gap:14px!important}.pad{padding-left:20px!important;padding-right:20px!important}.sect{padding-top:60px!important}.shell{padding:14px 8px 20px 18px;font-size:13px}.step{flex-wrap:wrap}.step>span:nth-child(2){order:3;flex:1 0 100%}.step .copy{margin-left:auto}.probe{width:9px}.display{margin:0 10px;padding:16px 12px 4px}.limit button{height:44px!important}.log{font-size:13px!important;line-height:22px!important}.log div{white-space:normal!important}.lane{grid-template-columns:minmax(0,1fr)}.strip{margin:4px 0 14px}.head{top:-4px;bottom:-4px}.shot{overflow-x:auto!important;margin-right:-20px;border-right:0!important;border-radius:16px 0 0 0!important}.screen{width:760px}.word{margin-top:-8px}}
 </style>
 </helmet>
 
@@ -131,7 +134,7 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 <pattern id="pxOk" width="9" height="9" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="6" height="6" fill="#4fc476"></rect></pattern>
 <pattern id="pxOn" width="9" height="9" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="6" height="6" fill="#8b9cf5"></rect></pattern>
 <pattern id="pxStop" width="9" height="9" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="6" height="6" fill="#ff6b6b"></rect></pattern>
-<pattern id="pxOff" width="9" height="9" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="6" height="6" fill="#26262b"></rect></pattern>
+<pattern id="pxOff" width="9" height="9" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="6" height="6" fill="#34343c"></rect></pattern>
 <pattern id="field" width="26" height="26" patternUnits="userSpaceOnUse"><rect x="12" y="12" width="2" height="2" fill="#2f2f36"></rect></pattern>
 <pattern id="fieldDim" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="matrix(0.92 -0.25 0.42 0.6 0 0)"><rect x="12" y="12" width="2" height="2" fill="#222228"></rect></pattern>
 </defs>
@@ -245,28 +248,28 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
     <h2 style="margin: 0; max-width: 680px; font-size: clamp(30px, 3vw, 42px); line-height: 1.12; letter-spacing: -0.036em; font-weight: 500; text-wrap: balance">When a service goes down, the gate stops sending it requests</h2>
     <p style="margin: 16px 0 0; max-width: 620px; font-size: 17px; color: #a0a0aa; text-wrap: pretty">Watch what happens when your orders service crashes. gct spots it within seconds, stops sending traffic there, and picks up again once orders is back.</p>
 
-    <div ref="{{ refs.stage }}" class="glass lit blue" style="margin-top: 44px">
-      <div style="display: flex; align-items: center; gap: 20px; min-height: 60px; padding: 20px 28px; border-bottom: 1px solid #2a2a2f">
-        <button type="button" class="plain" onClick="{{ play.toggle }}" aria-label="{{ play.label }}" style="width: 48px; height: 48px; flex: none; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 50%"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="{{ play.icon }}" fill="currentColor"></path></svg></button>
+    <div ref="{{ refs.stage }}" class="demo" style="margin-top: 44px">
+      <div style="display: flex; align-items: center; gap: 20px; min-height: 60px; padding: 20px 28px">
+        <button type="button" class="btn" onClick="{{ play.toggle }}" aria-label="{{ play.label }}" style="width: 48px; height: 48px; flex: none; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 50%"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="{{ play.icon }}" fill="currentColor"></path></svg></button>
         <div style="min-width: 0; min-height: 56px; display: flex; flex-direction: column; justify-content: center">
           <div style="font-size: 20px; line-height: 1.3; font-weight: 500; color: {{ phase.color }}">{{ phase.title }}</div>
-          <div style="margin-top: 2px; font-size: 16px; color: #a0a0aa; text-wrap: pretty">{{ phase.text }}</div>
+          <div style="margin-top: 2px; font-size: 16px; color: #c3c4cf; text-wrap: pretty">{{ phase.text }}</div>
         </div>
       </div>
 
-      <div style="padding: 24px 28px 12px">
+      <div class="display">
         <div class="lane"><span></span><div style="position: relative; height: 24px; font-size: 14px; color: #c9c9d2; white-space: nowrap"><span style="position: absolute; left: 18.75%">orders crashes</span><span style="position: absolute; left: 64.58%">orders is back</span></div></div>
 
         <div class="lane"><span class="lname">orders</span><div ref="{{ refs.sh0 }}" class="strip">
-          <svg width="100%" height="36" aria-hidden="true"><rect width="100%" height="36" fill="url(#pxOff)"></rect><rect width="18.75%" height="36" fill="url(#pxUp)"></rect><svg x="64.58%" width="35.42%" height="36"><rect width="100%" height="36" fill="#131316"></rect><rect width="100%" height="36" fill="url(#pxUp)"></rect></svg></svg>
+          <svg width="100%" height="36" aria-hidden="true"><rect width="100%" height="36" fill="url(#pxOff)"></rect><rect width="18.75%" height="36" fill="url(#pxUp)"></rect><svg x="64.58%" width="35.42%" height="36"><rect width="100%" height="36" fill="#111115"></rect><rect width="100%" height="36" fill="url(#pxUp)"></rect></svg></svg>
           <i ref="{{ refs.ph0 }}" class="head" style="left: 50%"></i></div></div>
 
         <div class="lane"><span class="lname">Checker</span><div ref="{{ refs.sh1 }}" class="strip">
-          <svg width="100%" height="36" aria-hidden="true"><rect width="100%" height="36" fill="url(#pxOff)"></rect><sc-for list="{{ probes }}" as="p" hint-placeholder-count="12"><svg class="probe" x="{{ p.x }}" width="18" height="36"><rect width="100%" height="36" fill="#131316"></rect><rect width="100%" height="36" fill="{{ p.fill }}"></rect></svg></sc-for></svg>
+          <svg width="100%" height="36" aria-hidden="true"><rect width="100%" height="36" fill="url(#pxOff)"></rect><sc-for list="{{ probes }}" as="p" hint-placeholder-count="12"><svg class="probe" x="{{ p.x }}" width="18" height="36"><rect width="100%" height="36" fill="#111115"></rect><rect width="100%" height="36" fill="{{ p.fill }}"></rect></svg></sc-for></svg>
           <i ref="{{ refs.ph1 }}" class="head" style="left: 50%"></i></div></div>
 
         <div class="lane"><span class="lname">Gate</span><div ref="{{ refs.sh2 }}" class="strip">
-          <svg width="100%" height="36" aria-hidden="true"><rect width="37.5%" height="36" fill="url(#pxOn)"></rect><svg x="37.5%" width="33.33%" height="36"><rect width="100%" height="36" fill="#131316"></rect><rect width="100%" height="36" fill="url(#pxStop)"></rect></svg><svg x="70.83%" width="29.17%" height="36"><rect width="100%" height="36" fill="#131316"></rect><rect width="100%" height="36" fill="url(#pxOn)"></rect></svg></svg>
+          <svg width="100%" height="36" aria-hidden="true"><rect width="37.5%" height="36" fill="url(#pxOn)"></rect><svg x="37.5%" width="33.33%" height="36"><rect width="100%" height="36" fill="#111115"></rect><rect width="100%" height="36" fill="url(#pxStop)"></rect></svg><svg x="70.83%" width="29.17%" height="36"><rect width="100%" height="36" fill="#111115"></rect><rect width="100%" height="36" fill="url(#pxOn)"></rect></svg></svg>
           <i ref="{{ refs.ph2 }}" class="head" style="left: 50%"></i></div></div>
 
         <div class="lane"><span class="lname">Client gets</span><div ref="{{ refs.sh3 }}" class="strip mono" style="font-size: 14px; font-weight: 500">
@@ -279,8 +282,8 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
           <i ref="{{ refs.ph4 }}" class="head" style="left: 50%"></i><span ref="{{ refs.knob }}" class="knob" style="left: 50%"></span></div></div>
       </div>
 
-      <div style="padding: 20px 28px 24px; border-top: 1px solid #2a2a2f; background: rgb(0 0 0/.28)">
-        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px"><span style="font-size: 15px; font-weight: 500">Tailer</span><span class="mono" style="font-size: 13px; color: #a0a0aa">go run ./cmd/tailer | grep orders</span></div>
+      <div style="padding: 18px 28px 24px">
+        <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px"><span style="font-size: 15px; font-weight: 500">Tailer</span><span class="mono" style="font-size: 13px; color: #c3c4cf">go run ./cmd/tailer | grep orders</span></div>
         <div class="mono log" style="margin-top: 12px; height: 162px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; font-size: 14px; line-height: 27px">
           <sc-for list="{{ log }}" as="l" hint-placeholder-count="6"><div style="flex: none; white-space: pre; overflow: hidden; text-overflow: ellipsis; color: {{ l.color }}"><span style="color: {{ l.tag }}">{{ l.source }}</span> {{ l.text }}</div></sc-for>
         </div>
