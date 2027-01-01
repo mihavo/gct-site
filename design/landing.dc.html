@@ -230,7 +230,6 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
         <div class="slab blue" style="left: 600px; top: 500px; width: 470px; height: 338px; overflow: visible">
           <div style="box-sizing: border-box; height: 66px; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #2f2f36">
             <span style="display: flex; align-items: baseline; gap: 12px"><span style="font-size: 22px; font-weight: 600">Gate</span></span>
-            <span style="padding: 4px 12px; border-radius: 14px; background: #d5344a; color: #fff; font-size: 13px; font-weight: 500">2 of 6 turning away</span>
           </div>
           <sc-for list="{{ services }}" as="s" hint-placeholder-count="6">
             <div class="part" data-s="{{ s.i }}" style="box-sizing: border-box; height: 44px; padding: 0 22px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #27272c; border-radius: {{ s.round }}; background: {{ s.row }}; opacity: {{ s.o }}; font-size: 16px">
