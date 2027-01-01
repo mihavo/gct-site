@@ -20,7 +20,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3p
 .go::after{content:"";flex:none;width:12px;height:12px;margin-left:9px;background:currentColor;opacity:.75;-webkit-mask:var(--arrow) 0 0/12px 12px;mask:var(--arrow) 0 0/12px 12px;transition:transform .2s steps(2),opacity .18s ease}
 .go:is(:hover,:focus-visible)::after{transform:translateX(5px);opacity:1}
 /* Navigation: one bar with a light in it. The light rests on GitHub, the last link, and stretches to the link you point at: --l and --r are its two edges, and the edge in front moves faster. */
-.navbar{display:flex;align-items:center;justify-content:space-between;gap:24px;box-sizing:border-box;height:52px;padding:0 4px 0 20px;border-radius:26px;background:#121215;box-shadow:inset 0 0 0 1px #2a2a30,inset 0 2px 6px rgb(0 0 0/.5)}
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:24px;box-sizing:border-box;height:52px;padding:0 4px 0 44px;border-radius:26px;background:#121215;box-shadow:inset 0 0 0 1px #2a2a30,inset 0 2px 6px rgb(0 0 0/.5)}
 .nav{position:relative;display:flex;font-size:15px;font-weight:500}.nav a{position:relative;z-index:1;padding:0 14px;border-radius:22px;line-height:44px;color:#a0a0aa;transition:color .2s ease}.nav a:hover,.nav a[data-lit],.nav:not([data-away]) a:last-child{color:#fff}
 .nav .lamp{--on:.65;position:absolute;top:0;bottom:0;left:var(--l,calc(100% - 77px));right:var(--r,0px);border-radius:22px;pointer-events:none;transition:left var(--tl,.3s) cubic-bezier(.3,.85,.3,1),right var(--tr,.3s) cubic-bezier(.3,.85,.3,1)}
 /* Buttons: dark metal with a thin rim and a blue light from below. --on is how lit it is at rest: .main marks the one action that matters most in its place. */
@@ -117,7 +117,7 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 @media(max-width:1200px){.start{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1060px){.point{display:none!important}.limit{position:static;width:330px;max-width:100%;margin-bottom:24px;box-shadow:none!important}.shotwrap{display:flex;flex-direction:column-reverse}}
 @media(max-width:1000px){.stage{height:460px;margin-top:-70px}.scene{left:calc(50% - 560px);top:-20px;transform:scale(.62)}}
-@media(max-width:760px){.lit{--lamps:radial-gradient(130% 34% at 10% 104%,rgb(var(--t)/.4),rgb(var(--t)/.12) 50%,transparent),radial-gradient(110% 26% at 100% 82%,rgb(var(--t)/.24),transparent),radial-gradient(110% 24% at 80% -4%,rgb(var(--t)/.2),transparent)}.stage{height:380px;margin-top:-10px}.scene{left:calc(50% - 460px);top:-22px;transform:scale(.5)}.nav .opt{display:none}.more{column-gap:14px!important}.pad{padding-left:20px!important;padding-right:20px!important}.sect{padding-top:60px!important}.shell{padding:8px 6px 18px 18px;font-size:13px}.probe{width:9px}.limit button{height:44px!important}.log{font-size:13px!important;line-height:22px!important}.log div{white-space:normal!important}.lane{grid-template-columns:minmax(0,1fr)}.strip{margin:4px 0 14px}.head{top:-4px;bottom:-4px}.shot{overflow-x:auto!important;margin-right:-20px;border-right:0!important;border-radius:16px 0 0 0!important}.screen{width:760px}.word{margin-top:-8px}}
+@media(max-width:760px){.lit{--lamps:radial-gradient(130% 34% at 10% 104%,rgb(var(--t)/.4),rgb(var(--t)/.12) 50%,transparent),radial-gradient(110% 26% at 100% 82%,rgb(var(--t)/.24),transparent),radial-gradient(110% 24% at 80% -4%,rgb(var(--t)/.2),transparent)}.stage{height:380px;margin-top:-10px}.scene{left:calc(50% - 460px);top:-22px;transform:scale(.5)}.nav .opt{display:none}.navbar{padding-left:20px}.more{column-gap:14px!important}.pad{padding-left:20px!important;padding-right:20px!important}.sect{padding-top:60px!important}.shell{padding:8px 6px 18px 18px;font-size:13px}.probe{width:9px}.limit button{height:44px!important}.log{font-size:13px!important;line-height:22px!important}.log div{white-space:normal!important}.lane{grid-template-columns:minmax(0,1fr)}.strip{margin:4px 0 14px}.head{top:-4px;bottom:-4px}.shot{overflow-x:auto!important;margin-right:-20px;border-right:0!important;border-radius:16px 0 0 0!important}.screen{width:760px}.word{margin-top:-8px}}
 </style>
 </helmet>
 
@@ -137,7 +137,7 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 
 <div ref="{{ refs.s0 }}" class="hold">
 <section ref="{{ refs.hero }}" class="hero" style="position: relative; overflow: hidden; min-height: 816px; border: 1px solid #2a2a2f; border-radius: 16px; background: #0e0e11">
-  <header class="pad" style="position: relative; z-index: 3; box-sizing: border-box; max-width: 1440px; margin: 0 auto; padding: 12px 56px">
+  <header style="position: relative; z-index: 3; padding: 12px">
     <div class="navbar">
       <a href="#top" aria-label="gct, home" style="display: flex; align-items: center; height: 44px">
         <svg width="52" height="33" viewBox="0 0 139 89" aria-hidden="true"><path d="{{ logo }}" fill="#ededf0"></path><path d="{{ logoDot }}" fill="#8b9cf5"></path></svg>
