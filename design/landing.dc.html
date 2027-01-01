@@ -738,6 +738,24 @@ const TESTS = [
   ['Failover', 'We turned off three gates one after another, for 3 seconds each, while 60 clients kept sending requests. The other two gates took over every time.']
 ];
 
+// The wires in the hero: where each one starts, which way it goes, how long it is and how far apart its packets are.
+const WIRES = [
+  { k: 'a', big: true, x: -1248, y: 669, dx: 1, len: 1848, gap: 148.5, from: 0 },
+  ...[0, 1, 2, 3, 4, 5].map((s) => ({ s, k: s === 3 ? 'y' : s === 1 || s === 2 ? 'r' : 'a', x: 1078, y: 589 + s * 44, dx: 1, len: 121, gap: 165, from: 1848 + s * 77 })),
+  { k: 'g', x: 1275.5, y: 462, dy: 1, len: 110, gap: 242, from: 0 },
+  { k: 'm', x: 903.5, y: 854, dy: 1, len: 88, gap: 154, from: 0 },
+  { k: 'a', x: 333.5, y: 787, dy: -1, len: 88, gap: 374, from: 0 },
+];
+const tenth = (v) => Math.round(v * 10) / 10;
+// A rectangle on a wire from a to b, h wide, moved sideways by side, with corners of radius r. It is cut off where the wire ends.
+const part = (w, a, b, h, side, r = 0) => {
+  a = Math.max(0, a); b = Math.min(w.len, b);
+  if (b - a < 0.5) return '';
+  const [x, y, across, down] = w.dx ? [w.x + a, w.y + side - h / 2, b - a, h] : [w.x + side - h / 2, w.dy > 0 ? w.y + a : w.y - b, h, b - a];
+  r = tenth(Math.min(r, across / 2, down / 2));
+  const H = tenth(across - 2 * r), V = tenth(down - 2 * r), turn = (dx, dy) => (r ? `a${r} ${r} 0 0 1 ${dx * r} ${dy * r}` : '');
+  return `M${tenth(x + r)} ${tenth(y)}h${H}${turn(1, 1)}v${V}${turn(-1, 1)}h${-H}${turn(-1, -1)}v${-V}${turn(1, -1)}z`;
+};
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -755,7 +773,6 @@ class Component extends DCLogic {
     this.ticks = STOPS.map((n) => { const big = [1, 10, 100, 500, 1000, 2000, 3000, 4000].includes(n); return { kind: big ? 'big' : '', label: big ? n.toLocaleString('en') : '' }; });
     this.presets = [[6, 3, 2], [100, 6, 4], [1000, 12, 8]].map(([n, x, y]) => ({ n, name: n.toLocaleString('en'), label: n.toLocaleString('en') + ' services', path: Array.from({ length: x * y }, (_, i) => box(i % x * 60 / x, Math.floor(i / x) * 60 / x, 41 / x)).join('') }));
     this.gates = OFF.map(([a, b], i) => ({ name: 'Gate ' + (i + 1), from: a / 18 * 100 + '%', width: (b - a) / 18 * 100 + '%' }));
-    this.lanes = this.buildLanes();
     this.first = this.flow(46);
     this.word = this.sweep(20);
   }
@@ -952,36 +969,21 @@ class Component extends DCLogic {
     }
     if (on !== this.state.playing) this.setState({ playing: on });
   }
-  buildLanes() {
-    const out = [], P = 11;
-    // requests from the client into the gate
-    for (let i = 0; i < 168; i++) for (let l = -2; l <= 2; l++) out.push({ k: 'a', x: 600 - 1848 + i * P, y: 669 + l * P - 4, i, w: 1 - Math.abs(l) * 0.26, off: Math.abs(l) * 2, gap: 27 });
-    // gate to services, only where requests are forwarded
-    [0, 1, 2, 3, 4, 5].forEach((r) => {
-      const open = r !== 1 && r !== 2;
-      for (let i = 0; i < 11; i++) for (let l = -1; l <= 1; l++) out.push({ s: r, k: r === 3 ? 'y' : open ? 'a' : i < 2 ? 'r' : 'off', x: 1078 + i * P, y: 589 + r * 44 + l * P - 4, i: r === 3 ? i : i + 168 + r * 7, w: 1 - Math.abs(l) * 0.35, off: Math.abs(l), gap: 15 });
-    });
-    // probes from the checker down to the services
-    for (let i = 0; i < 10; i++) for (let l = -1; l <= 1; l++) out.push({ k: 'g', x: 1272 + l * P, y: 462 + i * P, i, w: 1 - Math.abs(l) * 0.5, off: Math.abs(l), gap: 22 });
-    // gate log lines to the tailer
-    for (let i = 0; i < 8; i++) for (let l = -1; l <= 1; l++) out.push({ k: 'm', x: 900 + l * P, y: 854 + i * P, i, w: 1 - Math.abs(l) * 0.5, off: Math.abs(l), gap: 14 });
-    // token from the issuer to the client
-    for (let i = 0; i < 8; i++) for (let l = -1; l <= 1; l++) out.push({ k: 'a', x: 330 + l * P, y: 780 - i * P, i, w: 1 - Math.abs(l) * 0.4, off: Math.abs(l), gap: 34 });
-    for (const c of out) c.box = box(c.x, c.y, 7);
-    return out;
-  }
+  // The moving packets in the hero, drawn into one path per color. Time t is in steps of 75 ms.
   flow(t) {
     const d = { off: '', r: '', a1: '', a2: '', a3: '', a4: '', g1: '', g2: '', m1: '', m2: '', y1: '', y2: '' };
-    const probe = (t + 30) % 64 / 2; // half-open: a single request on its way, then a pause
-    for (const c of this.lanes) {
-      const b = c.box;
-      if (this.state.hot >= 0 && c.s >= 0 && c.s !== this.state.hot) { d.off += b; continue; }
-      if (c.k === 'off' || c.k === 'r') { d[c.k] += b; continue; }
-      if (c.k === 'y') { const q = probe - c.i - c.off * 0.5; d[q >= 0 && q < 1.6 ? 'y2' : q >= 0 && q < 5 ? 'y1' : 'off'] += b; continue; }
-      const back = (((t - c.i - c.off) % c.gap) + c.gap) % c.gap;
-      const v = Math.max(0, 1 - back / 13) * c.w;
-      if (c.k === 'a') d[v > 0.86 ? 'a4' : v > 0.5 ? 'a3' : v > 0.24 ? 'a2' : v > 0.06 ? 'a1' : 'off'] += b;
-      else d[v > 0.6 ? c.k + '2' : v > 0.2 ? c.k + '1' : 'off'] += b;
+    for (const w of WIRES) {
+      const wide = w.big ? 18 : 12, long = w.big ? 54 : 30;
+      for (const side of [-1, 1]) d.off += part(w, 0, w.len, 1.6, side * (wide / 2 + 4));
+      if (this.state.hot >= 0 && w.s >= 0 && w.s !== this.state.hot) continue;
+      if (w.k === 'r') { d.r += part(w, 3, 16, wide, 0, 3); continue; }
+      const packet = (h) => {
+        d[w.k === 'a' ? 'a3' : w.k + '2'] += part(w, h - long, h, wide, 0, 4);
+        d[w.k === 'a' ? 'a4' : w.k + '1'] += part(w, h - 9, h - 5, wide - 7, 0, 1.5);
+      };
+      // search is being tested, so it gets a single request and then a pause
+      if (w.k === 'y') packet((t + 30) % 64 * 5.5);
+      else for (let h = (((t * 8 - w.from) % w.gap) + w.gap) % w.gap; h < w.len + long; h += w.gap) packet(h);
     }
     return d;
   }
@@ -1005,9 +1007,9 @@ class Component extends DCLogic {
       if (document.hidden) return;
       t++;
       this.now = t;
+      this.stepped = performance.now();
       if (this.out.has(this.els.foot) === false) this.put(this.sweep(t - 26));
       if (this.out.has(this.els.hero)) return;
-      this.put(this.flow(t));
       if (t % 27 === 0 && this.els.up) {
         const [up, down, text] = MOMENTS[t / 27 % MOMENTS.length];
         this.els.up.style.transform = `scaleX(${up / 6})`;
@@ -1022,8 +1024,10 @@ class Component extends DCLogic {
       if (logs && t % 16 === 0) { row++; logs.style.transition = 'transform .4s ease'; logs.style.transform = 'translateY(' + row * -27 + 'px)'; }
       if (logs && t % 16 === 9 && row >= FEED.length) { row = 0; logs.style.transition = 'none'; logs.style.transform = 'none'; }
     };
+    // The packets also move between two steps, so they slide instead of jumping.
+    const slide = () => { if (!document.hidden && !this.out.has(this.els.hero)) this.put(this.flow(this.at())); };
     this.mq = matchMedia('(prefers-reduced-motion: reduce)');
-    this.sync = () => { clearInterval(this.timer); clearInterval(this.beats); if (!this.mq.matches) { this.timer = setInterval(tick, 75); this.beats = setInterval(() => this.beat(), 1000); } };
+    this.sync = () => { clearInterval(this.timer); clearInterval(this.slides); clearInterval(this.beats); if (!this.mq.matches) { this.timer = setInterval(tick, 75); this.slides = setInterval(slide, 33); this.beats = setInterval(() => this.beat(), 1000); } };
     this.mq.addEventListener('change', this.sync);
     this.sync();
     this.seek(this.t);
@@ -1051,6 +1055,7 @@ class Component extends DCLogic {
       }
     }
   }
+  at() { return this.now + (this.stepped ? Math.min(1, (performance.now() - this.stepped) / 75) : 0); }
   put(paths) { for (const k in paths) if (this.els[k] && this.drawn[k] !== paths[k]) this.els[k].setAttribute('d', this.drawn[k] = paths[k]); }
   // Highlight one service in the hero, or none with -1.
   trace(i) {
@@ -1063,7 +1068,7 @@ class Component extends DCLogic {
       logs.style.transform = i < 0 ? this.scrolled : 'none';
     }
     if (this.els.ring && this.mq.matches) this.els.ring.style.opacity = i >= 0 && i !== 3 ? 0 : 0.35;
-    this.setState({ hot: i }, () => this.put(this.flow(this.now)));
+    this.setState({ hot: i }, () => this.put(this.flow(this.at())));
   }
   listen() {
     this.stop = new AbortController();
@@ -1178,7 +1183,7 @@ class Component extends DCLogic {
       break;
     }
   }
-  componentWillUnmount() { cancelAnimationFrame(this.tester); for (const o of [this.io, this.io2, this.io3, this.io4, this.fits, this.fits2]) if (o) o.disconnect(); if (this.stop) this.stop.abort(); if (this.sizes) this.sizes.disconnect(); if (this.view) this.view.disconnect(); cancelAnimationFrame(this.covering); clearTimeout(this.settling); if (this.push) this.push.remove(); clearTimeout(this.leave); clearTimeout(this.unlit); cancelAnimationFrame(this.edging); clearInterval(this.timer); clearInterval(this.beats); clearInterval(this.typing); if (this.io3) this.io3.disconnect(); cancelAnimationFrame(this.player); clearInterval(this.refill); clearInterval(this.burster); if (this.io) this.io.disconnect(); if (this.io2) this.io2.disconnect(); clearTimeout(this.reset); if (this.mq) this.mq.removeEventListener('change', this.sync); }
+  componentWillUnmount() { cancelAnimationFrame(this.tester); for (const o of [this.io, this.io2, this.io3, this.io4, this.fits, this.fits2]) if (o) o.disconnect(); if (this.stop) this.stop.abort(); if (this.sizes) this.sizes.disconnect(); if (this.view) this.view.disconnect(); cancelAnimationFrame(this.covering); clearTimeout(this.settling); if (this.push) this.push.remove(); clearTimeout(this.leave); clearTimeout(this.unlit); cancelAnimationFrame(this.edging); clearInterval(this.timer); clearInterval(this.slides); clearInterval(this.beats); clearInterval(this.typing); if (this.io3) this.io3.disconnect(); cancelAnimationFrame(this.player); clearInterval(this.refill); clearInterval(this.burster); if (this.io) this.io.disconnect(); if (this.io2) this.io2.disconnect(); clearTimeout(this.reset); if (this.mq) this.mq.removeEventListener('change', this.sync); }
   copy(i, text) {
     const done = () => { this.setState({ copied: i }); clearTimeout(this.reset); this.reset = setTimeout(() => this.setState({ copied: -1 }), 1600); };
     try { navigator.clipboard.writeText(text).then(done, () => {}); } catch (e) {}
