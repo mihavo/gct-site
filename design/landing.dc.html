@@ -23,9 +23,13 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 .btn::before,.btn::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;opacity:0;pointer-events:none}
 .btn::before{background:radial-gradient(80% 125% at 50% 112%,rgb(150 168 255/.46),transparent);transition:opacity .2s ease}
 .btn::after{background:rgb(0 0 0/.16);box-shadow:inset 0 2px 5px rgb(0 0 0/.55)}
-.btn:hover{color:#fff}.btn:hover::before,.copy:hover .btn::before{opacity:1}
-.btn:active,.copy:active .btn{transform:translateY(1px) scale(.985)}.btn:active::after,.copy:active .btn::after{opacity:1}
-.tab[aria-pressed=true]{--on:.65}.tab[aria-pressed=false]{background:none;box-shadow:none;color:#a0a0aa;text-shadow:none}.tab[aria-pressed=false]:hover{color:#fff}
+.btn:hover{color:#fff}.btn:hover::before{opacity:1}
+.btn:active{transform:translateY(1px) scale(.985)}.btn:active::after{opacity:1}
+/* Dashboard tabs: three equal columns, so the lit pill behind them slides by exactly its own width. */
+.tabs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:26px;background:#1a1a1e}
+.tabs .pill{--on:.65;position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:22px;pointer-events:none;transition:transform .32s cubic-bezier(.3,.8,.3,1)}
+.tab{position:relative;height:44px;padding:0 20px;border:0;border-radius:22px;background:none;color:#a0a0aa;font:600 15px Geist,system-ui,sans-serif;cursor:pointer;transition:color .2s ease}
+.tab:hover,.tab[aria-pressed=true]{color:#fff}
 .slab{position:absolute;box-sizing:border-box;border:1px solid #3a3a42;border-radius:18px;background:linear-gradient(200deg,rgb(255 255 255/.05),transparent 60%),var(--grain),var(--lamps) #17171c;box-shadow:-1.3px 2.8px 0 #2b2b31,-2.6px 5.6px 0 #27272c,-3.8px 8.4px 0 #232328,-5.1px 11.2px 0 #1f1f23,-6.4px 14px 0 #1b1b1f,-38px 84px 70px rgba(0,0,0,.75)}
 .limit{position:absolute;right:42.5%;top:68.2%;width:330px;background:radial-gradient(90% 90% at 80% 110%,rgb(124 146 255/.34),transparent),rgb(24 24 32/.66);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 16px 40px rgba(0,0,0,.55)}.tk i{transition:background .15s ease}
 .scene{position:absolute;top:0;left:max(0px,calc(50% - 720px));width:1440px;height:800px}
@@ -56,7 +60,10 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 .top{pointer-events:none}.top h1,.top p,.top a{pointer-events:auto}.part{transition:opacity .2s ease,background-color .2s ease,border-color .2s ease}
 .start{max-width:1328px;margin:0 auto;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:40px 72px}
 .shell{min-width:0;box-sizing:border-box;padding:14px 14px 24px 28px;font-size:14px;line-height:1.85}.cmds+.cmds{margin-top:14px}.cmd{padding:0 14px 0 2ch;text-indent:-2ch;white-space:pre-wrap;overflow-wrap:anywhere}.ps{color:#8b9cf5;user-select:none;-webkit-user-select:none}
-.copy{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:none;cursor:pointer}.copy:hover{color:#fff!important}.copy .btn{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;color:inherit}
+.copy{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:none;cursor:pointer}.copy:hover{color:#fff!important}.copy .plain{width:32px;height:32px;color:inherit}
+/* Small icon buttons stay plain: no metal, just a soft round fill when pointed at. */
+.plain{display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:none;color:#ededf0;cursor:pointer;transition:background-color .15s ease}
+.plain:hover,.copy:hover .plain{background:rgb(255 255 255/.09)}.plain:active,.copy:active .plain{background:rgb(255 255 255/.15)}
 .sect,.foot{position:relative}.sect>div,.foot>div{position:relative}.dots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* Once its end is reached, a section resists: it gives way by only a few px while you keep scrolling, then it moves on with the next one.
    --friction is how hard it resists: 0 is off, 1 takes three pushes of the wheel, 2 takes five. */
@@ -67,7 +74,7 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 .hold>.sect,#start{display:flex;flex-direction:column;justify-content:center}.hold>.sect>div,#start>div{width:100%;box-sizing:border-box}#dashboard>.sect{justify-content:flex-end}}
 .push{position:fixed;z-index:9;left:50%;bottom:24px;width:86px;height:6px;margin-left:-43px;opacity:0;pointer-events:none;background:repeating-linear-gradient(90deg,#34343b 0 6px,transparent 6px 10px)}.push i{display:block;width:0;height:6px;background:repeating-linear-gradient(90deg,#8b9cf5 0 6px,transparent 6px 10px)}
 .mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
-@media(prefers-reduced-motion:reduce){.part,.knob,.btn,.btn::before{transition:none}}
+@media(prefers-reduced-motion:reduce){.part,.knob,.btn,.btn::before,.tabs .pill,.tab{transition:none}}
 @media(max-width:1340px){.hero{min-height:0!important}.stage{position:relative!important;inset:auto!important;overflow:visible!important;height:540px;margin-top:-210px}.scene{left:calc(50% - 584px);top:-90px;transform:scale(.8);transform-origin:0 0}}
 @media(max-width:1200px){.start{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1060px){.point{display:none!important}.limit{position:static;width:330px;max-width:100%;margin-bottom:24px;box-shadow:none!important}.shotwrap{display:flex;flex-direction:column-reverse}}
@@ -110,7 +117,7 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
     <p style="margin: 22px 0 0; max-width: 470px; font-size: 18px; line-height: 1.5; color: #a0a0aa; text-wrap: pretty">Put gct in front of your services and let them focus on their actual job. If one goes down, people get a quick error instead of an endless spinner.</p>
     <div style="margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px">
       <a class="btn main" href="#start" style="display: flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 24px">Run the demo</a>
-      <a class="btn" href="https://gct.mintlify.site/guides/deploy" style="display: flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 24px">Set it up for your services</a>
+      <a class="btn" href="https://gct.mintlify.site/guides/deploy" style="display: flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 24px">Set it up</a>
     </div>
   </div>
 
@@ -191,7 +198,7 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 
     <div ref="{{ refs.stage }}" class="glass lit blue" style="margin-top: 44px">
       <div style="display: flex; align-items: center; gap: 20px; min-height: 60px; padding: 20px 28px; border-bottom: 1px solid #2a2a2f">
-        <button type="button" class="btn" onClick="{{ play.toggle }}" aria-label="{{ play.label }}" style="width: 48px; height: 48px; flex: none; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 50%"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="{{ play.icon }}" fill="currentColor"></path></svg></button>
+        <button type="button" class="plain" onClick="{{ play.toggle }}" aria-label="{{ play.label }}" style="width: 48px; height: 48px; flex: none; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 50%"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="{{ play.icon }}" fill="currentColor"></path></svg></button>
         <div style="min-width: 0; min-height: 56px; display: flex; flex-direction: column; justify-content: center">
           <div style="font-size: 20px; line-height: 1.3; font-weight: 500; color: {{ phase.color }}">{{ phase.title }}</div>
           <div style="margin-top: 2px; font-size: 16px; color: #a0a0aa; text-wrap: pretty">{{ phase.text }}</div>
@@ -282,9 +289,10 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
         <h2 style="margin: 0; max-width: 620px; font-size: clamp(30px, 3vw, 42px); line-height: 1.12; letter-spacing: -0.036em; font-weight: 500; text-wrap: balance">A dashboard that shows what is failing, and why</h2>
         <p style="margin: 16px 0 0; max-width: 560px; font-size: 17px; color: #a0a0aa; text-wrap: pretty">Open it to see which service is in trouble and what gct is doing about it. It also shows your rate limit, which you can try out right here.</p>
       </div>
-      <div style="display: flex; gap: 4px; padding: 4px; border-radius: 26px; background: #1a1a1e">
+      <div class="tabs">
+        <span class="btn pill" aria-hidden="true" style="transform: {{ pill }}"></span>
         <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
-          <button type="button" class="btn tab" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="height: 44px; padding: 0 20px; border-radius: 22px; font: 600 15px Geist, system-ui, sans-serif">{{ t.name }}</button>
+          <button type="button" class="tab" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}">{{ t.name }}</button>
         </sc-for>
       </div>
     </div>
@@ -327,7 +335,7 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
     <div ref="{{ refs.b5 }}" class="shell glass lit violet mono">
       <sc-for list="{{ shell }}" as="g" hint-placeholder-count="3">
         <div class="cmds">
-          <div style="display: flex; align-items: center; justify-content: space-between; color: #a6a6b0"><span># {{ g.name }}</span><button type="button" class="copy" onClick="{{ g.copy }}" aria-label="{{ g.label }}" style="color: {{ g.tint }}"><span class="btn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ g.icon }}"></path></svg></span></button></div>
+          <div style="display: flex; align-items: center; justify-content: space-between; color: #a6a6b0"><span># {{ g.name }}</span><button type="button" class="copy" onClick="{{ g.copy }}" aria-label="{{ g.label }}" style="color: {{ g.tint }}"><span class="plain"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ g.icon }}"></path></svg></span></button></div>
           <sc-for list="{{ g.lines }}" as="l" hint-placeholder-count="3"><div class="cmd"><span class="ps" aria-hidden="true">$ </span><sc-for list="{{ l }}" as="c" hint-placeholder-count="2"><span style="color: {{ c.color }}; white-space: {{ c.wrap }}">{{ c.text }}</span></sc-for></div></sc-for>
         </div>
       </sc-for>
@@ -745,7 +753,7 @@ class Component extends DCLogic {
       color: { 200: '#78d796', 429: '#ff9f98' }[this.state.last] || '#a0a0aa',
       send: () => { clearInterval(this.burster); this.send(); }, burst: () => this.burst()
     };
-    return { rl, onGate: tb === 0, services, asked: services[Math.max(0, hot)].name, feed, phase, log, probes, calls, play, tabs, shot: SHOTS[tb], shell, icons,
+    return { rl, onGate: tb === 0, services, asked: services[Math.max(0, hot)].name, feed, phase, log, probes, calls, play, tabs, pill: `translateX(${tb * 100}%)`, shot: SHOTS[tb], shell, icons,
       logo: bitmap(WORD, '#', 10, 8.6), logoDot: bitmap(WORD, '+', 10, 8.6), refs: this.refs_, first: this.first, word: this.word };
   }
 }
