@@ -40,7 +40,12 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 .tabs .pill{--on:.65;position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:22px;pointer-events:none;transition:transform .32s cubic-bezier(.3,.8,.3,1)}
 .tab{position:relative;height:44px;padding:0 20px;border:0;border-radius:22px;background:none;color:#a0a0aa;font:600 15px Geist,system-ui,sans-serif;cursor:pointer;transition:color .2s ease}
 .tab:hover,.tab[aria-pressed=true]{color:#fff}
-.slab{position:absolute;box-sizing:border-box;border:1px solid #3a3a42;border-radius:18px;background:linear-gradient(200deg,rgb(255 255 255/.05),transparent 60%),var(--grain),var(--lamps) #17171c;box-shadow:-1.3px 2.8px 0 #2b2b31,-2.6px 5.6px 0 #27272c,-3.8px 8.4px 0 #232328,-5.1px 11.2px 0 #1f1f23,-6.4px 14px 0 #1b1b1f,-38px 84px 70px rgba(0,0,0,.75)}
+.slab{position:absolute;box-sizing:border-box;text-shadow:0 1px 1px rgb(0 0 0/.55)}
+.blocks{position:absolute;left:-20px;top:56px;width:1480px;height:848px;max-width:none}.scene picture{display:contents}
+.bulbs{position:absolute;left:1013px;top:78.2px;width:366.1px;height:197.1px}.bulbs i{position:absolute;inset:0;background-size:100% 100%;opacity:0;transition:opacity .35s ease}.bulbs .on{opacity:1}
+.bulbs .up{background-image:url(img/hero-lamps-up.webp)}.bulbs .down{background-image:url(img/hero-lamps-down.webp)}.bulbs .wait{background-image:url(img/hero-lamps-wait.webp)}
+.flow,.flow div{position:absolute;inset:0;height:960px}.flow i{position:absolute;left:0;top:0;width:72px;height:72px;background-size:100% 100%;will-change:transform}.flow .big{width:104px;height:104px}
+.flow .big{background-image:url(img/hero-packet-big.webp)}.flow .small{background-image:url(img/hero-packet-small.webp)}.flow .wait{background-image:url(img/hero-packet-wait.webp)}.flow .probe{background-image:url(img/hero-packet-probe.webp)}.flow .log{background-image:url(img/hero-packet-log.webp)}.flow .token{background-image:url(img/hero-packet-token.webp)}
 .limit{position:absolute;right:42.5%;top:68.2%;width:330px;background:radial-gradient(90% 90% at 80% 110%,rgb(124 146 255/.34),transparent),#191920;box-shadow:0 16px 40px rgba(0,0,0,.55)}.tk i{transition:background .15s ease}
 .scene{position:absolute;top:0;left:max(0px,calc(50% - 720px));width:1440px;height:800px}
 .lane{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center}.lname{font-size:15px;font-weight:500}.strip{position:relative;height:36px;margin:10px 0}.strip svg{display:block}.strip,.track{will-change:transform} /* on layers of their own, so the card behind is not redrawn while they move */
@@ -62,7 +67,7 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 .display{margin:0 16px;padding:20px 20px 6px;border-radius:14px;background:#0d0d0f;box-shadow:inset 0 1px 6px rgb(0 0 0/.7),inset 0 0 0 1px rgb(255 255 255/.05)}
 /* Backlit frosted glass, for the other cards: a fine grain with soft lamps of the card's color behind it. */
 /* The grain is a small picture: drawing it with a filter kept the browser busy for seconds. */
-.lit,.slab{--grain:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgBAMAAAB54XoeAAAAMFBMVEX///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAv3aB7AAAAEHRSTlMCAAAAAAAAAAAAAAAAAAAAmYkauAAAACNJREFUeNrtwTEBAAAAwqD1T20Hb6AAAAAAAAAAAAAAAADgNzKgAAEQnddJAAAAAElFTkSuQmCC);--lamps:radial-gradient(50% 112% at 16% 108%,rgb(var(--t)/.42),rgb(var(--t)/.13) 50%,transparent),radial-gradient(42% 94% at 86% 96%,rgb(var(--t)/.34),rgb(var(--t)/.11) 50%,transparent),radial-gradient(34% 76% at 62% -12%,rgb(var(--t)/.2),rgb(var(--t)/.06) 50%,transparent)}
+.lit{--grain:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgBAMAAAB54XoeAAAAMFBMVEX///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAv3aB7AAAAEHRSTlMCAAAAAAAAAAAAAAAAAAAAmYkauAAAACNJREFUeNrtwTEBAAAAwqD1T20Hb6AAAAAAAAAAAAAAAADgNzKgAAEQnddJAAAAAElFTkSuQmCC);--lamps:radial-gradient(50% 112% at 16% 108%,rgb(var(--t)/.42),rgb(var(--t)/.13) 50%,transparent),radial-gradient(42% 94% at 86% 96%,rgb(var(--t)/.34),rgb(var(--t)/.11) 50%,transparent),radial-gradient(34% 76% at 62% -12%,rgb(var(--t)/.2),rgb(var(--t)/.06) 50%,transparent)}
 .lit{background:linear-gradient(rgb(255 255 255/.05),transparent 130px) padding-box,var(--grain) padding-box,var(--lamps),linear-gradient(#15151a,#15151a) padding-box,linear-gradient(135deg,rgb(255 255 255/.4),rgb(255 255 255/.1) 30%,rgb(255 255 255/.06) 62%,rgb(255 255 255/.28)) border-box,linear-gradient(#0e0e11,#0e0e11) border-box;box-shadow:0 26px 54px -24px rgb(0 0 0/.9)}
 @media(min-width:1061px){.shot.lit{margin:-14px -14px 0;padding:14px 14px 0;border-radius:30px 30px 0 0!important}.shot.lit img{border-radius:16px 16px 0 0;outline:1px solid rgb(0 0 0/.5)}}
 .card{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;padding:31px 29px 17px;border-radius:30px}.card a{margin-top:auto!important;color:color-mix(in srgb,rgb(var(--t)) 72%,white)}.card a:hover{color:#fff}.card p{padding-bottom:12px}.pic{position:relative;display:block;flex:none;width:104px;height:104px;margin:-10px 0 -6px -10px}.pic img,.pic canvas{position:absolute;inset:0;width:100%;height:100%}.pic canvas{display:none}.pic.on canvas{display:block}.pic.on img{visibility:hidden}
@@ -76,7 +81,6 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.card:hover{transform:scale(1.015)}}
 .top{pointer-events:none}.top h1,.top p,.top a{pointer-events:auto}.part{transition:opacity .2s ease,background-color .2s ease,border-color .2s ease}
 /* The Checker block: healthy, down and being tested, as one bar that moves. */
-.split{position:relative;height:30px;margin-top:20px;border-radius:7px;overflow:hidden}.split i{position:absolute;inset:0;transform-origin:0 0;transition:transform .9s cubic-bezier(.3,.8,.3,1)}.split i+i{will-change:transform}
 /* The hero is drawn in three layers: dots, moving squares and blocks. So the squares move without the rest being drawn again. The tilt is inside each layer, which keeps the text sharp. */
 .layer{position:absolute;left:0;top:0;will-change:transform}.tilt{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0;transform:matrix(.92,-.25,.42,.6,-162,270)}
 .start{max-width:1328px;margin:0 auto;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:40px 72px}
@@ -196,46 +200,30 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
       <div class="layer"><div class="tilt">
         <svg width="3400" height="1700" viewBox="-1300 -200 3400 1700" style="position: absolute; left: -1300px; top: -200px; -webkit-mask-image: radial-gradient(1300px 760px at 2150px 860px, #000 35%, transparent 100%); mask-image: radial-gradient(1300px 760px at 2150px 860px, #000 35%, transparent 100%)"><rect x="-1300" y="-200" width="3400" height="1700" fill="url(#field)"></rect></svg>
       </div></div>
-      <div class="layer"><div class="tilt">
-        <svg width="1300" height="510" viewBox="60 445 1300 510" style="position: absolute; left: 60px; top: 445px">
-          <path ref="{{ refs.off }}" d="{{ first.off }}" fill="#2b2b33"></path>
-          <path ref="{{ refs.r }}" d="{{ first.r }}" fill="#ff6b6b"></path>
-          <path ref="{{ refs.y1 }}" d="{{ first.y1 }}" fill="#8a6a2c"></path>
-          <path ref="{{ refs.y2 }}" d="{{ first.y2 }}" fill="#f2bf5c"></path>
-          <path ref="{{ refs.a1 }}" d="{{ first.a1 }}" fill="#3d4576"></path>
-          <path ref="{{ refs.a2 }}" d="{{ first.a2 }}" fill="#6472bd"></path>
-          <path ref="{{ refs.a3 }}" d="{{ first.a3 }}" fill="#8b9cf5"></path>
-          <path ref="{{ refs.a4 }}" d="{{ first.a4 }}" fill="#e3e8ff"></path>
-          <path ref="{{ refs.g1 }}" d="{{ first.g1 }}" fill="#1f5a37"></path>
-          <path ref="{{ refs.g2 }}" d="{{ first.g2 }}" fill="#4fc476"></path>
-          <path ref="{{ refs.m1 }}" d="{{ first.m1 }}" fill="#55555f"></path>
-          <path ref="{{ refs.m2 }}" d="{{ first.m2 }}" fill="#c9c9d2"></path>
-        </svg>
-      </div></div>
+      <picture><source media="(max-width: 760px)" srcset="img/hero-blocks-s.webp"><img class="blocks" src="img/hero-blocks.webp" width="1480" height="848" alt="" decoding="async"></picture>
+      <div ref="{{ refs.bulbs }}" class="bulbs" style="clip-path: {{ bulbs.clip }}; -webkit-mask-image: {{ bulbs.mask }}; mask-image: {{ bulbs.mask }}"><sc-for list="{{ bulbs.list }}" as="l" hint-placeholder-count="18"><i class="{{ l.look }}" style="-webkit-mask-image: {{ l.mask }}; mask-image: {{ l.mask }}"></i></sc-for></div>
+      <div ref="{{ refs.flow }}" class="flow"><sc-for list="{{ wires }}" as="w" hint-placeholder-count="8"><div style="clip-path: {{ w.clip }}"><sc-for list="{{ w.items }}" as="k" hint-placeholder-count="1"><i class="{{ w.look }}" style="{{ k.style }}"></i></sc-for></div></sc-for></div>
       <div class="layer"><div class="tilt">
 
         <div class="slab teal" style="left: 1150px; top: 312px; width: 310px; height: 126px; padding: 20px 22px">
           <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 19px; font-weight: 600">Checker</span><span ref="{{ refs.said }}" style="font-size: 14px; font-weight: 500; color: #ff9f98">2 down</span></div>
-          <div class="split"><i style="inset: 1px; background: #f2bf5c"></i><i ref="{{ refs.down }}" style="background: #ff6b6b; transform: scaleX(.8333)"></i><i ref="{{ refs.up }}" style="background: #4fc476; transform: scaleX(.5)"></i></div>
         </div>
 
         <sc-for list="{{ services }}" as="s" hint-placeholder-count="6">
-          <div class="part" data-s="{{ s.i }}" style="position: absolute; box-sizing: border-box; left: 1200px; top: {{ s.top }}; width: 146px; height: 36px; padding: 0 14px; border: 1px solid {{ s.line }}; border-radius: 9px; background: #1a1a1e; box-shadow: -1.3px 2.8px 0 #26262b, -2.6px 5.6px 0 #202024, -12px 26px 24px rgba(0,0,0,.6); font-size: 15px; font-weight: 500">
-            <div class="part" style="height: 100%; display: flex; align-items: center; gap: 10px; opacity: {{ s.o }}"><span style="width: 9px; height: 9px; flex: none; border-radius: {{ s.r }}; box-sizing: border-box; border: 2.5px solid {{ s.dot }}; background: {{ s.fill }}"></span>{{ s.name }}</div>
+          <div class="part" data-s="{{ s.i }}" style="position: absolute; box-sizing: border-box; left: 1200px; top: {{ s.top }}; width: 146px; height: 36px; padding: 0 15px; border-radius: 9px; background: {{ s.row }}; text-shadow: 0 1px 1px rgba(0,0,0,.55); font-size: 15px; font-weight: 500">
+            <div class="part" style="height: 100%; display: flex; align-items: center; gap: 10px; opacity: {{ s.o }}"><span style="width: 9px; flex: none"></span>{{ s.name }}</div>
           </div>
         </sc-for>
 
-        <div ref="{{ refs.ring }}" style="position: absolute; box-sizing: border-box; left: 1195px; top: 698px; width: 156px; height: 46px; border: 3px solid #f2bf5c; border-radius: 13px; opacity: 0.35"></div>
-
         <div class="slab blue" style="left: 600px; top: 500px; width: 470px; height: 338px; overflow: visible">
-          <div style="box-sizing: border-box; height: 66px; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #2f2f36">
+          <div style="box-sizing: border-box; height: 66px; padding: 0 23px; display: flex; align-items: center">
             <span style="display: flex; align-items: baseline; gap: 12px"><span style="font-size: 22px; font-weight: 600">Gate</span></span>
           </div>
           <sc-for list="{{ services }}" as="s" hint-placeholder-count="6">
-            <div class="part" data-s="{{ s.i }}" style="box-sizing: border-box; height: 44px; padding: 0 22px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #27272c; border-radius: {{ s.round }}; background: {{ s.row }}; opacity: {{ s.o }}; font-size: 16px">
-              <span style="width: 10px; height: 10px; flex: none; border-radius: {{ s.r }}; box-sizing: border-box; border: 2.5px solid {{ s.dot }}; background: {{ s.fill }}"></span>
+            <div class="part" data-s="{{ s.i }}" style="box-sizing: border-box; height: 44px; padding: 0 23px; display: flex; align-items: center; gap: 12px; border-radius: {{ s.round }}; background: {{ s.row }}; opacity: {{ s.o }}; font-size: 16px">
+              <span style="width: 11px; flex: none"></span>
               <span style="font-weight: 500">{{ s.name }}</span>
-              <span class="mono" style="font-size: 13px; color: #a0a0aa">/{{ s.name }}</span>
+              <span class="mono" style="font-size: 13px; color: #c3c4cf">/{{ s.name }}</span>
               <span style="margin-left: auto; font-size: 14px; color: {{ s.color }}">{{ s.does }}</span>
             </div>
           </sc-for>
@@ -243,17 +231,16 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 
         <div class="slab sky" style="left: 700px; top: 940px; width: 520px; height: 186px; padding: 18px 22px">
           <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 19px; font-weight: 600">Tailer</span></div>
-          <div class="mono" style="margin-top: 12px; height: 108px; overflow: hidden; font-size: 13px; line-height: 27px; white-space: nowrap">
+          <div class="mono" style="position: absolute; left: 15px; top: 58px; width: 490px; height: 108px; padding: 0 14px; box-sizing: border-box; overflow: hidden; font-size: 13px; line-height: 27px; white-space: nowrap">
             <div ref="{{ refs.logs }}"><sc-for list="{{ feed }}" as="l" hint-placeholder-count="4"><div style="height: 27px; color: {{ l.color }}"><span style="display: inline-block; width: 66px; color: {{ l.tag }}">{{ l.source }}</span>{{ l.text }}</div></sc-for></div>
           </div>
         </div>
 
         <div class="slab violet" style="left: 84px; top: 792px; width: 268px; height: 100px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between">
           <span style="font-size: 19px; font-weight: 600">Issuer</span>
-          <svg width="84" height="54" viewBox="0 0 112 72"><path d="{{ icons.issuerA }}" fill="#ededf0"></path><path d="{{ icons.issuerB }}" fill="#b088fa"></path></svg>
         </div>
 
-        <div class="mono" style="position: absolute; left: 0; top: 646px; width: 170px; height: 46px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1px solid #3a3a42; border-radius: 23px; background: #131316; box-shadow: -1.3px 2.8px 0 #26262b, -2.6px 5.6px 0 #202024; font-size: 15px; white-space: nowrap">GET /{{ asked }}/</div>
+        <div class="mono" style="position: absolute; left: 0; top: 646px; width: 170px; height: 46px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-shadow: 0 1px 1px rgba(0,0,0,.55); font-size: 15px; white-space: nowrap">GET /{{ asked }}/</div>
       </div></div>
     </div>
   </div>
@@ -585,9 +572,6 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5210}}'>
-const ICON = {
-  issuer: ['..............','..####........','.#....#.......','#..++..#######','#..++..#..#..#','.#....#...#..#','..####........','..............','..............'],
-};
 const WORD = [
   '...........#..',
   '...........#..',
@@ -735,24 +719,37 @@ const TESTS = [
   ['Failover', 'We turned off three gates one after another, for 3 seconds each, while 60 clients kept sending requests. The other two gates took over every time.']
 ];
 
-// The wires in the hero: where each one starts, which way it goes, how long it is and how far apart its packets are.
+// The blocks in the hero are one rendered picture. Lamps, packets and text lie on top of it, so they need the same slant as the blocks.
+const slant = (x, y) => [0.92 * x + 0.42 * y - 162, -0.25 * x + 0.6 * y + 270];
+const outline = (pts, left = 0, top = 0) => `polygon(${pts.map(([x, y]) => slant(x, y)).map(([x, y]) => `${(x - left).toFixed(1)}px ${(y - top).toFixed(1)}px`).join(', ')})`;
+// The wires: where each one starts, which way it goes, how long it is and how far apart its packets are.
 const WIRES = [
-  { k: 'a', big: true, x: 85, y: 669, dx: 1, len: 515, gap: 148.5, from: 0 },
-  ...[0, 1, 2, 3, 4, 5].map((s) => ({ s, k: s === 3 ? 'y' : s === 1 || s === 2 ? 'r' : 'a', x: 1078, y: 589 + s * 44, dx: 1, len: 121, gap: 165, from: 515 + s * 77 })),
-  { k: 'g', x: 1275.5, y: 462, dy: 1, len: 110, gap: 242, from: 0 },
-  { k: 'm', x: 903.5, y: 854, dy: 1, len: 88, gap: 154, from: 0 },
-  { k: 'a', x: 127, y: 787, dy: -1, len: 88, gap: 374, from: 0 },
+  { look: 'big', x: 170, y: 669, dx: 1, len: 430, gap: 148.5, count: 4, size: 54, half: 52, from: 0 },
+  ...[0, 4, 5].map((s) => ({ s, look: 'small', x: 1070, y: 589 + s * 44, dx: 1, len: 130, gap: 165, count: 1, size: 30, half: 36, from: 515 + s * 77 })),
+  { s: 3, look: 'wait', x: 1070, y: 721, dx: 1, len: 130, gap: 352, count: 1, size: 30, half: 36, from: -240 },
+  { look: 'probe', x: 1275.5, y: 438, dy: 1, len: 133, gap: 242, count: 1, size: 30, half: 36, from: 0 },
+  { look: 'log', x: 903.5, y: 838, dy: 1, len: 102, gap: 154, count: 1, size: 30, half: 36, from: 0 },
+  { look: 'token', x: 127, y: 792, dy: -1, len: 100, gap: 374, count: 1, size: 30, half: 36, from: 0 },
 ];
-const tenth = (v) => Math.round(v * 10) / 10;
-// A rectangle on a wire from a to b, h wide, moved sideways by side, with corners of radius r. It is cut off where the wire ends.
-const part = (w, a, b, h, side, r = 0) => {
-  a = Math.max(0, a); b = Math.min(w.len, b);
-  if (b - a < 0.5) return '';
-  const [x, y, across, down] = w.dx ? [w.x + a, w.y + side - h / 2, b - a, h] : [w.x + side - h / 2, w.dy > 0 ? w.y + a : w.y - b, h, b - a];
-  r = tenth(Math.min(r, across / 2, down / 2));
-  const H = tenth(across - 2 * r), V = tenth(down - 2 * r), turn = (dx, dy) => (r ? `a${r} ${r} 0 0 1 ${dx * r} ${dy * r}` : '');
-  return `M${tenth(x + r)} ${tenth(y)}h${H}${turn(1, 1)}v${V}${turn(-1, 1)}h${-H}${turn(-1, -1)}v${-V}${turn(1, -1)}z`;
+// Where packet i of a wire is at time t, in steps of 75 ms.
+const spot = (w, i, t) => {
+  const round = w.gap * w.count, h = (((t * (w.look === 'wait' ? 5.5 : 8) - w.from + i * w.gap) % round) + round) % round, d = h - w.size / 2;
+  const [x, y] = w.dx ? slant(w.x + d, w.y) : slant(w.x, w.y + w.dy * d);
+  return h < w.len + w.size ? `translate(${(x - w.half).toFixed(2)}px, ${(y - w.half).toFixed(2)}px)` : 'translate(-200px, 0px)';
 };
+const TRACKS = WIRES.map((w) => ({ look: w.look, clip: outline(w.dx ? [[w.x, w.y - 40], [w.x + w.len, w.y - 40], [w.x + w.len, w.y + 40], [w.x, w.y + 40]] : [[w.x - 40, w.y], [w.x + 40, w.y], [w.x + 40, w.y + w.dy * w.len], [w.x - 40, w.y + w.dy * w.len]]), items: Array.from({ length: w.count }, (_, i) => ({ style: `transform: ${spot(w, i, 46)}` })) }));
+// The six lamps of the checker. Each color is one picture with all six lit, and every lamp shows its slice of it.
+const BULBS = (() => {
+  const L = 1013, T = 78.2, w = 366.1, h = 197.1;
+  const along = (nx, ny) => { const long = w * Math.abs(nx) + h * Math.abs(ny); return (x, y) => { const [a, b] = slant(x, y); return long / 2 + (a - L - w / 2) * nx + (b - T - h / 2) * ny; }; };
+  const right = along(0.8192, -0.5736), below = along(0.2622, 0.965), px = (v) => v.toFixed(1) + 'px', gap = (i) => right(1173 + i * 44, 396);
+  const slice = (i) => `linear-gradient(55deg, ${i ? `transparent ${px(gap(i) - 7)}, #000 ${px(gap(i) + 3)}` : '#000 0%'}, ${i < 5 ? `#000 ${px(gap(i + 1) - 3)}, transparent ${px(gap(i + 1) + 7)}` : '#000 100%'})`;
+  return {
+    clip: outline([[1151, 316], [1459, 316], [1459, 434], [1151, 434]], L, T),
+    mask: `linear-gradient(164.8deg, transparent ${px(below(1305, 338))}, #000 ${px(below(1305, 379))}, #000 ${px(below(1305, 412))}, transparent ${px(below(1305, 434))})`,
+    list: Array.from({ length: 18 }, (_, n) => { const i = Math.floor(n / 3), look = ['up', 'down', 'wait'][n % 3]; return { look: look + (look === (i < 3 ? 'up' : i < 5 ? 'down' : 'wait') ? ' on' : ''), mask: slice(i) }; })
+  };
+})();
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -764,13 +761,12 @@ class Component extends DCLogic {
     this.els = {};
     this.drawn = {};
     this.refs_ = {};
-    for (const k of ['off', 'r', 'a1', 'a2', 'a3', 'a4', 'g1', 'g2', 'm1', 'm2', 'y1', 'y2', 'ring', 'logs', 'w1', 'w2', 'w3', 'stage', 'limit', 'range', 'ph0', 'ph1', 'ph2', 'ph3', 'ph4', 'fill', 'knob', 'sh0', 'sh1', 'sh2', 'sh3', 'hero', 'b0', 'b1', 'b2', 'b3', 'b4', 'b5', 'foot', 'nav', 's0', 's1', 's2', 's3', 's4']) this.refs_[k] = (el) => { this.els[k] = el; };
-    for (const k of ['s5', 'tests', 'hang0', 'hang1', 'now0', 'now1', 'long0', 'long1', 'sent', 'each', 'lanes', 'strip', 'said', 'down', 'up']) this.refs_[k] = (el) => { this.els[k] = el; };
+    for (const k of ['flow', 'bulbs', 'logs', 'w1', 'w2', 'w3', 'stage', 'limit', 'range', 'ph0', 'ph1', 'ph2', 'ph3', 'ph4', 'fill', 'knob', 'sh0', 'sh1', 'sh2', 'sh3', 'hero', 'b0', 'b1', 'b2', 'b3', 'b4', 'b5', 'foot', 'nav', 's0', 's1', 's2', 's3', 's4']) this.refs_[k] = (el) => { this.els[k] = el; };
+    for (const k of ['s5', 'tests', 'hang0', 'hang1', 'now0', 'now1', 'long0', 'long1', 'sent', 'each', 'lanes', 'strip', 'said']) this.refs_[k] = (el) => { this.els[k] = el; };
     this.hangs = HANG.map(draw);
     this.ticks = STOPS.map((n) => { const big = [1, 10, 100, 500, 1000, 2000, 3000, 4000].includes(n); return { kind: big ? 'big' : '', label: big ? n.toLocaleString('en') : '' }; });
     this.presets = [[6, 3, 2], [100, 6, 4], [1000, 12, 8]].map(([n, x, y]) => ({ n, name: n.toLocaleString('en'), label: n.toLocaleString('en') + ' services', path: Array.from({ length: x * y }, (_, i) => box(i % x * 60 / x, Math.floor(i / x) * 60 / x, 41 / x)).join('') }));
     this.gates = OFF.map(([a, b], i) => ({ name: 'Gate ' + (i + 1), from: a / 18 * 100 + '%', width: (b - a) / 18 * 100 + '%' }));
-    this.first = this.flow(46);
     this.word = this.sweep(20);
   }
   // Same rule as the gate: a bucket of 10, one token back per whole second since the last allowed request.
@@ -966,23 +962,14 @@ class Component extends DCLogic {
     }
     if (on !== this.state.playing) this.setState({ playing: on });
   }
-  // The moving packets in the hero, drawn into one path per color. Time t is in steps of 75 ms.
+  // Moves the packets in the hero to where they are at time t.
   flow(t) {
-    const d = { off: '', r: '', a1: '', a2: '', a3: '', a4: '', g1: '', g2: '', m1: '', m2: '', y1: '', y2: '' };
-    for (const w of WIRES) {
-      const wide = w.big ? 18 : 12, long = w.big ? 54 : 30;
-      for (const side of [-1, 1]) d.off += part(w, 0, w.len, 1.6, side * (wide / 2 + 4));
-      if (this.state.hot >= 0 && w.s >= 0 && w.s !== this.state.hot) continue;
-      if (w.k === 'r') { d.r += part(w, 3, 16, wide, 0, 3); continue; }
-      const packet = (h) => {
-        d[w.k === 'a' ? 'a3' : w.k + '2'] += part(w, h - long, h, wide, 0, 4);
-        d[w.k === 'a' ? 'a4' : w.k + '1'] += part(w, h - 9, h - 5, wide - 7, 0, 1.5);
-      };
-      // search is being tested, so it gets a single request and then a pause
-      if (w.k === 'y') packet((t + 30) % 64 * 5.5);
-      else for (let h = (((t * 8 - w.from) % w.gap) + w.gap) % w.gap; h < w.len + long; h += w.gap) packet(h);
-    }
-    return d;
+    const tracks = this.els.flow ? this.els.flow.children : [];
+    WIRES.forEach((w, n) => {
+      if (!tracks[n]) return;
+      tracks[n].style.visibility = this.state.hot >= 0 && w.s >= 0 && w.s !== this.state.hot ? 'hidden' : '';
+      for (let i = 0; i < w.count; i++) tracks[n].children[i].style.transform = spot(w, i, t);
+    });
   }
   sweep(t) {
     const d = { w1: '', w2: '', w3: '' };
@@ -1007,24 +994,21 @@ class Component extends DCLogic {
       this.stepped = performance.now();
       if (this.out.has(this.els.foot) === false) this.put(this.sweep(t - 26));
       if (this.out.has(this.els.hero)) return;
-      if (t % 27 === 0 && this.els.up) {
+      if (t % 27 === 0 && this.els.bulbs) {
         const [up, down, text] = MOMENTS[t / 27 % MOMENTS.length];
-        this.els.up.style.transform = `scaleX(${up / 6})`;
-        this.els.down.style.transform = `scaleX(${(up + down) / 6})`;
+        [...this.els.bulbs.children].forEach((el, n) => el.classList.toggle('on', n % 3 === (Math.floor(n / 3) < up ? 0 : Math.floor(n / 3) < up + down ? 1 : 2)));
         this.els.said.firstChild.data = text;
-        this.els.said.style.color = down ? '#ff9f98' : '#a0a0aa';
+        this.els.said.style.color = down ? '#ff9f98' : '#c3c4cf';
       }
-      const hit = (t + 30) % 64 - 22; // the tested request arrives at search
-      if (this.els.ring) this.els.ring.style.opacity = this.state.hot >= 0 && this.state.hot !== 3 ? 0 : hit >= 0 && hit < 26 ? 1 - hit / 40 : 0.35;
       if (this.state.hot >= 0) return; // the log stands still while one service is highlighted
       const logs = this.els.logs;
       if (logs && t % 16 === 0) { row++; logs.style.transition = 'transform .4s ease'; logs.style.transform = 'translateY(' + row * -27 + 'px)'; }
       if (logs && t % 16 === 9 && row >= FEED.length) { row = 0; logs.style.transition = 'none'; logs.style.transform = 'none'; }
     };
     // The packets also move between two steps, so they slide instead of jumping.
-    const slide = () => { if (!document.hidden && !this.out.has(this.els.hero)) this.put(this.flow(this.at())); };
+    const slide = () => { this.sliding = requestAnimationFrame(slide); if (!this.out.has(this.els.hero)) this.flow(this.at()); };
     this.mq = matchMedia('(prefers-reduced-motion: reduce)');
-    this.sync = () => { clearInterval(this.timer); clearInterval(this.slides); clearInterval(this.beats); if (!this.mq.matches) { this.timer = setInterval(tick, 75); this.slides = setInterval(slide, 33); this.beats = setInterval(() => this.beat(), 1000); } };
+    this.sync = () => { clearInterval(this.timer); cancelAnimationFrame(this.sliding); clearInterval(this.beats); if (!this.mq.matches) { this.timer = setInterval(tick, 75); this.sliding = requestAnimationFrame(slide); this.beats = setInterval(() => this.beat(), 1000); } };
     this.mq.addEventListener('change', this.sync);
     this.sync();
     this.seek(this.t);
@@ -1065,8 +1049,7 @@ class Component extends DCLogic {
       logs.style.transition = 'none';
       logs.style.transform = i < 0 ? this.scrolled : 'none';
     }
-    if (this.els.ring && this.mq.matches) this.els.ring.style.opacity = i >= 0 && i !== 3 ? 0 : 0.35;
-    this.setState({ hot: i }, () => this.put(this.flow(this.at())));
+    this.setState({ hot: i }, () => this.flow(this.at()));
   }
   listen() {
     this.stop = new AbortController();
@@ -1211,14 +1194,14 @@ class Component extends DCLogic {
       break;
     }
   }
-  componentWillUnmount() { cancelAnimationFrame(this.tester); for (const o of [this.io, this.io2, this.io3, this.io4, this.io5, this.fits, this.fits2]) if (o) o.disconnect(); if (this.stop) this.stop.abort(); if (this.sizes) this.sizes.disconnect(); if (this.view) this.view.disconnect(); cancelAnimationFrame(this.covering); clearTimeout(this.settling); if (this.push) this.push.remove(); clearTimeout(this.leave); clearTimeout(this.unlit); cancelAnimationFrame(this.edging); clearInterval(this.timer); clearInterval(this.slides); clearInterval(this.beats); clearInterval(this.typing); if (this.io3) this.io3.disconnect(); cancelAnimationFrame(this.player); clearInterval(this.refill); clearInterval(this.burster); if (this.io) this.io.disconnect(); if (this.io2) this.io2.disconnect(); clearTimeout(this.reset); if (this.mq) this.mq.removeEventListener('change', this.sync); }
+  componentWillUnmount() { cancelAnimationFrame(this.tester); for (const o of [this.io, this.io2, this.io3, this.io4, this.io5, this.fits, this.fits2]) if (o) o.disconnect(); if (this.stop) this.stop.abort(); if (this.sizes) this.sizes.disconnect(); if (this.view) this.view.disconnect(); cancelAnimationFrame(this.covering); clearTimeout(this.settling); if (this.push) this.push.remove(); clearTimeout(this.leave); clearTimeout(this.unlit); cancelAnimationFrame(this.edging); clearInterval(this.timer); cancelAnimationFrame(this.sliding); clearInterval(this.beats); clearInterval(this.typing); if (this.io3) this.io3.disconnect(); cancelAnimationFrame(this.player); clearInterval(this.refill); clearInterval(this.burster); if (this.io) this.io.disconnect(); if (this.io2) this.io2.disconnect(); clearTimeout(this.reset); if (this.mq) this.mq.removeEventListener('change', this.sync); }
   copy(i, text) {
     const done = () => { this.setState({ copied: i }); clearTimeout(this.reset); this.reset = setTimeout(() => this.setState({ copied: -1 }), 1600); };
     try { navigator.clipboard.writeText(text).then(done, () => {}); } catch (e) {}
   }
   renderVals() {
     const ok = '#4fc476', bad = '#d5344a';
-    const fwd = { does: 'Forwarded', color: '#a0a0aa', dot: ok, fill: ok, r: '50%' };
+    const fwd = { does: 'Forwarded', color: '#c3c4cf', dot: ok, fill: ok, r: '50%' };
     const away = { color: '#ff9f98', dot: bad, fill: bad, r: '2px' };
     const hot = this.state.hot;
     const services = [
@@ -1230,7 +1213,7 @@ class Component extends DCLogic {
       { name: 'billing', ...fwd }
     ].map((s, i) => ({
       ...s, i, top: (571 + i * 44) + 'px', o: hot < 0 || hot === i ? 1 : 0.28,
-      line: hot === i ? s.dot : '#34343b', row: hot === i ? '#292930' : 'transparent', round: i === 5 ? '0 0 17px 17px' : '0'
+      row: hot === i ? 'rgb(255 255 255/.09)' : 'transparent', round: i === 5 ? '0 0 17px 17px' : '0'
     }));
 
     const n = this.state.step, ph = PHASES[Math.floor(n / 100) - 1];
@@ -1257,9 +1240,6 @@ class Component extends DCLogic {
       return { name, dir: i ? '~/gct/examples/compose' : '~', lines: lines.map(paint), copy: () => this.copy(i, lines.join('\n')), label: (done ? 'Copied: ' : 'Copy: ') + name, tint: done ? '#78d796' : '#85858f',
         icon: done ? 'M3 8.5l3.2 3.2L13 5' : 'M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3' };
     });
-
-    const icons = {};
-    for (const k in ICON) { icons[k + 'A'] = bitmap(ICON[k], '#', 8, 5); icons[k + 'B'] = bitmap(ICON[k], '+', 8, 5); }
     const feed = (hot < 0 ? [...FEED, ...FEED.slice(0, 4)] : TRACE[hot]).map(([source, text, tone]) => ({ source, text, tag: source === 'gate' ? '#8b9cf5' : '#4fc476', color: { bad: '#ff9f98', warn: '#f2bf5c' }[tone] || '#c9c9d2' }));
     const no = this.state.last === 429, left = this.state.left;
     const rl = {
@@ -1313,8 +1293,8 @@ class Component extends DCLogic {
       took: 'about ' + (0.69 + total * 0.00002).toFixed(1) + ' ms', memory: 'about ' + Math.round(between(MEMORY, total)) + ' MB', check: clockText(Math.ceil(total / workers) * wait / 1000 + between(ROUND, total)),
       zoom: across === 100 ? 'scale(.5)' : 'scale(1)', wide: across * 18, full: Math.floor(total / across) * 18, rest: total % across * 18
     };
-    return { test, calc, hang0: this.hangs[0], hang1: this.hangs[1], lanes: this.gates, rl, ck, tl, onChecker: tb === 1, onTailer: tb === 2, onGate: tb === 0, services, asked: services[Math.max(0, hot)].name, feed, phase, log, probes, calls, play, tabs, pill: `translateX(${tb * 100}%)`, shot: SHOTS[tb], shell, icons,
-      logo: bitmap(WORD, '#', 10, 8.6), logoDot: bitmap(WORD, '+', 10, 8.6), refs: this.refs_, first: this.first, word: this.word };
+    return { test, calc, hang0: this.hangs[0], hang1: this.hangs[1], lanes: this.gates, rl, ck, tl, onChecker: tb === 1, onTailer: tb === 2, onGate: tb === 0, services, asked: services[Math.max(0, hot)].name, feed, phase, log, probes, calls, play, tabs, pill: `translateX(${tb * 100}%)`, shot: SHOTS[tb], shell,
+      logo: bitmap(WORD, '#', 10, 8.6), logoDot: bitmap(WORD, '+', 10, 8.6), refs: this.refs_, wires: TRACKS, bulbs: BULBS, word: this.word };
   }
 }
 </script>
