@@ -143,7 +143,7 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 @media(max-width:1340px){.hero{min-height:0!important}.stage{position:relative!important;inset:auto!important;overflow:visible!important;height:540px;margin-top:-210px}.scene{left:calc(50% - 584px);top:-90px;transform:scale(.8);transform-origin:0 0}}
 @media(max-width:1200px){.start{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1060px){.point{display:none!important}.limit{position:static;width:330px;max-width:100%;margin-bottom:24px;box-shadow:none!important}.shotwrap{display:flex;flex-direction:column-reverse}}
-@media(max-width:1000px){.two,.many{grid-template-columns:minmax(0,1fr)}.tests{min-height:0}.stage{height:460px;margin-top:-70px}.scene{left:calc(50% - 560px);top:-20px;transform:scale(.62)}}
+@media(max-width:1000px){.two,.many{grid-template-columns:minmax(0,1fr)}.tests{min-height:0}.stage{height:460px;margin-top:-70px}.scene{left:calc(50% - 408px);top:-10px;transform:scale(.54)}}
 @media(max-width:760px){.lit{--lamps:radial-gradient(130% 34% at 10% 104%,rgb(var(--t)/.4),rgb(var(--t)/.12) 50%,transparent),radial-gradient(110% 26% at 100% 82%,rgb(var(--t)/.24),transparent),radial-gradient(110% 24% at 80% -4%,rgb(var(--t)/.2),transparent)}.stage{height:380px;margin-top:-10px}.scene{left:calc(50% - 460px);top:-22px;transform:scale(.5)}.nav .opt{display:none}.navbar{padding-left:20px}.more{column-gap:14px!important}.pad{padding-left:20px!important;padding-right:20px!important}.sect{padding-top:60px!important}.shell{padding:14px 8px 20px 18px;font-size:13px}.step{flex-wrap:wrap}.step>span:nth-child(2){order:3;flex:1 0 100%}.step .copy{margin-left:auto}.probe{width:9px}.display{margin:0 10px;padding:16px 12px 4px}.tests .pane{padding:18px 16px}.run{height:200px}.gate{grid-template-columns:minmax(0,1fr);gap:4px}.gate+.gate{margin-top:12px}.many dl{grid-template-columns:minmax(0,1fr)}.limit button{height:44px!important}.log{font-size:13px!important;line-height:22px!important}.log div{white-space:normal!important}.lane{grid-template-columns:minmax(0,1fr)}.strip{margin:4px 0 14px}.head{top:-4px;bottom:-4px}.shot{overflow-x:auto!important;margin-right:-20px;border-right:0!important;border-radius:16px 0 0 0!important}.screen{width:760px}.word{margin-top:-8px}}
 </style>
 </helmet>
@@ -197,7 +197,7 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
         <svg width="3400" height="1700" viewBox="-1300 -200 3400 1700" style="position: absolute; left: -1300px; top: -200px; -webkit-mask-image: radial-gradient(1300px 760px at 2150px 860px, #000 35%, transparent 100%); mask-image: radial-gradient(1300px 760px at 2150px 860px, #000 35%, transparent 100%)"><rect x="-1300" y="-200" width="3400" height="1700" fill="url(#field)"></rect></svg>
       </div></div>
       <div class="layer"><div class="tilt">
-        <svg width="2620" height="510" viewBox="-1260 445 2620 510" style="position: absolute; left: -1260px; top: 445px">
+        <svg width="1300" height="510" viewBox="60 445 1300 510" style="position: absolute; left: 60px; top: 445px">
           <path ref="{{ refs.off }}" d="{{ first.off }}" fill="#2b2b33"></path>
           <path ref="{{ refs.r }}" d="{{ first.r }}" fill="#ff6b6b"></path>
           <path ref="{{ refs.y1 }}" d="{{ first.y1 }}" fill="#8a6a2c"></path>
@@ -248,12 +248,12 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
           </div>
         </div>
 
-        <div class="slab violet" style="left: 236px; top: 792px; width: 268px; height: 100px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between">
+        <div class="slab violet" style="left: 84px; top: 792px; width: 268px; height: 100px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between">
           <span style="font-size: 19px; font-weight: 600">Issuer</span>
           <svg width="84" height="54" viewBox="0 0 112 72"><path d="{{ icons.issuerA }}" fill="#ededf0"></path><path d="{{ icons.issuerB }}" fill="#b088fa"></path></svg>
         </div>
 
-        <div class="mono" style="position: absolute; left: 236px; top: 646px; width: 170px; height: 46px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1px solid #3a3a42; border-radius: 23px; background: #131316; box-shadow: -1.3px 2.8px 0 #26262b, -2.6px 5.6px 0 #202024; font-size: 15px; white-space: nowrap">GET /{{ asked }}/</div>
+        <div class="mono" style="position: absolute; left: 0; top: 646px; width: 170px; height: 46px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 1px solid #3a3a42; border-radius: 23px; background: #131316; box-shadow: -1.3px 2.8px 0 #26262b, -2.6px 5.6px 0 #202024; font-size: 15px; white-space: nowrap">GET /{{ asked }}/</div>
       </div></div>
     </div>
   </div>
@@ -740,11 +740,11 @@ const TESTS = [
 
 // The wires in the hero: where each one starts, which way it goes, how long it is and how far apart its packets are.
 const WIRES = [
-  { k: 'a', big: true, x: -1248, y: 669, dx: 1, len: 1848, gap: 148.5, from: 0 },
-  ...[0, 1, 2, 3, 4, 5].map((s) => ({ s, k: s === 3 ? 'y' : s === 1 || s === 2 ? 'r' : 'a', x: 1078, y: 589 + s * 44, dx: 1, len: 121, gap: 165, from: 1848 + s * 77 })),
+  { k: 'a', big: true, x: 85, y: 669, dx: 1, len: 515, gap: 148.5, from: 0 },
+  ...[0, 1, 2, 3, 4, 5].map((s) => ({ s, k: s === 3 ? 'y' : s === 1 || s === 2 ? 'r' : 'a', x: 1078, y: 589 + s * 44, dx: 1, len: 121, gap: 165, from: 515 + s * 77 })),
   { k: 'g', x: 1275.5, y: 462, dy: 1, len: 110, gap: 242, from: 0 },
   { k: 'm', x: 903.5, y: 854, dy: 1, len: 88, gap: 154, from: 0 },
-  { k: 'a', x: 333.5, y: 787, dy: -1, len: 88, gap: 374, from: 0 },
+  { k: 'a', x: 127, y: 787, dy: -1, len: 88, gap: 374, from: 0 },
 ];
 const tenth = (v) => Math.round(v * 10) / 10;
 // A rectangle on a wire from a to b, h wide, moved sideways by side, with corners of radius r. It is cut off where the wire ends.
