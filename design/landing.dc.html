@@ -15,11 +15,10 @@ body{margin:0;background:#08080a}
 a{color:#ededf0;text-decoration:none}a:hover{color:#fff}
 a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3px}
 .nav a:hover,.foot a:hover{color:#fff}.pri:hover{background:#fff}.sec:hover{border-color:#6e6e78}
-.slab{position:absolute;box-sizing:border-box;border:1px solid #3a3a42;border-radius:18px;background:linear-gradient(200deg,rgb(var(--t)/.17),rgb(var(--t)/.035) 70%) #1a1a1e;transition:box-shadow .35s ease,border-color .35s ease;box-shadow:-1.3px 2.8px 0 #2b2b31,-2.6px 5.6px 0 #27272c,-3.8px 8.4px 0 #232328,-5.1px 11.2px 0 #1f1f23,-6.4px 14px 0 #1b1b1f,-38px 84px 70px rgba(0,0,0,.75),0 0 0 transparent}
-@media (hover:hover){.slab:hover{border-color:rgb(var(--t)/.75);box-shadow:-1.3px 2.8px 0 #2b2b31,-2.6px 5.6px 0 #27272c,-3.8px 8.4px 0 #232328,-5.1px 11.2px 0 #1f1f23,-6.4px 14px 0 #1b1b1f,-38px 84px 70px rgba(0,0,0,.75),0 0 70px rgb(var(--t)/.5)}}
-.limit{position:absolute;right:42.5%;top:68.2%;width:330px;box-shadow:0 16px 40px rgba(0,0,0,.55);transition:box-shadow .35s ease}.tk i{transition:background .15s ease}
+.slab{position:absolute;box-sizing:border-box;border:1px solid #3a3a42;border-radius:18px;background:linear-gradient(200deg,rgb(var(--t)/.17),rgb(var(--t)/.035) 70%) #1a1a1e;box-shadow:-1.3px 2.8px 0 #2b2b31,-2.6px 5.6px 0 #27272c,-3.8px 8.4px 0 #232328,-5.1px 11.2px 0 #1f1f23,-6.4px 14px 0 #1b1b1f,-38px 84px 70px rgba(0,0,0,.75)}
+.limit{position:absolute;right:42.5%;top:68.2%;width:330px;box-shadow:0 16px 40px rgba(0,0,0,.55)}.tk i{transition:background .15s ease}
 .scene{position:absolute;top:0;left:max(0px,calc(50% - 720px));width:1440px;height:800px}
-.lane{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center}.lname{font-size:15px;font-weight:500}.strip{position:relative;height:36px;margin:10px 0}.strip svg{display:block}
+.lane{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center}.lname{font-size:15px;font-weight:500}.strip{position:relative;height:36px;margin:10px 0}.strip svg{display:block}.strip,.track{will-change:transform} /* on layers of their own, so the card behind is not redrawn while they move */
 /* The part that has not played yet is dimmed. */
 .strip>:first-child{-webkit-mask-image:linear-gradient(90deg,#000 var(--at,50%),rgb(0 0 0/.28) 0);mask-image:linear-gradient(90deg,#000 var(--at,50%),rgb(0 0 0/.28) 0)}.head{position:absolute;top:-11px;bottom:-11px;width:2px;margin-left:-1px;background:#fff}
 .track{position:relative;height:44px}.track .head{top:-10px;bottom:50%}
@@ -27,18 +26,17 @@ a:focus-visible,button:focus-visible{outline:2px solid #8b9cf5;outline-offset:3p
 .knob{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;transition:transform .15s ease}.track:hover .knob{transform:scale(1.25)}
 .scrub{appearance:none;-webkit-appearance:none;position:absolute;z-index:1;top:0;left:-10px;width:calc(100% + 20px);height:100%;margin:0;opacity:0;cursor:grab;touch-action:pan-y}.scrub:active{cursor:grabbing}.scrub::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:48px}.scrub::-moz-range-thumb{width:20px;height:48px;border:0}
 .scrub:focus-visible~.knob{outline:2px solid #8b9cf5;outline-offset:4px}
-/* Tinted glass: --t is the color. It lights up when pointed at. The page behind is nearly flat, so there is no backdrop blur: it would look the same and cost a lot. */
+/* Tinted glass: --t is the color. The four program cards light up when pointed at. The page behind is nearly flat, so there is no backdrop blur: it would look the same and cost a lot. */
 .glass{position:relative;isolation:isolate;overflow:hidden;border:1px solid transparent;border-radius:24px;background:linear-gradient(rgb(255 255 255/.075),transparent 110px) padding-box,radial-gradient(100% 72% at 50% 112%,rgb(var(--t)/.19),transparent) padding-box,linear-gradient(rgb(var(--t)/.085),rgb(var(--t)/.035)),linear-gradient(#131317,#131317) padding-box,linear-gradient(135deg,rgb(255 255 255/.5),rgb(255 255 255/.14) 32%,rgb(255 255 255/.08) 62%,rgb(255 255 255/.34)) border-box,linear-gradient(#0e0e11,#0e0e11) border-box;box-shadow:0 24px 54px -22px rgb(var(--t)/.1);transition:box-shadow .35s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
 .blue{--t:124 146 255}.violet{--t:176 136 250}.teal{--t:84 208 196}.sky{--t:92 184 245}
 .card{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;padding:31px 29px 17px;border-radius:30px}.card a{margin-top:auto!important;color:color-mix(in srgb,rgb(var(--t)) 72%,white)}.card a:hover{color:#fff}.card p{padding-bottom:12px}
-@media (hover:none){.glass{box-shadow:inset 0 0 28px rgb(var(--t)/.16),0 24px 54px -22px rgb(var(--t)/.42)}}
+@media (hover:none){.card{box-shadow:inset 0 0 28px rgb(var(--t)/.16),0 24px 54px -22px rgb(var(--t)/.42)}}
 @media (hover:hover){
-.glass:hover,.glass:focus-within{box-shadow:0 22px 60px -14px rgb(var(--t)/.62)}
-.glass:not(.shot)::before,.glass:not(.shot)::after{content:"";position:absolute;z-index:-1;opacity:0;pointer-events:none;transition:opacity .35s ease}
-.glass::before{left:-240px;top:-240px;width:480px;height:480px;background:radial-gradient(closest-side,rgb(var(--t)/.26),transparent);transform:translate(var(--mx,-999px),var(--my,-999px));will-change:transform}
-.glass::after{inset:0;background:linear-gradient(transparent 70%,rgb(var(--t)/.16)),radial-gradient(100% 72% at 50% 112%,rgb(var(--t)/.26),transparent);will-change:opacity}
-.glass:hover::before,.glass:hover::after,.glass:focus-within::after{opacity:1}
-.limit:hover{box-shadow:0 16px 40px rgba(0,0,0,.55),0 0 46px -6px rgb(124 146 255/.6)}}
+.card:hover,.card:focus-within{box-shadow:0 22px 60px -14px rgb(var(--t)/.62)}
+.card::before,.card::after{content:"";position:absolute;z-index:-1;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.card::before{left:-240px;top:-240px;width:480px;height:480px;background:radial-gradient(closest-side,rgb(var(--t)/.26),transparent);transform:translate(var(--mx,-999px),var(--my,-999px));will-change:transform}
+.card::after{inset:0;background:linear-gradient(transparent 70%,rgb(var(--t)/.16)),radial-gradient(100% 72% at 50% 112%,rgb(var(--t)/.26),transparent);will-change:opacity}
+.card:hover::before,.card:hover::after,.card:focus-within::after{opacity:1}}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.card:hover{transform:scale(1.015)}}
 .top{pointer-events:none}.top h1,.top p,.top a{pointer-events:auto}.part{transition:opacity .2s ease,background-color .2s ease,border-color .2s ease}
 .start{max-width:1328px;margin:0 auto;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:40px 72px}
@@ -472,11 +470,12 @@ class Component extends DCLogic {
     if (on) {
       let last = performance.now();
       const frame = (now) => {
+        this.player = requestAnimationFrame(frame);
+        if (now - last < 30) return; // about 30 steps a second look smooth and cost half as much as 60
         // The cap stops the playhead from jumping ahead after the tab was hidden.
         const dt = Math.min(100, Math.max(0, now - last)) / 900;
         last = now;
         if (!this.out.has(this.els.stage)) this.seek(this.t >= 24 ? 0 : Math.min(24, this.t + dt));
-        this.player = requestAnimationFrame(frame);
       };
       this.player = requestAnimationFrame(frame);
     }
@@ -659,11 +658,11 @@ class Component extends DCLogic {
       this.settling = setTimeout(settle, 220);
     }, on);
   }
-  // The light inside a card follows the cursor.
+  // The light inside a program card follows the cursor.
   edges() {
     this.edging = 0;
     const [mx, my] = this.mouse;
-    for (const k of ['b0', 'b1', 'b2', 'b3', 'b5', 'stage']) {
+    for (const k of ['b0', 'b1', 'b2', 'b3']) {
       const el = this.els[k];
       if (!el || !el.matches(':hover')) continue;
       const b = el.getBoundingClientRect();
