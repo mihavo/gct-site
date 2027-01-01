@@ -35,18 +35,6 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 .btn:active{transform:translateY(1px) scale(.985)}.btn:active::after{opacity:1}
 .line{box-sizing:border-box;border:1px solid #4a4b54;color:#ededf0;font-weight:500;transition:background-color .15s ease,border-color .15s ease}
 .line:hover{border-color:#8d8f9b;background:rgb(255 255 255/.05);color:#fff}.line:active{background:rgb(255 255 255/.1)}
-/* Timeline on the right edge, from the second section on. --p is how far down the page you are, --at the current section, --cc its color. */
-.rail{--step:70px;--long:calc(4*var(--step) + 44px);position:fixed;z-index:8;right:8px;top:50%;width:44px;height:var(--long);margin-top:calc(var(--long)/-2);transition:transform .3s cubic-bezier(.3,.85,.3,1),visibility .3s}
-.rail[data-first]{transform:translateX(60px);visibility:hidden}
-.rail a{position:absolute;z-index:2;left:0;top:calc(var(--i)*var(--step));width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:22px;color:color-mix(in srgb,var(--c) 52%,#4b4c55);transition:color .2s ease}
-.rail a:is(:hover,[data-past]){color:var(--c)}.rail a[aria-current]{color:color-mix(in srgb,var(--c) 62%,#fff)}
-.rail a::before{content:"";position:absolute;z-index:-1;inset:3px;border-radius:50%;background:#121215;box-shadow:inset 0 0 0 1px #2f3038,inset 0 2px 5px rgb(0 0 0/.5)}
-.rail svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.rail .tip{position:absolute;right:50px;top:7px;height:30px;padding:0 12px;border-radius:15px;background:#1d1e23;box-shadow:inset 0 0 0 1px #3a3b44,0 6px 18px rgb(0 0 0/.5);color:#ededf0;font-size:14px;font-weight:500;line-height:30px;white-space:nowrap;opacity:0;transform:translateX(6px);pointer-events:none;transition:opacity .16s ease,transform .16s ease}
-.rail a:is(:hover,:focus-visible) .tip{opacity:1;transform:none}
-.rail .way,.rail .done{position:absolute;left:21px;width:2px;top:22px;bottom:22px;background:#2b2c33}.rail .done{background:linear-gradient(#8ea2ff,#ff8a94 25%,#c3a0ff 50%,#74c6fb 75%,#6fdccb);clip-path:inset(0 0 calc((1 - var(--p,0))*100%) 0)}
-.rail .glow{position:absolute;z-index:1;left:2px;right:2px;top:calc(var(--at,0)*var(--step) + 2px);bottom:calc((4 - var(--at,0))*var(--step) + 2px);border-radius:20px;pointer-events:none;transition:top var(--ta,.3s) cubic-bezier(.3,.85,.3,1),bottom var(--tb,.3s) cubic-bezier(.3,.85,.3,1);background:linear-gradient(rgb(255 255 255/.045),transparent 55%) padding-box,radial-gradient(75% 105% at 50% 125%,color-mix(in srgb,var(--cc) 80%,transparent),color-mix(in srgb,var(--cc) 26%,transparent) 52%,transparent) padding-box,linear-gradient(#2b2d33,#202228 55%,#1c1e24) padding-box,linear-gradient(#73767e,#3d4047 24%,#1f2126 52%,color-mix(in srgb,var(--cc) 40%,#1f2126) 74%,var(--cc)) border-box;box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 8px 22px -6px color-mix(in srgb,var(--cc) 55%,transparent)}
-@media(max-width:900px),(max-height:460px){.rail{display:none}}
 /* Dashboard tabs: three equal columns, so the lit pill behind them slides by exactly its own width. */
 .tabs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:26px;background:#1a1a1e}
 .tabs .pill{--on:.65;position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:22px;pointer-events:none;transition:transform .32s cubic-bezier(.3,.8,.3,1)}
@@ -127,7 +115,7 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 .d-log .r{position:relative}.d-log .r::before{content:"";position:absolute;left:calc(13*var(--u));top:calc(8*var(--u));width:calc(5*var(--u));height:calc(5*var(--u));box-sizing:border-box;border:solid #ededf0;border-width:calc(1.4*var(--u)) calc(1.4*var(--u)) 0 0;transform:rotate(45deg)}.d-log .r .lv{margin:0}
 .sqs{display:flex;gap:2px;margin-left:auto}.sqs i{width:10px;height:10px;border-radius:2px;transition:background-color .2s ease}
 @media(min-width:1061px){.limit.ck,.limit.tl{right:auto}.limit.ck{left:67.6%;top:59%;width:29.4%}.limit.tl{left:calc(47.3% + 48px);top:calc(11.2% + 13px);transform:translateY(-50%);background:radial-gradient(90% 90% at 80% 110%,rgb(124 146 255/.34),transparent),#191920}}
-@media(prefers-reduced-motion:reduce){.part,.knob,.btn,.btn::before,.rail,.rail *,.go,.go::after,.tabs .pill,.tab,.nav a,.nav .lamp,.track .head,.d-head,.d-row{transition:none}.d-log ol{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.part,.knob,.btn,.btn::before,.go,.go::after,.tabs .pill,.tab,.nav a,.nav .lamp,.track .head,.d-head,.d-row{transition:none}.d-log ol{animation:none!important}}
 @media(max-width:1340px){.hero{min-height:0!important}.stage{position:relative!important;inset:auto!important;overflow:visible!important;height:540px;margin-top:-210px}.scene{left:calc(50% - 584px);top:-90px;transform:scale(.8);transform-origin:0 0}}
 @media(max-width:1200px){.start{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1060px){.point{display:none!important}.limit{position:static;width:330px;max-width:100%;margin-bottom:24px;box-shadow:none!important}.shotwrap{display:flex;flex-direction:column-reverse}}
@@ -490,11 +478,6 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
   </div>
 </footer>
 
-<nav ref="{{ refs.rail }}" class="rail" aria-label="Sections" data-first="">
-  <i class="way"></i><i class="done"></i><span class="btn glow" aria-hidden="true"></span>
-  <sc-for list="{{ stops }}" as="t" hint-placeholder-count="5"><a href="{{ t.href }}" aria-label="{{ t.name }}" style="--i: {{ t.i }}; --c: {{ t.color }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ t.icon }}"></path></svg><span class="tip" aria-hidden="true">{{ t.name }}</span></a></sc-for>
-</nav>
-
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5210}}'>
@@ -597,15 +580,6 @@ function second(n) {
   return list;
 }
 
-// The timeline: its icons are a gateway, a server with its health, a container, a monitor and a terminal.
-const STOPS = [
-  ['top', 'Top', '#8ea2ff', 'M8 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20H8M16 4h1.5A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5H16M8 12h7.5M12.7 9l3 3-3 3'],
-  ['outage', 'How it works', '#ff8a94', 'M5.3 3.5h13.4a1.8 1.8 0 0 1 1.8 1.8v3.4a1.8 1.8 0 0 1 -1.8 1.8h-13.4a1.8 1.8 0 0 1 -1.8 -1.8v-3.4a1.8 1.8 0 0 1 1.8 -1.8zM7 7h.01M11.5 7H17M3.5 17h4l2-3 3.5 6 2.2-3h5.3'],
-  ['programs', 'Programs', '#c3a0ff', 'M12 3l8 4.4v9.2L12 21l-8-4.4V7.4zM4.3 7.6L12 12l7.7-4.4M12 12v8.8M8 5.2l7.8 4.4v3.6'],
-  ['dashboard', 'Dashboard', '#74c6fb', 'M5 4h14a2 2 0 0 1 2 2v8.5a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-8.5a2 2 0 0 1 2 -2zM8.5 20.5h7M12 16.5v4M6.8 12.3l3.2-3.6 2.7 2.2 4.3-4.1'],
-  ['start', 'Quick start', '#6fdccb', 'M5.2 4h13.6a2.2 2.2 0 0 1 2.2 2.2v11.6a2.2 2.2 0 0 1 -2.2 2.2h-13.6a2.2 2.2 0 0 1 -2.2 -2.2v-11.6a2.2 2.2 0 0 1 2.2 -2.2zM3 8h18M7 11.5l2.7 2.3L7 16.1M12 16.3h4.5']
-];
-
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -617,7 +591,7 @@ class Component extends DCLogic {
     this.els = {};
     this.drawn = {};
     this.refs_ = {};
-    for (const k of ['off', 'r', 'a1', 'a2', 'a3', 'a4', 'g1', 'g2', 'm1', 'm2', 'y1', 'y2', 'ring', 'logs', 'w1', 'w2', 'w3', 'stage', 'limit', 'range', 'ph0', 'ph1', 'ph2', 'ph3', 'ph4', 'fill', 'knob', 'sh0', 'sh1', 'sh2', 'sh3', 'hero', 'b0', 'b1', 'b2', 'b3', 'b4', 'b5', 'foot', 'nav', 'rail', 's0', 's1', 's2', 's3', 's4']) this.refs_[k] = (el) => { this.els[k] = el; };
+    for (const k of ['off', 'r', 'a1', 'a2', 'a3', 'a4', 'g1', 'g2', 'm1', 'm2', 'y1', 'y2', 'ring', 'logs', 'w1', 'w2', 'w3', 'stage', 'limit', 'range', 'ph0', 'ph1', 'ph2', 'ph3', 'ph4', 'fill', 'knob', 'sh0', 'sh1', 'sh2', 'sh3', 'hero', 'b0', 'b1', 'b2', 'b3', 'b4', 'b5', 'foot', 'nav', 's0', 's1', 's2', 's3', 's4']) this.refs_[k] = (el) => { this.els[k] = el; };
     this.lanes = this.buildLanes();
     this.first = this.flow(46);
     this.word = this.sweep(20);
@@ -772,7 +746,6 @@ class Component extends DCLogic {
     this.seek(this.t);
     this.listen();
     this.stack();
-    this.timeline();
     if (this.els.limit) { this.io3 = new IntersectionObserver((e) => { this.near = e[e.length - 1].isIntersecting; }); this.io3.observe(this.els.limit); }
     if (!this.mq.matches && this.els.stage) {
       this.io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { this.io.disconnect(); this.seek(2); this.run(true); } }, { threshold: 0.4 });
@@ -897,42 +870,6 @@ class Component extends DCLogic {
       this.settling = setTimeout(settle, 220);
     }, on);
   }
-  // Moves the timeline. Where the sections begin is measured only when a size changes, so scrolling reads no layout.
-  timeline() {
-    const rail = this.els.rail, all = [0, 1, 2, 3, 4].map((i) => this.els['s' + i]).filter(Boolean);
-    if (!rail || all.length < 5) return;
-    const links = [...rail.querySelectorAll('a')], narrow = matchMedia('(max-width: 900px)');
-    let tops = [], now = -1, frame = 0;
-    const draw = () => {
-      frame = 0;
-      if (narrow.matches) return;
-      const y = window.scrollY;
-      let i = 0, on = 0;
-      while (i < 3 && y >= tops[i + 1]) i++;
-      const part = Math.min(1, Math.max(0, (y - tops[i]) / Math.max(1, tops[i + 1] - tops[i])));
-      rail.style.setProperty('--p', ((i + part) / 4).toFixed(3));
-      for (let n = 1; n < 5; n++) if (tops[n] - y < innerHeight / 2) on = n; // the section that covers most of the window
-      if (y >= tops[4] - 2) on = 4;
-      if (on === now) return;
-      const set = (name, value) => rail.style.setProperty(name, value);
-      set('--ta', on > now ? '.44s' : '.28s'); set('--tb', on > now ? '.28s' : '.44s');
-      set('--at', on); set('--cc', STOPS[on][2]);
-      rail.toggleAttribute('data-first', on === 0);
-      links.forEach((a, n) => { if (n === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); a.toggleAttribute('data-past', n < on); });
-      now = on;
-    };
-    const ask = () => { if (!frame) frame = requestAnimationFrame(draw); };
-    const measure = () => {
-      tops = all.map((el, n) => (n ? el.offsetTop - 8 : 0));
-      tops[4] = Math.min(tops[4], document.documentElement.scrollHeight - innerHeight); // in a tall window the last section does not reach the top
-      ask();
-    };
-    this.stops = new ResizeObserver(measure);
-    for (const el of all) this.stops.observe(el);
-    const on = { passive: true, signal: this.stop.signal };
-    window.addEventListener('resize', measure, on);
-    window.addEventListener('scroll', ask, on);
-  }
   // The light inside a program card follows the cursor.
   edges() {
     this.edging = 0;
@@ -946,7 +883,7 @@ class Component extends DCLogic {
       break;
     }
   }
-  componentWillUnmount() { if (this.stop) this.stop.abort(); if (this.sizes) this.sizes.disconnect(); if (this.stops) this.stops.disconnect(); if (this.view) this.view.disconnect(); cancelAnimationFrame(this.covering); clearTimeout(this.settling); if (this.push) this.push.remove(); clearTimeout(this.leave); clearTimeout(this.unlit); cancelAnimationFrame(this.edging); clearInterval(this.timer); clearInterval(this.beats); clearInterval(this.typing); if (this.io3) this.io3.disconnect(); cancelAnimationFrame(this.player); clearInterval(this.refill); clearInterval(this.burster); if (this.io) this.io.disconnect(); if (this.io2) this.io2.disconnect(); clearTimeout(this.reset); if (this.mq) this.mq.removeEventListener('change', this.sync); }
+  componentWillUnmount() { if (this.stop) this.stop.abort(); if (this.sizes) this.sizes.disconnect(); if (this.view) this.view.disconnect(); cancelAnimationFrame(this.covering); clearTimeout(this.settling); if (this.push) this.push.remove(); clearTimeout(this.leave); clearTimeout(this.unlit); cancelAnimationFrame(this.edging); clearInterval(this.timer); clearInterval(this.beats); clearInterval(this.typing); if (this.io3) this.io3.disconnect(); cancelAnimationFrame(this.player); clearInterval(this.refill); clearInterval(this.burster); if (this.io) this.io.disconnect(); if (this.io2) this.io2.disconnect(); clearTimeout(this.reset); if (this.mq) this.mq.removeEventListener('change', this.sync); }
   copy(i, text) {
     const done = () => { this.setState({ copied: i }); clearTimeout(this.reset); this.reset = setTimeout(() => this.setState({ copied: -1 }), 1600); };
     try { navigator.clipboard.writeText(text).then(done, () => {}); } catch (e) {}
@@ -1035,8 +972,7 @@ class Component extends DCLogic {
       said: q.still ? 'Paused' : 'Live', color: q.still ? '#a0a0aa' : '#78d796', act: q.find ? 'Show all lines' : 'Show only orders', stop: q.still ? 'Resume' : 'Pause',
       filter: () => this.find(), hold: () => this.setState({ tl: { ...this.state.tl, still: !this.state.tl.still, added: 0 } })
     };
-    const stops = STOPS.map(([id, name, color, icon], i) => ({ href: '#' + id, name, color, icon, i }));
-    return { rl, ck, tl, stops, onChecker: tb === 1, onTailer: tb === 2, onGate: tb === 0, services, asked: services[Math.max(0, hot)].name, feed, phase, log, probes, calls, play, tabs, pill: `translateX(${tb * 100}%)`, shot: SHOTS[tb], shell, icons,
+    return { rl, ck, tl, onChecker: tb === 1, onTailer: tb === 2, onGate: tb === 0, services, asked: services[Math.max(0, hot)].name, feed, phase, log, probes, calls, play, tabs, pill: `translateX(${tb * 100}%)`, shot: SHOTS[tb], shell, icons,
       logo: bitmap(WORD, '#', 10, 8.6), logoDot: bitmap(WORD, '+', 10, 8.6), refs: this.refs_, first: this.first, word: this.word };
   }
 }
