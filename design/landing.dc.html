@@ -119,13 +119,23 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 @media(min-width:1061px){.d-in{box-shadow:0 0 0 2px #17171a,0 0 0 4px #8b9cf5}}.wire{position:absolute;left:calc(272*var(--u) + 5px);top:calc(24*var(--u) - 13px);width:45px;height:27px}
 .d-log .r{position:relative}.d-log .r::before{content:"";position:absolute;left:calc(13*var(--u));top:calc(8*var(--u));width:calc(5*var(--u));height:calc(5*var(--u));box-sizing:border-box;border:solid #ededf0;border-width:calc(1.4*var(--u)) calc(1.4*var(--u)) 0 0;transform:rotate(45deg)}.d-log .r .lv{margin:0}
 .sqs{display:flex;gap:2px;margin-left:auto}.sqs i{width:10px;height:10px;border-radius:2px;transition:background-color .2s ease}
+/* Tests: three recordings that share one place. All three are on the page, and the tabs show one of them. */
+.tests{display:grid;min-height:470px;margin-top:44px}.tests>div{grid-area:1/1;min-width:0}.tests h3{margin:0;font-size:18px;font-weight:500}.tests p{margin:0;text-wrap:pretty}.num{font-variant-numeric:tabular-nums}
+.pane{align-self:start;box-sizing:border-box;padding:24px 28px 20px;border:1px solid #2a2a30;border-radius:20px;background:linear-gradient(#151518,#111114)}
+.tests .end{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:20px;padding-top:16px;border-top:1px solid #26262b;font-size:14px;color:#a0a0aa}.tests .end p{flex:1 1 380px}.tests .end .btn{height:36px;padding:0 18px;border-radius:18px;font:600 14px Geist,system-ui,sans-serif}
+.key{display:inline-flex;align-items:center;gap:8px}.key i{width:8px;height:8px}
+.count{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:#a0a0aa}.count b{display:inline-block;min-width:2.4ch;margin-left:4px;text-align:right;font-weight:500;color:#ededf0}.count .wide{min-width:5.6ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px}.two>div{min-width:0}.two .hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px}
+.run{position:relative;height:250px;margin-top:14px}.run::before{content:"";position:absolute;left:8.79%;width:65.93%;top:0;bottom:0;background:#1c1c20}.run svg{position:absolute;inset:0;width:100%;height:100%}.under{position:relative;height:20px;margin-top:6px;font-size:13px;color:#8e8e99}.under span{position:absolute;white-space:nowrap}
+.many{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px 72px;align-content:start}.many dl{margin:24px 0 20px}.many dl div+div{margin-top:14px}.many dt{font-size:15px;color:#a0a0aa}.many dd{margin:0;font-size:26px;line-height:1.3;font-weight:500;letter-spacing:-.02em}.many svg{display:block;width:100%;height:auto}.many p{font-size:14px;color:#8e8e99}
+.lanes{margin-top:12px}.gate{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:end;font-size:15px;font-weight:500}.gate+.gate{margin-top:20px}.gate .wr{position:relative;height:72px;border-bottom:1px solid #2a2a30}.gate svg{position:absolute;inset:0;width:100%;height:100%}.gate em{position:absolute;top:0;bottom:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;box-sizing:border-box;background:rgb(255 107 107/.09);color:#ff9f98;font-size:14px;font-style:normal;font-weight:400}
 @media(min-width:1061px){.limit.ck,.limit.tl{right:auto}.limit.ck{left:67.6%;top:59%;width:29.4%}.limit.tl{left:calc(47.3% + 48px);top:calc(11.2% + 13px);transform:translateY(-50%);background:radial-gradient(90% 90% at 80% 110%,rgb(124 146 255/.34),transparent),#191920}}
 @media(prefers-reduced-motion:reduce){.part,.knob,.btn,.btn::before,.go,.go::after,.tabs .pill,.tab,.nav a,.nav .lamp,.track .head,.d-head,.d-row{transition:none}.d-log ol{animation:none!important}}
 @media(max-width:1340px){.hero{min-height:0!important}.stage{position:relative!important;inset:auto!important;overflow:visible!important;height:540px;margin-top:-210px}.scene{left:calc(50% - 584px);top:-90px;transform:scale(.8);transform-origin:0 0}}
 @media(max-width:1200px){.start{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1060px){.point{display:none!important}.limit{position:static;width:330px;max-width:100%;margin-bottom:24px;box-shadow:none!important}.shotwrap{display:flex;flex-direction:column-reverse}}
-@media(max-width:1000px){.stage{height:460px;margin-top:-70px}.scene{left:calc(50% - 560px);top:-20px;transform:scale(.62)}}
-@media(max-width:760px){.lit{--lamps:radial-gradient(130% 34% at 10% 104%,rgb(var(--t)/.4),rgb(var(--t)/.12) 50%,transparent),radial-gradient(110% 26% at 100% 82%,rgb(var(--t)/.24),transparent),radial-gradient(110% 24% at 80% -4%,rgb(var(--t)/.2),transparent)}.stage{height:380px;margin-top:-10px}.scene{left:calc(50% - 460px);top:-22px;transform:scale(.5)}.nav .opt{display:none}.navbar{padding-left:20px}.more{column-gap:14px!important}.pad{padding-left:20px!important;padding-right:20px!important}.sect{padding-top:60px!important}.shell{padding:14px 8px 20px 18px;font-size:13px}.step{flex-wrap:wrap}.step>span:nth-child(2){order:3;flex:1 0 100%}.step .copy{margin-left:auto}.probe{width:9px}.display{margin:0 10px;padding:16px 12px 4px}.limit button{height:44px!important}.log{font-size:13px!important;line-height:22px!important}.log div{white-space:normal!important}.lane{grid-template-columns:minmax(0,1fr)}.strip{margin:4px 0 14px}.head{top:-4px;bottom:-4px}.shot{overflow-x:auto!important;margin-right:-20px;border-right:0!important;border-radius:16px 0 0 0!important}.screen{width:760px}.word{margin-top:-8px}}
+@media(max-width:1000px){.two,.many{grid-template-columns:minmax(0,1fr)}.tests{min-height:0}.stage{height:460px;margin-top:-70px}.scene{left:calc(50% - 560px);top:-20px;transform:scale(.62)}}
+@media(max-width:760px){.lit{--lamps:radial-gradient(130% 34% at 10% 104%,rgb(var(--t)/.4),rgb(var(--t)/.12) 50%,transparent),radial-gradient(110% 26% at 100% 82%,rgb(var(--t)/.24),transparent),radial-gradient(110% 24% at 80% -4%,rgb(var(--t)/.2),transparent)}.stage{height:380px;margin-top:-10px}.scene{left:calc(50% - 460px);top:-22px;transform:scale(.5)}.nav .opt{display:none}.navbar{padding-left:20px}.more{column-gap:14px!important}.pad{padding-left:20px!important;padding-right:20px!important}.sect{padding-top:60px!important}.shell{padding:14px 8px 20px 18px;font-size:13px}.step{flex-wrap:wrap}.step>span:nth-child(2){order:3;flex:1 0 100%}.step .copy{margin-left:auto}.probe{width:9px}.display{margin:0 10px;padding:16px 12px 4px}.tests .pane{padding:18px 16px}.run{height:200px}.gate{grid-template-columns:minmax(0,1fr);gap:4px}.gate .wr{height:56px}.tab{padding:0 6px;font-size:14px}.limit button{height:44px!important}.log{font-size:13px!important;line-height:22px!important}.log div{white-space:normal!important}.lane{grid-template-columns:minmax(0,1fr)}.strip{margin:4px 0 14px}.head{top:-4px;bottom:-4px}.shot{overflow-x:auto!important;margin-right:-20px;border-right:0!important;border-radius:16px 0 0 0!important}.screen{width:760px}.word{margin-top:-8px}}
 </style>
 </helmet>
 
@@ -136,6 +146,8 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 <pattern id="pxOn" width="9" height="9" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="6" height="6" fill="#8b9cf5"></rect></pattern>
 <pattern id="pxStop" width="9" height="9" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="6" height="6" fill="#ff6b6b"></rect></pattern>
 <pattern id="pxOff" width="9" height="9" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="6" height="6" fill="#34343c"></rect></pattern>
+<pattern id="svcOff" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="12" height="12" rx="2" fill="#1c1c20"></rect></pattern>
+<pattern id="svcOn" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="12" height="12" rx="2" fill="#4fc476"></rect></pattern>
 <pattern id="field" width="26" height="26" patternUnits="userSpaceOnUse"><rect x="12" y="12" width="2" height="2" fill="#2f2f36"></rect></pattern>
 <pattern id="fieldDim" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="matrix(0.92 -0.25 0.42 0.6 0 0)"><rect x="12" y="12" width="2" height="2" fill="#222228"></rect></pattern>
 </defs>
@@ -439,7 +451,79 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 </section>
 </div>
 
-<section ref="{{ refs.s4 }}" id="start" class="pad sect" style="border: 1px solid #2a2a2f; border-radius: 16px; background: #0e0e11; padding: 88px 56px">
+<div ref="{{ refs.s4 }}" id="tests" class="hold">
+<section class="pad sect" style="border: 1px solid #2a2a2f; border-radius: 16px; background: #0e0e11; padding: 88px 56px 72px">
+  <svg class="dots" aria-hidden="true"><rect width="100%" height="100%" fill="url(#fieldDim)"></rect></svg>
+  <div style="max-width: 1328px; margin: 0 auto">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px">
+      <div style="flex: 1 1 420px; min-width: 0">
+        <h2 style="margin: 0; max-width: 620px; font-size: clamp(30px, 3vw, 42px); line-height: 1.12; letter-spacing: -0.036em; font-weight: 500; text-wrap: balance">How gct holds up when things break or grow</h2>
+        <p style="margin: 16px 0 0; max-width: 620px; min-height: 4.65em; font-size: 17px; color: #a0a0aa; text-wrap: pretty">{{ test.text }}</p>
+      </div>
+      <div class="tabs">
+        <span class="btn pill" aria-hidden="true" style="transform: {{ test.pill }}"></span>
+        <sc-for list="{{ test.tabs }}" as="t" hint-placeholder-count="3">
+          <button type="button" class="tab" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}">{{ t.name }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div ref="{{ refs.tests }}" class="tests">
+      <div class="pane" style="display: {{ test.hang }}">
+        <div class="two">
+          <div>
+            <div class="hd"><h3>Without gct</h3><div class="count num"><span>Waiting now <b ref="{{ refs.now0 }}">0</b></span><span>Longest wait <b ref="{{ refs.long0 }}" class="wide">30.0 s</b></span></div></div>
+            <div class="run"><svg ref="{{ refs.hang0 }}" viewBox="0 0 455 270" preserveAspectRatio="none" role="img" aria-label="Without gct, requests wait up to 30 seconds, until the service works again"><path d="{{ hang0.wait }}" fill="#c9973f"></path><path d="{{ hang0.ok }}" fill="#8b9cf5"></path><path d="{{ hang0.bad }}" fill="#ff6b6b"></path></svg></div>
+            <div class="under"><span style="left: 8.79%">orders hangs</span><span style="left: 74.72%">works again</span></div>
+          </div>
+          <div>
+            <div class="hd"><h3>With gct</h3><div class="count num"><span>Waiting now <b ref="{{ refs.now1 }}">0</b></span><span>Longest wait <b ref="{{ refs.long1 }}" class="wide">3.0 s</b></span></div></div>
+            <div class="run"><svg ref="{{ refs.hang1 }}" viewBox="0 0 455 270" preserveAspectRatio="none" role="img" aria-label="With gct, a few requests wait 3 seconds and the rest get an error at once"><path d="{{ hang1.wait }}" fill="#c9973f"></path><path d="{{ hang1.ok }}" fill="#8b9cf5"></path><path d="{{ hang1.bad }}" fill="#ff6b6b"></path></svg></div>
+            <div class="under"><span style="left: 8.79%">orders hangs</span><span style="left: 74.72%">works again</span></div>
+          </div>
+        </div>
+        <div class="end">
+          <button type="button" class="btn" onClick="{{ test.again }}">Play again</button>
+          <span class="key"><i style="width: 14px; height: 2px; background: #c9973f"></i>waiting</span><span class="key"><i style="background: #8b9cf5"></i>answered</span><span class="key"><i style="background: #ff6b6b"></i>error</span>
+          <p>With the gate, clients still get an error. But after the first few it usually comes within 2 ms, so they can retry or show a message instead of hanging too.</p>
+        </div>
+      </div>
+
+      <div class="many" style="display: {{ test.many }}">
+        <div>
+          <div class="tabs">
+            <span class="btn pill" aria-hidden="true" style="transform: {{ amount.pill }}"></span>
+            <sc-for list="{{ amount.tabs }}" as="t" hint-placeholder-count="3">
+              <button type="button" class="tab" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" aria-label="{{ t.label }}">{{ t.name }}</button>
+            </sc-for>
+          </div>
+          <dl class="num" aria-live="polite">
+            <div><dt>A request through the gate</dt><dd>{{ amount.took }}</dd></div>
+            <div><dt>Memory of the gate</dt><dd>{{ amount.memory }}</dd></div>
+            <div><dt>Checking every service once</dt><dd>{{ amount.check }}</dd></div>
+          </dl>
+          <p>Our test services answer at once. Checking your own takes as long as they need to answer.</p>
+        </div>
+        <svg viewBox="0 0 894 354" role="img" aria-label="One square for each service"><rect width="900" height="360" fill="url(#svcOff)"></rect><rect width="900" height="{{ amount.full }}" fill="url(#svcOn)"></rect><rect y="{{ amount.full }}" width="{{ amount.rest }}" height="{{ amount.last }}" fill="url(#svcOn)"></rect></svg>
+      </div>
+
+      <div class="pane" style="display: {{ test.restarts }}">
+        <div class="count num" style="font-size: 15px"><span>Requests sent <b ref="{{ refs.sent }}" class="wide" style="text-align: left">5,332</b></span><span>Failed <b style="text-align: left">0</b></span></div>
+        <div class="lanes">
+          <sc-for list="{{ lanes }}" as="l" hint-placeholder-count="3">
+            <div class="gate"><span>{{ l.name }}</span><div class="wr"><em style="left: {{ l.from }}; width: {{ l.width }}">off</em><svg viewBox="0 0 648 72" preserveAspectRatio="none" aria-hidden="true"><path d="{{ l.path }}" fill="#8b9cf5"></path></svg></div></div>
+          </sc-for>
+        </div>
+        <div class="end">
+          <button type="button" class="btn" onClick="{{ test.again }}">Play again</button>
+          <p>Taller columns mean more requests. When a gate didn’t answer, the client tried the next one. In front of your own gates, a load balancer can do that.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<section ref="{{ refs.s5 }}" id="start" class="pad sect" style="border: 1px solid #2a2a2f; border-radius: 16px; background: #0e0e11; padding: 88px 56px">
   <svg class="dots" aria-hidden="true"><rect width="100%" height="100%" fill="url(#fieldDim)"></rect></svg>
   <div class="start">
     <div>
@@ -585,10 +669,35 @@ function second(n) {
   return list;
 }
 
+// Three recordings of the real programs, for the tests section.
+// Hanging service: one request a second for 45 seconds, and orders hangs from second 4 to 34. took is rounded to whole seconds, and 0 stands for a few milliseconds.
+const HANG = [
+  Array.from({ length: 45 }, (_, at) => ({ at, took: at >= 4 && at < 34 ? 34 - at : 0, ok: true })),
+  Array.from({ length: 45 }, (_, at) => ({ at, took: (at >= 4 && at < 9) || at === 19 ? 3 : 0, ok: at < 4 || at > 35 }))
+];
+const draw = (list) => {
+  const d = { wait: '', ok: '', bad: '' };
+  list.forEach(({ at, took, ok }, i) => {
+    const end = (at + took) * 10 - (took ? 5 : 0);
+    if (took) d.wait += `M${at * 10} ${i * 6 + 1.5}H${end}v2H${at * 10}z`;
+    d[ok ? 'ok' : 'bad'] += box(end, i * 6, 5);
+  });
+  return d;
+};
+// Restarts: 18 seconds in quarters. How many squares high each gate's column is, and how many requests were sent in all.
+const LANES = ['333333330000000000003333433333323333343333333243467656766577433433343333', '333333336666666666654333333310000000000032433343334333433334324433343333', '333333333333333333333333433356666766676543333343100000000000223433343333'];
+const SENT = [75,75,75,73,75,68,76,78,75,71,76,73,75,75,75,75,73,72,77,65,83,75,66,76,83,71,70,76,73,76,75,63,73,83,75,66,76,83,75,66,76,72,82,70,71,66,88,69,66,76,83,75,66,76,81,77,66,68,77,89,66,60,78,92,64,66,76,89,69,66,76,75];
+const SIZES = [[6, '0.60 ms', '17 MB', 'under 0.01 s'], [100, '0.59 ms', '18 MB', '0.01 s'], [1000, '0.63 ms', '22 MB', '0.25 s']];
+const TESTS = [
+  ['A service hangs', 'We made orders hang for 30 seconds and sent it a request every second, directly and through the gate. Each line is one request, from the moment it was sent until the client got an answer.'],
+  ['1,000 services', 'We put 1,000 test services behind one gate and had one checker watch them all. Compared with 6 services, a request takes about 0.03 ms longer.'],
+  ['Restarts', 'We turned off three gates one after another, for 3 seconds each, while 60 clients kept sending requests. The other two gates took over every time.']
+];
+
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { step: this.stepAt(12), playing: false, tab: 0, copied: -1, left: 10, last: 0, hot: -1, ck: { sec: 0, off: false, fails: 0, n: 0, past: Array(10).fill(true) }, tl: { sec: 30, find: '', still: false, added: 0 } };
+    this.state = { step: this.stepAt(12), playing: false, tab: 0, test: 0, size: 2, copied: -1, left: 10, last: 0, hot: -1, ck: { sec: 0, off: false, fails: 0, n: 0, past: Array(10).fill(true) }, tl: { sec: 30, find: '', still: false, added: 0 } };
     this.lines = [];
     for (let n = 0; n < 30; n++) this.lines.push(...second(n));
     this.tokens = 10; this.lastOk = 0;
@@ -597,6 +706,12 @@ class Component extends DCLogic {
     this.drawn = {};
     this.refs_ = {};
     for (const k of ['off', 'r', 'a1', 'a2', 'a3', 'a4', 'g1', 'g2', 'm1', 'm2', 'y1', 'y2', 'ring', 'logs', 'w1', 'w2', 'w3', 'stage', 'limit', 'range', 'ph0', 'ph1', 'ph2', 'ph3', 'ph4', 'fill', 'knob', 'sh0', 'sh1', 'sh2', 'sh3', 'hero', 'b0', 'b1', 'b2', 'b3', 'b4', 'b5', 'foot', 'nav', 's0', 's1', 's2', 's3', 's4']) this.refs_[k] = (el) => { this.els[k] = el; };
+    for (const k of ['s5', 'tests', 'hang0', 'hang1', 'now0', 'now1', 'long0', 'long1', 'sent']) this.refs_[k] = (el) => { this.els[k] = el; };
+    this.hangs = HANG.map(draw);
+    this.gates = LANES.map((q, i) => ({
+      name: 'Gate ' + (i + 1), from: q.indexOf('0') / 72 * 100 + '%', width: (q.lastIndexOf('0') + 1 - q.indexOf('0')) / 72 * 100 + '%',
+      path: [...q].map((h, x) => Array.from({ length: +h }, (_, y) => box(x * 9 + 1, 64 - y * 9, 6)).join('')).join('')
+    }));
     this.lanes = this.buildLanes();
     this.first = this.flow(46);
     this.word = this.sweep(20);
@@ -664,6 +779,44 @@ class Component extends DCLogic {
     if (el) { if (!fromUser) el.value = t; el.setAttribute('aria-valuetext', PHASES.filter((p) => p.at <= t).pop().title); }
     const step = this.stepAt(t);
     if (step !== this.state.step) this.setState({ step });
+  }
+  // Shows a recording at one moment: p goes from 0 to 1.
+  testAt(p) {
+    const put = (k, text) => { const el = this.els[k]; if (el && el.textContent !== text) el.firstChild.data = text; };
+    const cut = `inset(0 ${(100 - p * 100).toFixed(2)}% 0 0)`;
+    if (this.state.test === 0) HANG.forEach((list, k) => {
+      const t = p * 45.5;
+      let now = 0, long = 0;
+      for (const { at, took } of list) { if (at > t) break; if (took && at + took > t) now++; long = Math.max(long, Math.min(took, t - at)); }
+      if (this.els['hang' + k]) this.els['hang' + k].style.clipPath = cut;
+      put('now' + k, String(now));
+      put('long' + k, long.toFixed(1) + ' s');
+    });
+    if (this.state.test === 2 && this.els.tests) {
+      const n = Math.floor(p * 72), step = `inset(0 ${(100 - n / 72 * 100).toFixed(2)}% 0 0)`;
+      for (const lane of this.els.tests.querySelectorAll('.wr')) { lane.lastElementChild.style.clipPath = step; lane.firstElementChild.style.visibility = p * 100 > parseFloat(lane.firstElementChild.style.left) ? 'visible' : 'hidden'; }
+      put('sent', SENT.slice(0, n).reduce((a, b) => a + b, 0).toLocaleString('en'));
+    }
+  }
+  testPlay() {
+    cancelAnimationFrame(this.tester);
+    if (this.state.test === 1) return;
+    const from = performance.now(), long = this.state.test ? 7000 : 9000;
+    let last = 0;
+    const frame = (now) => {
+      const p = this.seenTests ? Math.min(1, Math.max(0, now - from) / long) : 1; // out of view: jump to the end
+      if (now - last > 30 || p === 1) { last = now; this.testAt(p); }
+      if (p < 1) this.tester = requestAnimationFrame(frame);
+    };
+    this.testAt(0);
+    this.tester = requestAnimationFrame(frame);
+  }
+  testPick(test) {
+    if (test === this.state.test) return;
+    cancelAnimationFrame(this.tester);
+    this.testAt(1);
+    this.setState({ test });
+    if (!this.mq.matches) requestAnimationFrame(() => requestAnimationFrame(() => this.testPlay()));
   }
   run(on) {
     cancelAnimationFrame(this.player);
@@ -752,6 +905,11 @@ class Component extends DCLogic {
     this.listen();
     this.stack();
     if (this.els.limit) { this.io3 = new IntersectionObserver((e) => { this.near = e[e.length - 1].isIntersecting; }); this.io3.observe(this.els.limit); }
+    if (this.els.tests) {
+      let played = false;
+      this.io4 = new IntersectionObserver((e) => { this.seenTests = e[e.length - 1].isIntersecting; if (this.seenTests && !played && !this.mq.matches) { played = true; this.testPlay(); } }, { threshold: 0.25 });
+      this.io4.observe(this.els.tests);
+    }
     if (!this.mq.matches && this.els.stage) {
       this.io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { this.io.disconnect(); this.seek(2); this.run(true); } }, { threshold: 0.4 });
       this.io.observe(this.els.stage);
@@ -813,7 +971,7 @@ class Component extends DCLogic {
   // Where each section stops: at its end if it is taller than the window.
   // After that comes a stretch of scrolling that resists. Stop inside it and the page eases back.
   stack() {
-    const all = [0, 1, 2, 3, 4].map((i) => this.els['s' + i]).filter(Boolean);
+    const all = [0, 1, 2, 3, 4, 5].map((i) => this.els['s' + i]).filter(Boolean);
     let last = window.scrollY, down = true, wheel = false, tries = 0, tried = 0, friction = 1;
     // top: where the next section is. room: length of the resisting stretch, 0 when the effect is off. used: how much of it is scrolled.
     const at = (i) => {
@@ -888,7 +1046,7 @@ class Component extends DCLogic {
       break;
     }
   }
-  componentWillUnmount() { if (this.stop) this.stop.abort(); if (this.sizes) this.sizes.disconnect(); if (this.view) this.view.disconnect(); cancelAnimationFrame(this.covering); clearTimeout(this.settling); if (this.push) this.push.remove(); clearTimeout(this.leave); clearTimeout(this.unlit); cancelAnimationFrame(this.edging); clearInterval(this.timer); clearInterval(this.beats); clearInterval(this.typing); if (this.io3) this.io3.disconnect(); cancelAnimationFrame(this.player); clearInterval(this.refill); clearInterval(this.burster); if (this.io) this.io.disconnect(); if (this.io2) this.io2.disconnect(); clearTimeout(this.reset); if (this.mq) this.mq.removeEventListener('change', this.sync); }
+  componentWillUnmount() { cancelAnimationFrame(this.tester); for (const o of [this.io, this.io2, this.io3, this.io4]) if (o) o.disconnect(); if (this.stop) this.stop.abort(); if (this.sizes) this.sizes.disconnect(); if (this.view) this.view.disconnect(); cancelAnimationFrame(this.covering); clearTimeout(this.settling); if (this.push) this.push.remove(); clearTimeout(this.leave); clearTimeout(this.unlit); cancelAnimationFrame(this.edging); clearInterval(this.timer); clearInterval(this.beats); clearInterval(this.typing); if (this.io3) this.io3.disconnect(); cancelAnimationFrame(this.player); clearInterval(this.refill); clearInterval(this.burster); if (this.io) this.io.disconnect(); if (this.io2) this.io2.disconnect(); clearTimeout(this.reset); if (this.mq) this.mq.removeEventListener('change', this.sync); }
   copy(i, text) {
     const done = () => { this.setState({ copied: i }); clearTimeout(this.reset); this.reset = setTimeout(() => this.setState({ copied: -1 }), 1600); };
     try { navigator.clipboard.writeText(text).then(done, () => {}); } catch (e) {}
@@ -977,7 +1135,17 @@ class Component extends DCLogic {
       said: q.still ? 'Paused' : 'Live', color: q.still ? '#a0a0aa' : '#78d796', act: q.find ? 'Show all lines' : 'Show only orders', stop: q.still ? 'Resume' : 'Pause',
       filter: () => this.find(), hold: () => this.setState({ tl: { ...this.state.tl, still: !this.state.tl.still, added: 0 } })
     };
-    return { rl, ck, tl, onChecker: tb === 1, onTailer: tb === 2, onGate: tb === 0, services, asked: services[Math.max(0, hot)].name, feed, phase, log, probes, calls, play, tabs, pill: `translateX(${tb * 100}%)`, shot: SHOTS[tb], shell, icons,
+    const at = this.state.test, show = (i, how) => (i === at ? how : 'none');
+    const test = {
+      text: TESTS[at][1], pill: `translateX(${at * 100}%)`, hang: show(0, 'block'), many: show(1, 'grid'), restarts: show(2, 'block'), again: () => this.testPlay(),
+      tabs: TESTS.map(([name], i) => ({ name, on: i === at, pick: () => this.testPick(i) }))
+    };
+    const [total, took, memory, check] = SIZES[this.state.size];
+    const amount = {
+      took, memory, check, pill: `translateX(${this.state.size * 100}%)`, full: Math.floor(total / 50) * 18, rest: total % 50 * 18, last: total % 50 ? 18 : 0,
+      tabs: SIZES.map(([n], i) => ({ name: n.toLocaleString('en'), label: n.toLocaleString('en') + ' services', on: i === this.state.size, pick: () => this.setState({ size: i }) }))
+    };
+    return { test, amount, hang0: this.hangs[0], hang1: this.hangs[1], lanes: this.gates, rl, ck, tl, onChecker: tb === 1, onTailer: tb === 2, onGate: tb === 0, services, asked: services[Math.max(0, hot)].name, feed, phase, log, probes, calls, play, tabs, pill: `translateX(${tb * 100}%)`, shot: SHOTS[tb], shell, icons,
       logo: bitmap(WORD, '#', 10, 8.6), logoDot: bitmap(WORD, '+', 10, 8.6), refs: this.refs_, first: this.first, word: this.word };
   }
 }
