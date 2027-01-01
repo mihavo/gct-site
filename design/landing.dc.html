@@ -128,14 +128,14 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px}.two>div{min-width:0}.two .hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 20px}
 .run{position:relative;height:250px;margin-top:14px}.run::before{content:"";position:absolute;left:8.79%;width:65.93%;top:0;bottom:0;background:#1c1c20}.run svg{position:absolute;inset:0;width:100%;height:100%}.under{position:relative;height:20px;margin-top:6px;font-size:13px;color:#8e8e99}.under span{position:absolute;white-space:nowrap}
 .many{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px 72px;align-content:start}.many dl{margin:24px 0 20px}.many dl div+div{margin-top:14px}.many dt{font-size:15px;color:#a0a0aa}.many dd{margin:0;font-size:26px;line-height:1.3;font-weight:500;letter-spacing:-.02em}.many svg{display:block;width:100%;height:auto}.many p{font-size:14px;color:#8e8e99}
-.lanes{margin-top:12px}.gate{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:end;font-size:15px;font-weight:500}.gate+.gate{margin-top:20px}.gate .wr{position:relative;border-bottom:1px solid #2a2a30}.gate svg{position:relative;display:block;width:100%;height:auto}.gate .slim{display:none}.gate em{position:absolute;top:0;bottom:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;box-sizing:border-box;background:rgb(255 107 107/.09);color:#ff9f98;font-size:14px;font-style:normal;font-weight:400}
+.lanes{margin-top:12px}.gate{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:end;font-size:15px;font-weight:500}.gate+.gate{margin-top:16px}.gate .wr{position:relative;height:72px;border-bottom:1px solid #2a2a30}.gate canvas{position:absolute;left:0;bottom:0;display:block}.gate em{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:rgb(255 107 107/.09);color:#ff9f98;font-size:14px;font-style:normal;font-weight:400}
 @media(min-width:1061px){.limit.ck,.limit.tl{right:auto}.limit.ck{left:67.6%;top:59%;width:29.4%}.limit.tl{left:calc(47.3% + 48px);top:calc(11.2% + 13px);transform:translateY(-50%);background:radial-gradient(90% 90% at 80% 110%,rgb(124 146 255/.34),transparent),#191920}}
 @media(prefers-reduced-motion:reduce){.part,.knob,.btn,.btn::before,.go,.go::after,.tabs .pill,.tab,.nav a,.nav .lamp,.track .head,.d-head,.d-row{transition:none}.d-log ol{animation:none!important}}
 @media(max-width:1340px){.hero{min-height:0!important}.stage{position:relative!important;inset:auto!important;overflow:visible!important;height:540px;margin-top:-210px}.scene{left:calc(50% - 584px);top:-90px;transform:scale(.8);transform-origin:0 0}}
 @media(max-width:1200px){.start{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1060px){.point{display:none!important}.limit{position:static;width:330px;max-width:100%;margin-bottom:24px;box-shadow:none!important}.shotwrap{display:flex;flex-direction:column-reverse}}
 @media(max-width:1000px){.two,.many{grid-template-columns:minmax(0,1fr)}.tests{min-height:0}.stage{height:460px;margin-top:-70px}.scene{left:calc(50% - 560px);top:-20px;transform:scale(.62)}}
-@media(max-width:760px){.lit{--lamps:radial-gradient(130% 34% at 10% 104%,rgb(var(--t)/.4),rgb(var(--t)/.12) 50%,transparent),radial-gradient(110% 26% at 100% 82%,rgb(var(--t)/.24),transparent),radial-gradient(110% 24% at 80% -4%,rgb(var(--t)/.2),transparent)}.stage{height:380px;margin-top:-10px}.scene{left:calc(50% - 460px);top:-22px;transform:scale(.5)}.nav .opt{display:none}.navbar{padding-left:20px}.more{column-gap:14px!important}.pad{padding-left:20px!important;padding-right:20px!important}.sect{padding-top:60px!important}.shell{padding:14px 8px 20px 18px;font-size:13px}.step{flex-wrap:wrap}.step>span:nth-child(2){order:3;flex:1 0 100%}.step .copy{margin-left:auto}.probe{width:9px}.display{margin:0 10px;padding:16px 12px 4px}.tests .pane{padding:18px 16px}.run{height:200px}.gate{grid-template-columns:minmax(0,1fr);gap:4px}.gate .full{display:none}.gate .slim{display:block}.limit button{height:44px!important}.log{font-size:13px!important;line-height:22px!important}.log div{white-space:normal!important}.lane{grid-template-columns:minmax(0,1fr)}.strip{margin:4px 0 14px}.head{top:-4px;bottom:-4px}.shot{overflow-x:auto!important;margin-right:-20px;border-right:0!important;border-radius:16px 0 0 0!important}.screen{width:760px}.word{margin-top:-8px}}
+@media(max-width:760px){.lit{--lamps:radial-gradient(130% 34% at 10% 104%,rgb(var(--t)/.4),rgb(var(--t)/.12) 50%,transparent),radial-gradient(110% 26% at 100% 82%,rgb(var(--t)/.24),transparent),radial-gradient(110% 24% at 80% -4%,rgb(var(--t)/.2),transparent)}.stage{height:380px;margin-top:-10px}.scene{left:calc(50% - 460px);top:-22px;transform:scale(.5)}.nav .opt{display:none}.navbar{padding-left:20px}.more{column-gap:14px!important}.pad{padding-left:20px!important;padding-right:20px!important}.sect{padding-top:60px!important}.shell{padding:14px 8px 20px 18px;font-size:13px}.step{flex-wrap:wrap}.step>span:nth-child(2){order:3;flex:1 0 100%}.step .copy{margin-left:auto}.probe{width:9px}.display{margin:0 10px;padding:16px 12px 4px}.tests .pane{padding:18px 16px}.run{height:200px}.gate{grid-template-columns:minmax(0,1fr);gap:4px}.gate+.gate{margin-top:12px}.limit button{height:44px!important}.log{font-size:13px!important;line-height:22px!important}.log div{white-space:normal!important}.lane{grid-template-columns:minmax(0,1fr)}.strip{margin:4px 0 14px}.head{top:-4px;bottom:-4px}.shot{overflow-x:auto!important;margin-right:-20px;border-right:0!important;border-radius:16px 0 0 0!important}.screen{width:760px}.word{margin-top:-8px}}
 </style>
 </helmet>
 
@@ -507,15 +507,15 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
       </div>
 
       <div class="pane" style="display: {{ test.restarts }}">
-        <div class="count num" style="font-size: 15px"><span>Requests sent <b ref="{{ refs.sent }}" class="wide" style="text-align: left">5,332</b></span><span>Failed <b style="text-align: left">0</b></span></div>
-        <div class="lanes">
+        <div class="count num" style="font-size: 15px"><span>Requests sent <b ref="{{ refs.sent }}" class="wide" style="text-align: left">5,327</b></span><span>Failed <b style="text-align: left">0</b></span></div>
+        <div ref="{{ refs.lanes }}" class="lanes" role="img" aria-label="Three gates are off for 3 seconds each, one after another. The other two take the extra requests, and none fail.">
           <sc-for list="{{ lanes }}" as="l" hint-placeholder-count="3">
-            <div class="gate"><span>{{ l.name }}</span><div class="wr"><em style="left: {{ l.from }}; width: {{ l.width }}">off</em><svg class="full" viewBox="0 0 648 46" aria-hidden="true"><path d="{{ l.path }}" fill="#8b9cf5"></path></svg><svg class="slim" viewBox="0 0 324 46" aria-hidden="true"><path d="{{ l.slim }}" fill="#8b9cf5"></path></svg></div></div>
+            <div class="gate"><span>{{ l.name }}</span><div class="wr"><em style="left: {{ l.from }}; width: {{ l.width }}">off</em><canvas></canvas></div></div>
           </sc-for>
         </div>
         <div class="end">
           <button type="button" class="btn" onClick="{{ test.again }}">Play again</button>
-          <p>Taller columns mean more requests. When a gate didn’t answer, the client tried the next one.</p>
+          <p><span ref="{{ refs.each }}">Each square is one request.</span> When a gate didn’t answer, the client tried the next one.</p>
         </div>
       </div>
     </div>
@@ -684,12 +684,29 @@ const draw = (list) => {
   });
   return d;
 };
-// Failover: 18 seconds in columns, and how many squares high each gate's columns are. A column is a quarter of a second, or half a second on phones, so the squares stay square and big enough.
-const LANES = ['222222220000000000002222222222222222222222222222344434444345222322222222', '222222224444444444433222222210000000000022322222222222222223222222222222', '222222222222222222222222222234444444444322222222100000000000122222222222'];
-const SLIM = ['222200000022222222222222344435222222', '222244444422221000002222222222222222', '222222222222224444442222100000122222'];
-const OFF = [[8, 20], [29, 40], [49, 60]];
-// How many requests were sent in each quarter of a second.
-const SENT = [75,75,75,73,75,68,76,78,75,71,76,73,75,75,75,75,73,72,77,65,83,75,66,76,83,71,70,76,73,76,75,63,73,83,75,66,76,83,75,66,76,72,82,70,71,66,88,69,66,76,83,75,66,76,81,77,66,68,77,89,66,60,78,92,64,66,76,89,69,66,76,75];
+// Failover: 18 seconds, and when each gate was off. SENT has the requests each gate got in every 20 ms.
+const OFF = [[2, 5.01], [7.05, 10.09], [12.08, 15.13]];
+const SENT = ['13204132222222222231213132042212212322232213221231222223033121312313131412123222213204132121410423110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002214040052222024005322103300630230404016121220400542113030243221404014321202400542110330063221041302602302130072220312027022104401612120240054211033025222104221162120240018031031205402301340260230033009021104202702210440170032024005403103300630410440035032021300902200420270221044024203203300540310420207041044002603202400090310330027005013402600502130063081086042b073077024b063075023d009085104d00a072502f009070502a6090806046700a4370278009255020g009086040d00a077002f003670502b5018806043a00a707020f009255020a00404202070042340204201520300630044020225005404022400530300180044020216005404020600521300090040411205204410420420071030063004402023400540402240', '223032231213202331322222222222213132042212212322222313221231222222132212310423131322123222123203232244361655145527154354433617335444452094443363509165235430a1725263419253534271735443237047446243610b5154527109354415700a354507250953433608019742350701a721130300630410431052222024005042203120270221404016121220400542113030243221044014321202130182110312027020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000410404026023021300902110420243041044023303203300450310420027041044002603202400090040222027005004402240412130063031042021604104402150050303009004042002700504040233050303006300440202430051340206005033000900404200270023404025101430300270044020216005314020600521300090031420202503330402240053030045004402022500540402240053030018004132020700531132060034103009001340220340054040233007103005400440202250', '322123222122303213221230232223222222123221312304212221231322231231222222220413221141042312232212322122140320422123041312322222222213131050421132105132214130412222222050322112304231313131232222114005043112300540230431042222121304142113030153221404014321220400541212130063041043105212302130054220303027022140401432122040054211033015322104310262120213009025071604d046061701b542333602c443207703d143306801b5423057025b2520752089073061703e045007502g045008604d043307701g042305702d307207703680730680089063054306c0310312027023004402601220330054031042024304104402150320240009031033002704104220260050213009004022202430000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000600531402060033230007203140202250234040224005303001800440202160054040224005213000900404202070053104205100710300810044020234005404022400710300360'].map((q) => [...q].map((c) => parseInt(c, 36))); // a is 10, b is 11
+// The test clients sent in a rhythm of 0.2 seconds, which makes narrow columns jump. So each request is spread over that time, but never into the time its gate was off. The totals stay the same.
+const EVEN = SENT.map((q, k) => {
+  const [x, y] = OFF[k].map((t) => Math.round(t / 0.02)), out = Array(900).fill(0);
+  q.forEach((n, i) => {
+    const before = i < (x + y) / 2, from = before ? 0 : y, to = before ? x : 900;
+    const a = Math.max(from, Math.min(i - 5, to - 1)), z = Math.max(a + 1, Math.min(to, i + 5));
+    for (let j = a; j < z; j++) out[j] += n / (z - a);
+  });
+  return out;
+});
+// The requests of one gate in n columns. Counting from the running sum keeps the total right.
+const columns = (q, n) => {
+  let sum = 0, last = 0;
+  const run = q.map((c) => (sum += c));
+  return Array.from({ length: n }, (_, i) => {
+    const x = (i + 1) / n * 900, k = Math.floor(x), now = k >= 900 ? sum : (run[k - 1] || 0) + (x - k) * q[k], got = Math.round(now) - last;
+    last += got;
+    return got;
+  });
+};
 const SIZES = [[6, '0.60 ms', '17 MB', 'under 0.01 s'], [100, '0.59 ms', '18 MB', '0.01 s'], [1000, '0.63 ms', '22 MB', '0.25 s']];
 const TESTS = [
   ['Timeouts', 'We made orders hang for 30 seconds and sent it a request every second, directly and through the gate. Each line is one request, from the moment it was sent until the client got an answer.'],
@@ -709,10 +726,9 @@ class Component extends DCLogic {
     this.drawn = {};
     this.refs_ = {};
     for (const k of ['off', 'r', 'a1', 'a2', 'a3', 'a4', 'g1', 'g2', 'm1', 'm2', 'y1', 'y2', 'ring', 'logs', 'w1', 'w2', 'w3', 'stage', 'limit', 'range', 'ph0', 'ph1', 'ph2', 'ph3', 'ph4', 'fill', 'knob', 'sh0', 'sh1', 'sh2', 'sh3', 'hero', 'b0', 'b1', 'b2', 'b3', 'b4', 'b5', 'foot', 'nav', 's0', 's1', 's2', 's3', 's4']) this.refs_[k] = (el) => { this.els[k] = el; };
-    for (const k of ['s5', 'tests', 'hang0', 'hang1', 'now0', 'now1', 'long0', 'long1', 'sent']) this.refs_[k] = (el) => { this.els[k] = el; };
+    for (const k of ['s5', 'tests', 'hang0', 'hang1', 'now0', 'now1', 'long0', 'long1', 'sent', 'each', 'lanes']) this.refs_[k] = (el) => { this.els[k] = el; };
     this.hangs = HANG.map(draw);
-    const columns = (q) => [...q].map((h, x) => Array.from({ length: +h }, (_, y) => box(x * 9 + 1, 37 - y * 9, 6)).join('')).join('');
-    this.gates = LANES.map((q, i) => ({ name: 'Gate ' + (i + 1), from: OFF[i][0] / 72 * 100 + '%', width: (OFF[i][1] - OFF[i][0]) / 72 * 100 + '%', path: columns(q), slim: columns(SLIM[i]) }));
+    this.gates = OFF.map(([a, b], i) => ({ name: 'Gate ' + (i + 1), from: a / 18 * 100 + '%', width: (b - a) / 18 * 100 + '%' }));
     this.lanes = this.buildLanes();
     this.first = this.flow(46);
     this.word = this.sweep(20);
@@ -782,10 +798,10 @@ class Component extends DCLogic {
     if (step !== this.state.step) this.setState({ step });
   }
   // Shows a recording at one moment: p goes from 0 to 1.
-  testAt(p) {
+  testAt(p, test = this.state.test) {
     const put = (k, text) => { const el = this.els[k]; if (el && el.textContent !== text) el.firstChild.data = text; };
     const cut = `inset(0 ${(100 - p * 100).toFixed(2)}% 0 0)`;
-    if (this.state.test === 0) HANG.forEach((list, k) => {
+    if (test === 0) HANG.forEach((list, k) => {
       const t = p * 45.5;
       let now = 0, long = 0;
       for (const { at, took } of list) { if (at > t) break; if (took && at + took > t) now++; long = Math.max(long, Math.min(took, t - at)); }
@@ -793,16 +809,49 @@ class Component extends DCLogic {
       put('now' + k, String(now));
       put('long' + k, long.toFixed(1) + ' s');
     });
-    if (this.state.test === 2 && this.els.tests) {
-      const n = Math.floor(p * 72), cut = (of) => `inset(0 ${(100 - Math.floor(p * of) / of * 100).toFixed(2)}% 0 0)`;
-      for (const lane of this.els.tests.querySelectorAll('.wr')) {
-        const [off, full, slim] = lane.children;
-        off.style.visibility = p * 100 > parseFloat(off.style.left) ? 'visible' : 'hidden';
-        full.style.clipPath = cut(72);
-        slim.style.clipPath = cut(36);
-      }
-      put('sent', SENT.slice(0, n).reduce((a, b) => a + b, 0).toLocaleString('en'));
+    if (test === 2 && this.els.lanes) {
+      this.laneAt = p;
+      this.els.lanes.querySelectorAll('.wr').forEach((lane, k) => {
+        const [off, tiles] = lane.children, n = this.laneColumns || 1;
+        off.style.visibility = p * 18 > OFF[k][0] ? 'visible' : 'hidden';
+        tiles.style.clipPath = `inset(0 ${(100 - Math.round(p * n) / n * 100).toFixed(3)}% 0 0)`;
+      });
+      const end = p * 900;
+      let sent = 0;
+      for (const q of SENT) for (let i = 0; i < end; i++) sent += q[i];
+      put('sent', sent.toLocaleString('en'));
     }
+  }
+  // Draws the failover lanes with the biggest squares that fit: one request each if there is room, or else two, three and so on. Taller windows get taller lanes.
+  drawLanes() {
+    const box = this.els.lanes, wide = box && box.querySelector('.wr').clientWidth;
+    if (!wide) return; // not shown
+    const phone = innerWidth <= 760, tall = Math.floor(((phone ? 210 : Math.min(460, Math.max(250, innerHeight - 620))) - (phone ? 24 : 32)) / 3);
+    let size = 0, each = 0, n = 0, lanes;
+    while (!size && each < 50) {
+      each++;
+      for (let s = 9; s >= 5 && !size; s--) {
+        n = Math.floor(wide / s);
+        lanes = EVEN.map((q) => columns(q, n));
+        if (Math.max(...lanes.flat()) / each * s <= tall) size = s;
+      }
+    }
+    const dot = size - (size > 6 ? 2 : 1), dpr = Math.max(1, devicePixelRatio), rows = Math.floor(tall / size);
+    this.laneColumns = n;
+    box.querySelectorAll('.wr').forEach((lane, k) => {
+      const [off, tiles] = lane.children, [a, b] = OFF[k], w = n * size, h = rows * size;
+      lane.style.height = tall + 'px';
+      off.style.left = a / 18 * w + 'px';
+      off.style.width = (b - a) / 18 * w + 'px';
+      tiles.width = Math.round(w * dpr); tiles.height = Math.round(h * dpr);
+      tiles.style.width = w + 'px'; tiles.style.height = h + 'px';
+      const g = tiles.getContext('2d');
+      g.scale(dpr, dpr);
+      g.fillStyle = '#8b9cf5';
+      lanes[k].forEach((c, x) => { for (let y = Math.round(c / each); y > 0; y--) g.fillRect(x * size, h - y * size, dot, dot); });
+    });
+    if (this.els.each) this.els.each.firstChild.data = each === 1 ? 'Each square is one request.' : `Each square is ${each} requests.`;
+    this.testAt(this.laneAt === undefined ? 1 : this.laneAt, 2);
   }
   testPlay() {
     cancelAnimationFrame(this.tester);
@@ -821,6 +870,7 @@ class Component extends DCLogic {
     if (test === this.state.test) return;
     cancelAnimationFrame(this.tester);
     this.testAt(1);
+    this.testAt(this.mq.matches ? 1 : 0, test);
     this.setState({ test });
     if (!this.mq.matches) requestAnimationFrame(() => requestAnimationFrame(() => this.testPlay()));
   }
@@ -911,6 +961,12 @@ class Component extends DCLogic {
     this.listen();
     this.stack();
     if (this.els.limit) { this.io3 = new IntersectionObserver((e) => { this.near = e[e.length - 1].isIntersecting; }); this.io3.observe(this.els.limit); }
+    if (this.els.lanes) {
+      this.fits = new ResizeObserver(() => this.drawLanes());
+      this.fits.observe(this.els.lanes.parentNode);
+      let high = innerHeight; // phones change their height a little all the time
+      window.addEventListener('resize', () => { if (Math.abs(innerHeight - high) > 120) { high = innerHeight; this.drawLanes(); } }, { passive: true, signal: this.stop.signal });
+    }
     if (this.els.tests) {
       let played = false;
       this.io4 = new IntersectionObserver((e) => { this.seenTests = e[e.length - 1].isIntersecting; if (this.seenTests && !played && !this.mq.matches) { played = true; this.testPlay(); } }, { threshold: 0.25 });
@@ -1052,7 +1108,7 @@ class Component extends DCLogic {
       break;
     }
   }
-  componentWillUnmount() { cancelAnimationFrame(this.tester); for (const o of [this.io, this.io2, this.io3, this.io4]) if (o) o.disconnect(); if (this.stop) this.stop.abort(); if (this.sizes) this.sizes.disconnect(); if (this.view) this.view.disconnect(); cancelAnimationFrame(this.covering); clearTimeout(this.settling); if (this.push) this.push.remove(); clearTimeout(this.leave); clearTimeout(this.unlit); cancelAnimationFrame(this.edging); clearInterval(this.timer); clearInterval(this.beats); clearInterval(this.typing); if (this.io3) this.io3.disconnect(); cancelAnimationFrame(this.player); clearInterval(this.refill); clearInterval(this.burster); if (this.io) this.io.disconnect(); if (this.io2) this.io2.disconnect(); clearTimeout(this.reset); if (this.mq) this.mq.removeEventListener('change', this.sync); }
+  componentWillUnmount() { cancelAnimationFrame(this.tester); for (const o of [this.io, this.io2, this.io3, this.io4, this.fits]) if (o) o.disconnect(); if (this.stop) this.stop.abort(); if (this.sizes) this.sizes.disconnect(); if (this.view) this.view.disconnect(); cancelAnimationFrame(this.covering); clearTimeout(this.settling); if (this.push) this.push.remove(); clearTimeout(this.leave); clearTimeout(this.unlit); cancelAnimationFrame(this.edging); clearInterval(this.timer); clearInterval(this.beats); clearInterval(this.typing); if (this.io3) this.io3.disconnect(); cancelAnimationFrame(this.player); clearInterval(this.refill); clearInterval(this.burster); if (this.io) this.io.disconnect(); if (this.io2) this.io2.disconnect(); clearTimeout(this.reset); if (this.mq) this.mq.removeEventListener('change', this.sync); }
   copy(i, text) {
     const done = () => { this.setState({ copied: i }); clearTimeout(this.reset); this.reset = setTimeout(() => this.setState({ copied: -1 }), 1600); };
     try { navigator.clipboard.writeText(text).then(done, () => {}); } catch (e) {}
