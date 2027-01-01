@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { build, transform } from 'esbuild';
 import { parseFragment } from 'parse5';
 import { renderToString } from 'preact-render-to-string';
 
@@ -126,24 +127,25 @@ write(
   'preact.js',
   fs.readFileSync(path.join(modules, 'preact/dist/preact.module.js'), 'utf8').replace(/\n?\/\/# sourceMappingURL.*/, ''),
 );
-write(
-  'style.css',
-  `@font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+const css = `@font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 html{background:#08080a;color-scheme:dark;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-${styles}
-`,
-);
-
+${styles}`;
 // Render the page now, so visitors and search engines get finished HTML.
 const { Page } = await import(path.join(out, 'app.js'));
 const { h } = await import(path.join(out, 'preact.js'));
 const html = renderToString(h(Page));
 const bad = html.match(/.{0,60}(\{\{|undefined|NaN).{0,40}/);
 if (bad) throw new Error('The page rendered an empty value: ' + bad[0]);
+
+// One small script, and the styles inside the page: the first screen then needs a single request.
+const bundled = path.join(out, 'app.js');
+await build({ entryPoints: [bundled], outfile: bundled, allowOverwrite: true, bundle: true, minify: true, format: 'esm', target: 'es2022', logLevel: 'error' });
+fs.rmSync(path.join(out, 'preact.js'));
+const style = (await transform(css, { loader: 'css', minify: true, target: 'es2022', charset: 'utf8' })).code.trim();
 
 write(
   'index.html',
@@ -165,7 +167,7 @@ write(
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<style>${style}</style>
 <script type="module" src="app.js"></script>
 </head>
 <body>
