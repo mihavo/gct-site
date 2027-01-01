@@ -74,7 +74,8 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 /* The hero is drawn in three layers: dots, moving squares and blocks. So the squares move without the rest being drawn again. The tilt is inside each layer, which keeps the text sharp. */
 .layer{position:absolute;left:0;top:0;will-change:transform}.tilt{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0;transform:matrix(.92,-.25,.42,.6,-162,270)}
 .start{max-width:1328px;margin:0 auto;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:40px 72px}
-.shell{min-width:0;box-sizing:border-box;padding:14px 14px 24px 28px;font-size:14px;line-height:1.85}.cmds+.cmds{margin-top:14px}.cmd{padding:0 14px 0 2ch;text-indent:-2ch;white-space:pre-wrap;overflow-wrap:anywhere}.ps{color:#8b9cf5;user-select:none;-webkit-user-select:none}
+/* A modern shell prompt: the folder you are in, then the commands. */
+.shell{min-width:0;box-sizing:border-box;padding:20px 16px 26px 26px;border-radius:16px;background:#0b0b0f;box-shadow:0 0 0 1px #26262d,inset 3px 0 0 #8b9cf5,0 24px 60px -24px rgb(124 146 255/.3);font-size:14px;line-height:1.85}.cmds+.cmds{margin-top:20px}.step{display:flex;align-items:center;color:#8e8e99;user-select:none;-webkit-user-select:none}.step>span:nth-child(2){flex:1}.dir{display:inline-flex;align-items:center;gap:7px;margin-right:12px;padding:0 10px;border-radius:6px;background:rgb(139 156 245/.16);color:#b6c0ff;font-size:13px;line-height:24px;white-space:nowrap}.dir svg{width:13px;height:13px;fill:currentColor}.cmd{padding:0 14px 0 2ch;text-indent:-2ch;white-space:pre-wrap;overflow-wrap:anywhere}.ps{display:inline-block;width:2ch;text-indent:0;color:#6fdccb;user-select:none;-webkit-user-select:none}
 .copy{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:none;cursor:pointer}.copy:hover{color:#fff!important}.copy .plain{width:32px;height:32px;color:inherit}
 /* Small icon buttons stay plain: no metal, just a soft round fill when pointed at. */
 .plain{display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:none;color:#ededf0;cursor:pointer;transition:background-color .15s ease}
@@ -120,7 +121,7 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
 @media(max-width:1200px){.start{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1060px){.point{display:none!important}.limit{position:static;width:330px;max-width:100%;margin-bottom:24px;box-shadow:none!important}.shotwrap{display:flex;flex-direction:column-reverse}}
 @media(max-width:1000px){.stage{height:460px;margin-top:-70px}.scene{left:calc(50% - 560px);top:-20px;transform:scale(.62)}}
-@media(max-width:760px){.lit{--lamps:radial-gradient(130% 34% at 10% 104%,rgb(var(--t)/.4),rgb(var(--t)/.12) 50%,transparent),radial-gradient(110% 26% at 100% 82%,rgb(var(--t)/.24),transparent),radial-gradient(110% 24% at 80% -4%,rgb(var(--t)/.2),transparent)}.stage{height:380px;margin-top:-10px}.scene{left:calc(50% - 460px);top:-22px;transform:scale(.5)}.nav .opt{display:none}.navbar{padding-left:20px}.more{column-gap:14px!important}.pad{padding-left:20px!important;padding-right:20px!important}.sect{padding-top:60px!important}.shell{padding:8px 6px 18px 18px;font-size:13px}.probe{width:9px}.limit button{height:44px!important}.log{font-size:13px!important;line-height:22px!important}.log div{white-space:normal!important}.lane{grid-template-columns:minmax(0,1fr)}.strip{margin:4px 0 14px}.head{top:-4px;bottom:-4px}.shot{overflow-x:auto!important;margin-right:-20px;border-right:0!important;border-radius:16px 0 0 0!important}.screen{width:760px}.word{margin-top:-8px}}
+@media(max-width:760px){.lit{--lamps:radial-gradient(130% 34% at 10% 104%,rgb(var(--t)/.4),rgb(var(--t)/.12) 50%,transparent),radial-gradient(110% 26% at 100% 82%,rgb(var(--t)/.24),transparent),radial-gradient(110% 24% at 80% -4%,rgb(var(--t)/.2),transparent)}.stage{height:380px;margin-top:-10px}.scene{left:calc(50% - 460px);top:-22px;transform:scale(.5)}.nav .opt{display:none}.navbar{padding-left:20px}.more{column-gap:14px!important}.pad{padding-left:20px!important;padding-right:20px!important}.sect{padding-top:60px!important}.shell{padding:14px 8px 20px 18px;font-size:13px}.step{flex-wrap:wrap}.step>span:nth-child(2){order:3;flex:1 0 100%}.step .copy{margin-left:auto}.probe{width:9px}.limit button{height:44px!important}.log{font-size:13px!important;line-height:22px!important}.log div{white-space:normal!important}.lane{grid-template-columns:minmax(0,1fr)}.strip{margin:4px 0 14px}.head{top:-4px;bottom:-4px}.shot{overflow-x:auto!important;margin-right:-20px;border-right:0!important;border-radius:16px 0 0 0!important}.screen{width:760px}.word{margin-top:-8px}}
 </style>
 </helmet>
 
@@ -445,11 +446,11 @@ box-shadow:inset 0 1px 1px rgb(0 0 0/.3),0 0 0 1px rgb(0 0 0/.9),0 10px 26px -9p
         <a href="https://gct.mintlify.site/guides/deploy" class="go">Add your own service</a>
       </div>
     </div>
-    <div ref="{{ refs.b5 }}" class="shell glass lit violet mono">
+    <div ref="{{ refs.b5 }}" class="shell mono">
       <sc-for list="{{ shell }}" as="g" hint-placeholder-count="3">
         <div class="cmds">
-          <div style="display: flex; align-items: center; justify-content: space-between; color: #a6a6b0"><span># {{ g.name }}</span><button type="button" class="copy" onClick="{{ g.copy }}" aria-label="{{ g.label }}" style="color: {{ g.tint }}"><span class="plain"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ g.icon }}"></path></svg></span></button></div>
-          <sc-for list="{{ g.lines }}" as="l" hint-placeholder-count="3"><div class="cmd"><span class="ps" aria-hidden="true">$ </span><sc-for list="{{ l }}" as="c" hint-placeholder-count="2"><span style="color: {{ c.color }}; white-space: {{ c.wrap }}">{{ c.text }}</span></sc-for></div></sc-for>
+          <div class="step"><span class="dir"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5A1.5 1.5 0 0 1 3 2h3l1.5 2H13a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 13 14H3a1.5 1.5 0 0 1-1.5-1.5z"></path></svg>{{ g.dir }}</span><span>{{ g.name }}</span><button type="button" class="copy" onClick="{{ g.copy }}" aria-label="{{ g.label }}" style="color: {{ g.tint }}"><span class="plain"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ g.icon }}"></path></svg></span></button></div>
+          <sc-for list="{{ g.lines }}" as="l" hint-placeholder-count="3"><div class="cmd"><span class="ps" aria-hidden="true">❯</span><sc-for list="{{ l }}" as="c" hint-placeholder-count="2"><span style="color: {{ c.color }}; white-space: {{ c.wrap }}">{{ c.text }}</span></sc-for></div></sc-for>
         </div>
       </sc-for>
     </div>
@@ -927,7 +928,7 @@ class Component extends DCLogic {
     const paint = (text) => text.split(/("[^"]*"|\$[A-Z_]+| --?[A-Za-z]+\b)/).filter(Boolean).map((t) => ({ text: t, wrap: /^ -/.test(t) ? 'nowrap' : 'inherit', color: /^["$]/.test(t) ? '#aab6fa' : '#ededf0' }));
     const shell = GUIDE.map(([name, lines], i) => {
       const done = this.state.copied === i;
-      return { name, lines: lines.map(paint), copy: () => this.copy(i, lines.join('\n')), label: (done ? 'Copied: ' : 'Copy: ') + name, tint: done ? '#78d796' : '#85858f',
+      return { name, dir: i ? '~/gct/examples/compose' : '~', lines: lines.map(paint), copy: () => this.copy(i, lines.join('\n')), label: (done ? 'Copied: ' : 'Copy: ') + name, tint: done ? '#78d796' : '#85858f',
         icon: done ? 'M3 8.5l3.2 3.2L13 5' : 'M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3' };
     });
 
