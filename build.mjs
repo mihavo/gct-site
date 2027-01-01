@@ -119,6 +119,8 @@ copyFont('@fontsource-variable/geist/files/geist-latin-wght-normal.woff2', 'geis
 copyFont('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2', 'jetbrains-mono-400.woff2');
 copyFont('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2', 'jetbrains-mono-500.woff2');
 
+copyFont('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2', 'inter.woff2'); // only loaded with the Checker and Tailer demos
+
 write('app.js', app);
 write(
   'preact.js',
@@ -129,6 +131,7 @@ write(
   `@font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 html{background:#08080a;color-scheme:dark;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 ${styles}
